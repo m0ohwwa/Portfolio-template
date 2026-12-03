@@ -3,8 +3,9 @@
 import React, { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
-import { Save } from "lucide-react";
+import { Save, Upload } from "lucide-react";
 import { AlertBanner, StorageUploader } from "@/components/admin/AdminUi";
+import { AvatarCropModal } from "@/components/admin/AvatarCropModal";
 
 interface ProfileFormValues {
   brand_name: string;
@@ -35,6 +36,7 @@ export function ProfileManager() {
 
   const [avatarUrl, setAvatarUrl] = useState("");
   const [resumeUrl, setResumeUrl] = useState("");
+  const [cropFile, setCropFile] = useState<File | null>(null);
 
   const { register, handleSubmit, reset, setValue } =
     useForm<ProfileFormValues>({
@@ -320,16 +322,25 @@ export function ProfileManager() {
                 />
               </div>
             )}
-            <StorageUploader
-              folder="avatars"
-              accept="image/jpeg,image/png,image/webp"
-              label="Upload Profile Photo"
-              currentUrl={avatarUrl}
-              onUploaded={(url) => {
-                setAvatarUrl(url);
-                setValue("avatar_url", url);
-              }}
-            />
+            <label className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-[13px] font-medium text-slate-700 hover:bg-slate-100 cursor-pointer">
+              <Upload className="h-4 w-4 text-indigo-600" />
+              <span>Upload Profile Photo</span>
+              <input
+                type="file"
+                accept="image/jpeg,image/png,image/webp"
+                className="hidden"
+                onChange={(e) => {
+                  const file = e.target.files?.[0];
+                  if (file) setCropFile(file);
+                  e.target.value = "";
+                }}
+              />
+            </label>
+            {avatarUrl && (
+              <p className="mt-2 truncate text-[12px] text-slate-500">
+                Current: <span className="text-indigo-600">{avatarUrl}</span>
+              </p>
+            )}
           </div>
           <div>
             <p className="mb-2 text-[12.5px] font-medium text-slate-700">
@@ -357,6 +368,19 @@ export function ProfileManager() {
           <span>{saving ? "Saving..." : "Save Profile"}</span>
         </button>
       </form>
+
+      {cropFile && (
+        <AvatarCropModal
+          file={cropFile}
+          onCancel={() => setCropFile(null)}
+          onUploaded={(url) => {
+            setAvatarUrl(url);
+            setValue("avatar_url", url);
+            setCropFile(null);
+            setSuccess("Photo cropped & uploaded. Click Save Profile to apply.");
+          }}
+        />
+      )}
     </div>
   );
 }
