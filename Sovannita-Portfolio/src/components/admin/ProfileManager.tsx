@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { Save } from "lucide-react";
 import { AlertBanner, StorageUploader } from "@/components/admin/AdminUi";
@@ -26,6 +27,7 @@ interface ProfileFormValues {
 }
 
 export function ProfileManager() {
+  const router = useRouter();
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -143,6 +145,7 @@ export function ProfileManager() {
         return;
       }
       setSuccess("Profile saved successfully.");
+      router.refresh();
     } catch {
       setError("Network error saving profile.");
     } finally {
@@ -307,6 +310,16 @@ export function ProfileManager() {
             <p className="mb-2 text-[12.5px] font-medium text-slate-700">
               Profile Photo (Supabase Storage)
             </p>
+            {avatarUrl && (
+              <div className="mb-3">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={avatarUrl}
+                  alt="Profile preview"
+                  className="h-16 w-16 rounded-full border border-slate-200 object-cover"
+                />
+              </div>
+            )}
             <StorageUploader
               folder="avatars"
               accept="image/jpeg,image/png,image/webp"

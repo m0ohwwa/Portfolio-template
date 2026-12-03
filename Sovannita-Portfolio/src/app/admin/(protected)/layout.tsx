@@ -4,6 +4,7 @@ import { ShieldCheck } from "lucide-react";
 import { AdminSidebar } from "@/components/admin/AdminSidebar";
 import { LogoutButton } from "@/components/admin/LogoutButton";
 import { requireAuthorizedAdmin } from "@/lib/auth/admin";
+import { createClient } from "@/lib/supabase/server";
 
 export const dynamic = "force-dynamic";
 
@@ -13,22 +14,44 @@ export default async function ProtectedAdminLayout({
   children: React.ReactNode;
 }) {
   const adminUser = await requireAuthorizedAdmin();
+  const supabase = await createClient();
+  const { data: profile } = supabase
+    ? await supabase
+        .from("profiles")
+        .select("brand_name, avatar_url")
+        .limit(1)
+        .maybeSingle()
+    : { data: null };
+
+  const displayName = profile?.brand_name || "Portfolio Admin CMS";
+  const avatarUrl = profile?.avatar_url;
 
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900">
       <header className="border-b border-slate-200 bg-white">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-8">
-          <div className="flex items-center gap-3">
-            <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-[#4338CA] text-white">
-              <ShieldCheck className="h-5 w-5" />
-            </span>
+          <Link href="/admin/profile" className="flex items-center gap-3">
+            {avatarUrl ? (
+              /* eslint-disable-next-line @next/next/no-img-element */
+              <img
+                src={avatarUrl}
+                alt={displayName}
+                className="h-10 w-10 rounded-full border border-slate-200 object-cover"
+              />
+            ) : (
+              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-[#4338CA] text-white">
+                <ShieldCheck className="h-5 w-5" />
+              </span>
+            )}
             <div>
               <p className="text-[15px] font-semibold text-slate-900">
-                Portfolio Admin CMS
+                {displayName}
               </p>
-              <p className="text-[12px] text-slate-500">{adminUser.email}</p>
+              <p className="text-[12px] text-slate-500">
+                Admin • {adminUser.email}
+              </p>
             </div>
-          </div>
+          </Link>
 
           <div className="flex items-center gap-3">
             <Link
