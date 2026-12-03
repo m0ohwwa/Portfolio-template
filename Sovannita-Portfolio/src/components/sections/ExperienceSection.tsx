@@ -73,7 +73,7 @@ export function ExperienceSection({
       {/* Main Experience Card */}
       <article className="mt-7 rounded-3xl border border-slate-200/90 bg-white p-7 shadow-[0_1px_3px_rgba(15,23,42,0.02)] sm:p-10 min-h-[430px] flex flex-col justify-between">
         {activeExperience.isLoadingCard ? (
-          <div className="my-auto flex flex-col items-center justify-center py-8 text-center">
+          <div className="my-auto flex flex-col items-center justify-center py-6 text-center">
             <h2 className="text-[42px] font-medium leading-tight text-[#0F172A] sm:text-[54px]">
               {activeExperience.roleTitle}
             </h2>
@@ -81,24 +81,17 @@ export function ExperienceSection({
               {activeExperience.companyName}
             </p>
 
-            <div className="mt-8 w-full max-w-[440px]">
-              <div className="h-3 w-full overflow-hidden rounded-full bg-slate-200">
-                <div
-                  className="h-full rounded-full"
-                  style={{
-                    width: "70%",
-                    background:
-                      "linear-gradient(90deg, #4F46E5 0%, #0EA5E9 100%)",
-                  }}
-                />
-              </div>
-              <div className="mt-2 flex items-center justify-between text-[12px] text-slate-500">
-                <span>Experience.render()</span>
-                <span>{activeExperience.dateRange}</span>
-              </div>
-            </div>
+            <video
+              src="/videos/waiting.webm"
+              autoPlay
+              loop
+              muted
+              playsInline
+              aria-label="Loading career experience animation"
+              className="mt-6 h-44 w-auto max-w-full rounded-xl object-contain"
+            />
 
-            <p className="mt-7 text-[16px] text-slate-600">
+            <p className="mt-5 text-[16px] text-slate-600">
               Still loading... unlike my career, which is in progress.
             </p>
           </div>
