@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Navbar } from "@/components/layout/Navbar";
 import { AboutSection } from "@/components/sections/AboutSection";
 import { ContactSection } from "@/components/sections/ContactSection";
@@ -9,6 +9,7 @@ import { ExperienceSection } from "@/components/sections/ExperienceSection";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { ProjectsSection } from "@/components/sections/ProjectsSection";
 import { SkillsSection } from "@/components/sections/SkillsSection";
+import { NAV_ITEMS } from "@/data/portfolio";
 import type { PublicPortfolioBundle } from "@/lib/repositories/portfolio";
 import type { SectionId } from "@/types/portfolio";
 
@@ -18,6 +19,39 @@ interface PortfolioShellProps {
 
 export function PortfolioShell({ data }: PortfolioShellProps) {
   const [activeSection, setActiveSection] = useState<SectionId>("home");
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+      const target = e.target as HTMLElement | null;
+      if (!target) return;
+      const tag = target.tagName;
+      if (
+        tag === "INPUT" ||
+        tag === "TEXTAREA" ||
+        tag === "SELECT" ||
+        target.isContentEditable ||
+        target.closest('[role="tablist"]') ||
+        target.closest('[role="dialog"]')
+      ) {
+        return;
+      }
+
+      const ids = NAV_ITEMS.map((item) => item.id);
+      const currentIdx = ids.indexOf(activeSection);
+      if (currentIdx === -1) return;
+
+      e.preventDefault();
+      const nextIdx =
+        e.key === "ArrowRight"
+          ? (currentIdx + 1) % ids.length
+          : (currentIdx - 1 + ids.length) % ids.length;
+      setActiveSection(ids[nextIdx]);
+    };
+
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [activeSection]);
 
   return (
     <div className="min-h-screen bg-white text-slate-900">

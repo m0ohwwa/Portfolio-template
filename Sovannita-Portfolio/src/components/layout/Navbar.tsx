@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { Menu, X } from "lucide-react";
 import { NAV_ITEMS, PROFILE_DATA } from "@/data/portfolio";
+import { handleTabListKeyDown } from "@/lib/ui/keyboard-nav";
 import type { SectionId } from "@/types/portfolio";
 
 interface NavbarProps {
@@ -55,7 +56,10 @@ export function Navbar({
           aria-label="Primary Navigation"
           className="hidden md:flex items-center rounded-full border border-slate-200/90 bg-white px-2.5 py-1.5 shadow-[0_2px_12px_rgba(15,23,42,0.03)]"
         >
-          <ul className="flex items-center gap-1 lg:gap-2">
+          <ul
+            data-tablist-container
+            className="flex items-center gap-1 lg:gap-2"
+          >
             {NAV_ITEMS.map((item) => {
               const isActive = activeSection === item.id;
               const activeGradient =
@@ -67,7 +71,16 @@ export function Navbar({
                 <li key={item.id}>
                   <button
                     type="button"
+                    data-tab-id={item.id}
                     onClick={() => handleSelect(item.id)}
+                    onKeyDown={(e) =>
+                      handleTabListKeyDown(
+                        e,
+                        NAV_ITEMS.map((n) => n.id),
+                        item.id,
+                        handleSelect
+                      )
+                    }
                     aria-current={isActive ? "page" : undefined}
                     className={`rounded-full px-4 lg:px-5 py-2 text-[14px] font-semibold transition-all duration-150 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 ${
                       isActive

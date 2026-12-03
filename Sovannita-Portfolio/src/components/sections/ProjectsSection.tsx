@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { ExternalLink, Globe, X } from "lucide-react";
 import { PROJECT_CATEGORIES, PROJECTS_DATA } from "@/data/portfolio";
+import { handleTabListKeyDown } from "@/lib/ui/keyboard-nav";
 import type {
   ProjectCategory,
   ProjectCategoryId,
@@ -37,6 +38,7 @@ export function ProjectsSection({
       {/* Sub-navigation Category Pills */}
       <div
         role="tablist"
+        data-tablist-container
         aria-label="Project Categories"
         className="flex flex-wrap items-center justify-center gap-2.5"
       >
@@ -47,8 +49,17 @@ export function ProjectsSection({
               key={category.id}
               type="button"
               role="tab"
+              data-tab-id={category.id}
               aria-selected={isActive}
               onClick={() => setActiveCategory(category.id)}
+              onKeyDown={(e) =>
+                handleTabListKeyDown(
+                  e,
+                  categories.map((c) => c.id),
+                  category.id,
+                  setActiveCategory
+                )
+              }
               className={`rounded-full px-5 py-1.5 text-[12.5px] font-medium transition cursor-pointer ${
                 isActive
                   ? "bg-[#3B30D6] text-white shadow-sm"

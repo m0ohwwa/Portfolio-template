@@ -12,6 +12,7 @@ import {
   Wrench,
 } from "lucide-react";
 import { SKILL_CATEGORIES, SKILLS_DATA } from "@/data/portfolio";
+import { handleTabListKeyDown } from "@/lib/ui/keyboard-nav";
 import type {
   SkillCategory,
   SkillCategoryId,
@@ -68,6 +69,7 @@ export function SkillsSection({
       {/* Skill Category Tabs */}
       <div
         role="tablist"
+        data-tablist-container
         aria-label="Skill Categories"
         className="flex flex-wrap items-center justify-center gap-2.5"
       >
@@ -78,8 +80,17 @@ export function SkillsSection({
               key={category.id}
               type="button"
               role="tab"
+              data-tab-id={category.id}
               aria-selected={isActive}
               onClick={() => setActiveCategoryId(category.id)}
+              onKeyDown={(e) =>
+                handleTabListKeyDown(
+                  e,
+                  categories.map((c) => c.id),
+                  category.id,
+                  setActiveCategoryId
+                )
+              }
               className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-[13px] font-medium transition cursor-pointer ${
                 isActive
                   ? "bg-[#3B30D6] text-white shadow-sm"

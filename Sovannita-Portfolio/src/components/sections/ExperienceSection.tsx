@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { EXPERIENCE_DATA } from "@/data/portfolio";
+import { handleTabListKeyDown } from "@/lib/ui/keyboard-nav";
 import type { ExperienceItem } from "@/types/portfolio";
 
 interface ExperienceSectionProps {
@@ -24,6 +25,7 @@ export function ExperienceSection({
       {/* Experience Sub-navigation Pills */}
       <div
         role="tablist"
+        data-tablist-container
         aria-label="Experience Roles"
         className="flex flex-wrap items-center justify-center gap-2.5"
       >
@@ -34,8 +36,17 @@ export function ExperienceSection({
               key={item.id}
               type="button"
               role="tab"
+              data-tab-id={item.id}
               aria-selected={isActive}
               onClick={() => setActiveId(item.id)}
+              onKeyDown={(e) =>
+                handleTabListKeyDown(
+                  e,
+                  experiences.map((exp) => exp.id),
+                  item.id,
+                  setActiveId
+                )
+              }
               className={`rounded-full px-4 py-1.5 text-[12px] font-medium transition cursor-pointer ${
                 isActive
                   ? "bg-[#3B30D6] text-white shadow-sm"
