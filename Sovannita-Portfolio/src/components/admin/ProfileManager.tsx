@@ -172,63 +172,46 @@ export function ProfileManager() {
         onSubmit={handleSubmit(onSubmit)}
         className="space-y-5 rounded-2xl border border-slate-200 bg-white p-6"
       >
-        <div className="space-y-4 rounded-xl border border-slate-100 bg-slate-50 p-4">
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <div>
-              <p className="mb-2 text-[12.5px] font-medium text-slate-700">
-                Profile Photo (Supabase Storage)
-              </p>
-              {avatarUrl && (
-                <div className="mb-3">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={avatarUrl}
-                    alt="Profile preview"
-                    className="h-16 w-16 rounded-full border border-slate-200 object-cover"
-                  />
-                </div>
-              )}
-              <label className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-[13px] font-medium text-slate-700 hover:bg-slate-100 cursor-pointer">
-                <Upload className="h-4 w-4 text-indigo-600" />
-                <span>Upload Profile Photo</span>
-                <input
-                  type="file"
-                  accept="image/jpeg,image/png,image/webp"
-                  className="hidden"
-                  onChange={(e) => {
-                    const file = e.target.files?.[0];
-                    if (file) setCropFile(file);
-                    e.target.value = "";
-                  }}
+        <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-slate-100 bg-slate-50 p-4">
+          <div className="min-w-0 flex-1">
+            <p className="mb-2 text-[12.5px] font-medium text-slate-700">
+              Profile Photo (Supabase Storage)
+            </p>
+            {avatarUrl && (
+              <div className="mb-3">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={avatarUrl}
+                  alt="Profile preview"
+                  className="h-16 w-16 rounded-full border border-slate-200 object-cover"
                 />
-              </label>
-              {avatarUrl && (
-                <p className="mt-2 truncate text-[12px] text-slate-500">
-                  Current: <span className="text-indigo-600">{avatarUrl}</span>
-                </p>
-              )}
-            </div>
-            <div>
-              <p className="mb-2 text-[12.5px] font-medium text-slate-700">
-                Resume PDF (Supabase Storage)
-              </p>
-              <StorageUploader
-                folder="resumes"
-                accept="application/pdf"
-                label="Upload Resume PDF"
-                currentUrl={resumeUrl}
-                onUploaded={(url) => {
-                  setResumeUrl(url);
-                  setValue("resume_url", url);
+              </div>
+            )}
+            <label className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-[13px] font-medium text-slate-700 hover:bg-slate-100 cursor-pointer">
+              <Upload className="h-4 w-4 text-indigo-600" />
+              <span>Upload Profile Photo</span>
+              <input
+                type="file"
+                accept="image/jpeg,image/png,image/webp"
+                className="hidden"
+                onChange={(e) => {
+                  const file = e.target.files?.[0];
+                  if (file) setCropFile(file);
+                  e.target.value = "";
                 }}
               />
-            </div>
+            </label>
+            {avatarUrl && (
+              <p className="mt-2 truncate text-[12px] text-slate-500">
+                Current: <span className="text-indigo-600">{avatarUrl}</span>
+              </p>
+            )}
           </div>
 
           <button
             type="submit"
             disabled={saving}
-            className="inline-flex items-center gap-2 rounded-lg bg-[#4338CA] px-5 py-2.5 text-[14px] font-medium text-white hover:bg-[#3730A3] disabled:opacity-60 cursor-pointer"
+            className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-[#4338CA] px-5 py-2.5 text-[14px] font-medium text-white hover:bg-[#3730A3] disabled:opacity-60 cursor-pointer"
           >
             <Save className="h-4 w-4" />
             <span>{saving ? "Saving..." : "Save Profile"}</span>
@@ -369,6 +352,22 @@ export function ProfileManager() {
             rows={5}
             {...register("about_text", { required: true })}
             className="mt-1 w-full rounded-lg border border-slate-200 px-3.5 py-2 text-[14px]"
+          />
+        </div>
+
+        <div className="rounded-xl border border-slate-100 bg-slate-50 p-4">
+          <p className="mb-2 text-[12.5px] font-medium text-slate-700">
+            Resume PDF (Supabase Storage)
+          </p>
+          <StorageUploader
+            folder="resumes"
+            accept="application/pdf"
+            label="Upload Resume PDF"
+            currentUrl={resumeUrl}
+            onUploaded={(url) => {
+              setResumeUrl(url);
+              setValue("resume_url", url);
+            }}
           />
         </div>
       </form>
