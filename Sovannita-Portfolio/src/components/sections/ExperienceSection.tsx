@@ -7,10 +7,14 @@ import type { ExperienceItem } from "@/types/portfolio";
 
 interface ExperienceSectionProps {
   experiences?: ExperienceItem[];
+  showActivePill?: boolean;
+  onActivateSubBar?: () => void;
 }
 
 export function ExperienceSection({
   experiences = EXPERIENCE_DATA,
+  showActivePill = true,
+  onActivateSubBar,
 }: ExperienceSectionProps) {
   const [activeId, setActiveId] = useState<string>(experiences[0]?.id ?? "");
 
@@ -39,17 +43,23 @@ export function ExperienceSection({
               role="tab"
               data-tab-id={item.id}
               aria-selected={isActive}
-              onClick={() => setActiveId(item.id)}
+              onClick={() => {
+                onActivateSubBar?.();
+                setActiveId(item.id);
+              }}
               onKeyDown={(e) =>
                 handleTabListKeyDown(
                   e,
                   experiences.map((exp) => exp.id),
                   item.id,
-                  setActiveId
+                  (id) => {
+                    onActivateSubBar?.();
+                    setActiveId(id);
+                  }
                 )
               }
-              className={`rounded-full px-4 py-1.5 text-[12px] font-medium transition cursor-pointer ${
-                isActive
+              className={`rounded-full px-4 py-1.5 text-[12px] font-medium transition cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 ${
+                isActive && showActivePill
                   ? "bg-[#3B30D6] text-white shadow-sm"
                   : "border border-slate-200 bg-white text-slate-600 hover:border-indigo-300 hover:text-indigo-600"
               }`}

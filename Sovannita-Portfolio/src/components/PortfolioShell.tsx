@@ -19,6 +19,12 @@ interface PortfolioShellProps {
 
 export function PortfolioShell({ data }: PortfolioShellProps) {
   const [activeSection, setActiveSection] = useState<SectionId>("home");
+  const [subBarActive, setSubBarActive] = useState(false);
+
+  const handleSelectSection = (section: SectionId) => {
+    setActiveSection(section);
+    setSubBarActive(false);
+  };
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -51,6 +57,7 @@ export function PortfolioShell({ data }: PortfolioShellProps) {
           );
           if (activeSubTab) {
             e.preventDefault();
+            setSubBarActive(true);
             activeSubTab.focus();
           }
         }
@@ -58,14 +65,13 @@ export function PortfolioShell({ data }: PortfolioShellProps) {
       }
 
       if (e.key === "ArrowUp") {
-        if (target.closest('[data-nav-bar="sub"]')) {
+        if (target.closest('[data-nav-bar="sub"]') || subBarActive) {
           const activeMainTab = document.querySelector<HTMLElement>(
             '[data-nav-bar="main"] [aria-current="page"]'
           );
-          if (activeMainTab) {
-            e.preventDefault();
-            activeMainTab.focus();
-          }
+          e.preventDefault();
+          setSubBarActive(false);
+          activeMainTab?.focus();
         }
         return;
       }
@@ -83,18 +89,18 @@ export function PortfolioShell({ data }: PortfolioShellProps) {
         e.key === "ArrowRight"
           ? (currentIdx + 1) % ids.length
           : (currentIdx - 1 + ids.length) % ids.length;
-      setActiveSection(ids[nextIdx]);
+      handleSelectSection(ids[nextIdx]);
     };
 
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [activeSection]);
+  }, [activeSection, subBarActive]);
 
   return (
     <div className="min-h-screen bg-white text-slate-900">
       <Navbar
         activeSection={activeSection}
-        onSelectSection={setActiveSection}
+        onSelectSection={handleSelectSection}
         brandName={data.profile.brandName}
         brandSubtitle={data.profile.brandSubtitle}
       />
@@ -102,7 +108,7 @@ export function PortfolioShell({ data }: PortfolioShellProps) {
       <main className="pt-2">
         {activeSection === "home" && (
           <HeroSection
-            onNavigate={setActiveSection}
+            onNavigate={handleSelectSection}
             profile={data.profile}
             socialLinks={data.socialLinks}
           />
@@ -123,15 +129,23 @@ export function PortfolioShell({ data }: PortfolioShellProps) {
           <ProjectsSection
             categories={data.projectCategories}
             projects={data.projects}
+            showActivePill={subBarActive}
+            onActivateSubBar={() => setSubBarActive(true)}
           />
         )}
         {activeSection === "experience" && (
-          <ExperienceSection experiences={data.experiences} />
+          <ExperienceSection
+            experiences={data.experiences}
+            showActivePill={subBarActive}
+            onActivateSubBar={() => setSubBarActive(true)}
+          />
         )}
         {activeSection === "skill" && (
           <SkillsSection
             categories={data.skillCategories}
             skills={data.skills}
+            showActivePill={subBarActive}
+            onActivateSubBar={() => setSubBarActive(true)}
           />
         )}
         {activeSection === "contact" && (

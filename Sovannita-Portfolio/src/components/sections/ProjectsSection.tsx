@@ -13,11 +13,15 @@ import type {
 interface ProjectsSectionProps {
   categories?: ProjectCategory[];
   projects?: ProjectItem[];
+  showActivePill?: boolean;
+  onActivateSubBar?: () => void;
 }
 
 export function ProjectsSection({
   categories = PROJECT_CATEGORIES,
   projects = PROJECTS_DATA,
+  showActivePill = true,
+  onActivateSubBar,
 }: ProjectsSectionProps) {
   const [activeCategory, setActiveCategory] = useState<ProjectCategoryId>(
     categories[0]?.id ?? "web-1"
@@ -52,17 +56,23 @@ export function ProjectsSection({
               role="tab"
               data-tab-id={category.id}
               aria-selected={isActive}
-              onClick={() => setActiveCategory(category.id)}
+              onClick={() => {
+                onActivateSubBar?.();
+                setActiveCategory(category.id);
+              }}
               onKeyDown={(e) =>
                 handleTabListKeyDown(
                   e,
                   categories.map((c) => c.id),
                   category.id,
-                  setActiveCategory
+                  (id) => {
+                    onActivateSubBar?.();
+                    setActiveCategory(id);
+                  }
                 )
               }
-              className={`rounded-full px-5 py-1.5 text-[12.5px] font-medium transition cursor-pointer ${
-                isActive
+              className={`rounded-full px-5 py-1.5 text-[12.5px] font-medium transition cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 ${
+                isActive && showActivePill
                   ? "bg-[#3B30D6] text-white shadow-sm"
                   : "border border-slate-200 bg-white text-slate-600 hover:border-indigo-300 hover:text-indigo-600"
               }`}

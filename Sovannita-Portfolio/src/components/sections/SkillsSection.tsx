@@ -44,11 +44,15 @@ function renderCategoryIcon(id: SkillCategoryId) {
 interface SkillsSectionProps {
   categories?: SkillCategory[];
   skills?: SkillItem[];
+  showActivePill?: boolean;
+  onActivateSubBar?: () => void;
 }
 
 export function SkillsSection({
   categories = SKILL_CATEGORIES,
   skills = SKILLS_DATA,
+  showActivePill = true,
+  onActivateSubBar,
 }: SkillsSectionProps) {
   const [activeCategoryId, setActiveCategoryId] = useState<SkillCategoryId>(
     categories[0]?.id ?? "languages"
@@ -83,17 +87,23 @@ export function SkillsSection({
               role="tab"
               data-tab-id={category.id}
               aria-selected={isActive}
-              onClick={() => setActiveCategoryId(category.id)}
+              onClick={() => {
+                onActivateSubBar?.();
+                setActiveCategoryId(category.id);
+              }}
               onKeyDown={(e) =>
                 handleTabListKeyDown(
                   e,
                   categories.map((c) => c.id),
                   category.id,
-                  setActiveCategoryId
+                  (id) => {
+                    onActivateSubBar?.();
+                    setActiveCategoryId(id);
+                  }
                 )
               }
-              className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-[13px] font-medium transition cursor-pointer ${
-                isActive
+              className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-[13px] font-medium transition cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 ${
+                isActive && showActivePill
                   ? "bg-[#3B30D6] text-white shadow-sm"
                   : "border border-slate-200 bg-white text-slate-600 hover:border-indigo-300 hover:text-indigo-600"
               }`}
