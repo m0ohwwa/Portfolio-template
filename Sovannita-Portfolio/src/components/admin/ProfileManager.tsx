@@ -1,0 +1,349 @@
+"use client";
+
+import React, { useEffect, useState } from "react";
+import { useForm } from "react-hook-form";
+import { Save } from "lucide-react";
+import { AlertBanner, StorageUploader } from "@/components/admin/AdminUi";
+
+interface ProfileFormValues {
+  brand_name: string;
+  brand_subtitle: string;
+  hero_title_top: string;
+  hero_title_bottom: string;
+  hero_highlight: string;
+  availability_text: string;
+  is_available: boolean;
+  location_text: string;
+  location_subtitle: string;
+  hero_bio: string;
+  about_text: string;
+  avatar_url: string;
+  resume_url: string;
+  direct_email: string;
+  telegram_handle: string;
+  telegram_url: string;
+  status: "draft" | "published";
+}
+
+export function ProfileManager() {
+  const [loading, setLoading] = useState(true);
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [success, setSuccess] = useState<string | null>(null);
+
+  const [avatarUrl, setAvatarUrl] = useState("");
+  const [resumeUrl, setResumeUrl] = useState("");
+
+  const { register, handleSubmit, reset, setValue } =
+    useForm<ProfileFormValues>({
+      defaultValues: {
+        brand_name: "Sovannita Touch",
+        brand_subtitle: "FULL-STACK WEB DEV",
+        hero_title_top: "Turning Ideas",
+        hero_title_bottom: "Into Software",
+        hero_highlight: "Web & Mobile Apps",
+        availability_text: "Available for Hire",
+        is_available: true,
+        location_text: "Phnom Penh, Cambodia",
+        location_subtitle: "ICT & Tech Hub of Cambodia",
+        hero_bio: "",
+        about_text: "",
+        avatar_url: "",
+        resume_url: "",
+        direct_email: "",
+        telegram_handle: "",
+        telegram_url: "https://t.me/",
+        status: "published",
+      },
+    });
+
+  useEffect(() => {
+    async function load() {
+      try {
+        const res = await fetch("/api/admin/profile", { cache: "no-store" });
+        const json = (await res.json()) as {
+          data?: Record<string, unknown> | null;
+          error?: string;
+        };
+        if (!res.ok) {
+          setError(json.error ?? "Failed to load profile.");
+          return;
+        }
+        if (json.data) {
+          const d = json.data;
+          reset({
+            brand_name: String(d.brand_name ?? ""),
+            brand_subtitle: String(d.brand_subtitle ?? ""),
+            hero_title_top: String(d.hero_title_top ?? ""),
+            hero_title_bottom: String(d.hero_title_bottom ?? ""),
+            hero_highlight: String(d.hero_highlight ?? ""),
+            availability_text: String(d.availability_text ?? ""),
+            is_available: Boolean(d.is_available ?? true),
+            location_text: String(d.location_text ?? ""),
+            location_subtitle: String(d.location_subtitle ?? ""),
+            hero_bio: String(d.hero_bio ?? ""),
+            about_text: Array.isArray(d.about_paragraphs)
+              ? d.about_paragraphs.join("\n\n")
+              : "",
+            avatar_url: String(d.avatar_url ?? ""),
+            resume_url: String(d.resume_url ?? ""),
+            direct_email: String(d.direct_email ?? ""),
+            telegram_handle: String(d.telegram_handle ?? ""),
+            telegram_url: String(d.telegram_url ?? ""),
+            status: (d.status as "draft" | "published") ?? "published",
+          });
+          setAvatarUrl(String(d.avatar_url ?? ""));
+          setResumeUrl(String(d.resume_url ?? ""));
+        }
+      } catch {
+        setError("Network error loading profile.");
+      } finally {
+        setLoading(false);
+      }
+    }
+    load();
+  }, [reset]);
+
+  const onSubmit = async (values: ProfileFormValues) => {
+    setSaving(true);
+    setError(null);
+    setSuccess(null);
+    try {
+      const about_paragraphs = values.about_text
+        .split(/\n\s*\n/)
+        .map((p) => p.trim())
+        .filter(Boolean);
+
+      const res = await fetch("/api/admin/profile", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          brand_name: values.brand_name,
+          brand_subtitle: values.brand_subtitle,
+          hero_title_top: values.hero_title_top,
+          hero_title_bottom: values.hero_title_bottom,
+          hero_highlight: values.hero_highlight,
+          availability_text: values.availability_text,
+          is_available: values.is_available,
+          location_text: values.location_text,
+          location_subtitle: values.location_subtitle,
+          hero_bio: values.hero_bio,
+          about_paragraphs,
+          avatar_url: values.avatar_url || null,
+          resume_url: values.resume_url || null,
+          direct_email: values.direct_email,
+          telegram_handle: values.telegram_handle,
+          telegram_url: values.telegram_url,
+          status: values.status,
+        }),
+      });
+      const json = (await res.json()) as { error?: string };
+      if (!res.ok) {
+        setError(json.error ?? "Failed to save profile.");
+        return;
+      }
+      setSuccess("Profile saved successfully.");
+    } catch {
+      setError("Network error saving profile.");
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  if (loading) {
+    return <p className="text-[14px] text-slate-500">Loading profile...</p>;
+  }
+
+  return (
+    <div className="space-y-5">
+      <h1 className="text-[22px] font-semibold text-slate-900">
+        Profile &amp; Hero Settings
+      </h1>
+      <AlertBanner error={error} success={success} />
+
+      <form
+        onSubmit={handleSubmit(onSubmit)}
+        className="space-y-5 rounded-2xl border border-slate-200 bg-white p-6"
+      >
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div>
+            <label className="block text-[12.5px] font-medium text-slate-700">
+              Brand Name
+            </label>
+            <input
+              {...register("brand_name", { required: true })}
+              className="mt-1 w-full rounded-lg border border-slate-200 px-3.5 py-2 text-[14px]"
+            />
+          </div>
+          <div>
+            <label className="block text-[12.5px] font-medium text-slate-700">
+              Brand Subtitle
+            </label>
+            <input
+              {...register("brand_subtitle", { required: true })}
+              className="mt-1 w-full rounded-lg border border-slate-200 px-3.5 py-2 text-[14px]"
+            />
+          </div>
+          <div>
+            <label className="block text-[12.5px] font-medium text-slate-700">
+              Hero Title (Top)
+            </label>
+            <input
+              {...register("hero_title_top", { required: true })}
+              className="mt-1 w-full rounded-lg border border-slate-200 px-3.5 py-2 text-[14px]"
+            />
+          </div>
+          <div>
+            <label className="block text-[12.5px] font-medium text-slate-700">
+              Hero Title (Bottom)
+            </label>
+            <input
+              {...register("hero_title_bottom", { required: true })}
+              className="mt-1 w-full rounded-lg border border-slate-200 px-3.5 py-2 text-[14px]"
+            />
+          </div>
+          <div>
+            <label className="block text-[12.5px] font-medium text-slate-700">
+              Hero Highlight
+            </label>
+            <input
+              {...register("hero_highlight", { required: true })}
+              className="mt-1 w-full rounded-lg border border-slate-200 px-3.5 py-2 text-[14px]"
+            />
+          </div>
+          <div>
+            <label className="block text-[12.5px] font-medium text-slate-700">
+              Availability Text
+            </label>
+            <input
+              {...register("availability_text", { required: true })}
+              className="mt-1 w-full rounded-lg border border-slate-200 px-3.5 py-2 text-[14px]"
+            />
+          </div>
+          <div>
+            <label className="block text-[12.5px] font-medium text-slate-700">
+              Location
+            </label>
+            <input
+              {...register("location_text", { required: true })}
+              className="mt-1 w-full rounded-lg border border-slate-200 px-3.5 py-2 text-[14px]"
+            />
+          </div>
+          <div>
+            <label className="block text-[12.5px] font-medium text-slate-700">
+              Location Subtitle
+            </label>
+            <input
+              {...register("location_subtitle")}
+              className="mt-1 w-full rounded-lg border border-slate-200 px-3.5 py-2 text-[14px]"
+            />
+          </div>
+          <div>
+            <label className="block text-[12.5px] font-medium text-slate-700">
+              Direct Email
+            </label>
+            <input
+              type="email"
+              {...register("direct_email", { required: true })}
+              className="mt-1 w-full rounded-lg border border-slate-200 px-3.5 py-2 text-[14px]"
+            />
+          </div>
+          <div>
+            <label className="block text-[12.5px] font-medium text-slate-700">
+              Telegram Handle
+            </label>
+            <input
+              {...register("telegram_handle", { required: true })}
+              className="mt-1 w-full rounded-lg border border-slate-200 px-3.5 py-2 text-[14px]"
+            />
+          </div>
+          <div>
+            <label className="block text-[12.5px] font-medium text-slate-700">
+              Telegram URL
+            </label>
+            <input
+              {...register("telegram_url", { required: true })}
+              className="mt-1 w-full rounded-lg border border-slate-200 px-3.5 py-2 text-[14px]"
+            />
+          </div>
+          <div>
+            <label className="block text-[12.5px] font-medium text-slate-700">
+              Status
+            </label>
+            <select
+              {...register("status")}
+              className="mt-1 w-full rounded-lg border border-slate-200 px-3.5 py-2 text-[14px]"
+            >
+              <option value="published">Published</option>
+              <option value="draft">Draft</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label className="block text-[12.5px] font-medium text-slate-700">
+            Hero Bio
+          </label>
+          <textarea
+            rows={3}
+            {...register("hero_bio", { required: true })}
+            className="mt-1 w-full rounded-lg border border-slate-200 px-3.5 py-2 text-[14px]"
+          />
+        </div>
+
+        <div>
+          <label className="block text-[12.5px] font-medium text-slate-700">
+            About Me Paragraphs (separate paragraphs with a blank line)
+          </label>
+          <textarea
+            rows={5}
+            {...register("about_text", { required: true })}
+            className="mt-1 w-full rounded-lg border border-slate-200 px-3.5 py-2 text-[14px]"
+          />
+        </div>
+
+        <div className="grid grid-cols-1 gap-4 rounded-xl border border-slate-100 bg-slate-50 p-4 sm:grid-cols-2">
+          <div>
+            <p className="mb-2 text-[12.5px] font-medium text-slate-700">
+              Profile Photo (Supabase Storage)
+            </p>
+            <StorageUploader
+              folder="avatars"
+              accept="image/jpeg,image/png,image/webp"
+              label="Upload Profile Photo"
+              currentUrl={avatarUrl}
+              onUploaded={(url) => {
+                setAvatarUrl(url);
+                setValue("avatar_url", url);
+              }}
+            />
+          </div>
+          <div>
+            <p className="mb-2 text-[12.5px] font-medium text-slate-700">
+              Resume PDF (Supabase Storage)
+            </p>
+            <StorageUploader
+              folder="resumes"
+              accept="application/pdf"
+              label="Upload Resume PDF"
+              currentUrl={resumeUrl}
+              onUploaded={(url) => {
+                setResumeUrl(url);
+                setValue("resume_url", url);
+              }}
+            />
+          </div>
+        </div>
+
+        <button
+          type="submit"
+          disabled={saving}
+          className="inline-flex items-center gap-2 rounded-lg bg-[#4338CA] px-5 py-2.5 text-[14px] font-medium text-white hover:bg-[#3730A3] disabled:opacity-60 cursor-pointer"
+        >
+          <Save className="h-4 w-4" />
+          <span>{saving ? "Saving..." : "Save Profile"}</span>
+        </button>
+      </form>
+    </div>
+  );
+}

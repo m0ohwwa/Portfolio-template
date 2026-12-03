@@ -1,0 +1,33 @@
+import { NextResponse } from "next/server";
+import { requireAdminAndClient } from "@/lib/api/admin-crud";
+
+export async function GET() {
+  const { supabase, errorResponse } = await requireAdminAndClient();
+  if (errorResponse || !supabase) return errorResponse!;
+
+  const [projCats, skillCats] = await Promise.all([
+    supabase
+      .from("project_categories")
+      .select("id, slug, label, display_order")
+      .order("display_order", { ascending: true }),
+    supabase
+      .from("skill_categories")
+      .select("id, slug, label, short_label, display_order")
+      .order("display_order", { ascending: true }),
+  ]);
+
+  if (projCats.error || skillCats.error) {
+    return NextResponse.json(
+      { error: projCats.error?.message ?? skillCats.error?.message },
+      { status: 500 }
+    );
+  }
+
+  return NextResponse.json(
+    {
+      projectCategories: projCats.data ?? [],
+      skillCategories: skillCats.data ?? [],
+    },
+    { status: 200 }
+  );
+}

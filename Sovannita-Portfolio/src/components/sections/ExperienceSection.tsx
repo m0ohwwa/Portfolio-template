@@ -1,0 +1,136 @@
+"use client";
+
+import React, { useState } from "react";
+import { EXPERIENCE_DATA } from "@/data/portfolio";
+import type { ExperienceItem } from "@/types/portfolio";
+
+interface ExperienceSectionProps {
+  experiences?: ExperienceItem[];
+}
+
+export function ExperienceSection({
+  experiences = EXPERIENCE_DATA,
+}: ExperienceSectionProps) {
+  const [activeId, setActiveId] = useState<string>(experiences[0]?.id ?? "");
+
+  const activeExperience =
+    experiences.find((item) => item.id === activeId) ?? experiences[0];
+
+  return (
+    <section
+      aria-label="Experience"
+      className="mx-auto max-w-[1160px] px-4 pt-2 pb-14 sm:px-8"
+    >
+      {/* Experience Sub-navigation Pills */}
+      <div
+        role="tablist"
+        aria-label="Experience Roles"
+        className="flex flex-wrap items-center justify-center gap-2.5"
+      >
+        {experiences.map((item) => {
+          const isActive = item.id === activeId;
+          return (
+            <button
+              key={item.id}
+              type="button"
+              role="tab"
+              aria-selected={isActive}
+              onClick={() => setActiveId(item.id)}
+              className={`rounded-full px-4 py-1.5 text-[12px] font-medium transition cursor-pointer ${
+                isActive
+                  ? "bg-[#3B30D6] text-white shadow-sm"
+                  : "border border-slate-200 bg-white text-slate-600 hover:border-indigo-300 hover:text-indigo-600"
+              }`}
+            >
+              {item.tabLabel}
+            </button>
+          );
+        })}
+      </div>
+
+      {/* Main Experience Card */}
+      <article className="mt-7 rounded-3xl border border-slate-200/90 bg-white p-7 shadow-[0_1px_3px_rgba(15,23,42,0.02)] sm:p-10 min-h-[430px] flex flex-col justify-between">
+        {activeExperience.isLoadingCard ? (
+          <div className="my-auto flex flex-col items-center justify-center py-8 text-center">
+            <h2 className="text-[42px] font-medium leading-tight text-[#0F172A] sm:text-[54px]">
+              {activeExperience.roleTitle}
+            </h2>
+            <p className="mt-1 bg-gradient-to-r from-[#4F46E5] to-[#0EA5E9] bg-clip-text text-[36px] font-bold leading-tight text-transparent sm:text-[46px]">
+              {activeExperience.companyName}
+            </p>
+
+            <div className="mt-8 w-full max-w-[440px]">
+              <div className="h-3 w-full overflow-hidden rounded-full bg-slate-200">
+                <div
+                  className="h-full rounded-full"
+                  style={{
+                    width: "70%",
+                    background:
+                      "linear-gradient(90deg, #4F46E5 0%, #0EA5E9 100%)",
+                  }}
+                />
+              </div>
+              <div className="mt-2 flex items-center justify-between text-[12px] text-slate-500">
+                <span>Experience.render()</span>
+                <span>{activeExperience.dateRange}</span>
+              </div>
+            </div>
+
+            <p className="mt-7 text-[16px] text-slate-600">
+              Still loading... unlike my career, which is in progress.
+            </p>
+          </div>
+        ) : (
+          <>
+            <div>
+              <div className="flex flex-wrap items-start justify-between gap-4">
+                <div>
+                  <h2 className="text-[28px] font-medium leading-snug text-[#0F172A] sm:text-[34px]">
+                    {activeExperience.roleTitle}
+                  </h2>
+                  <p className="mt-0.5 text-[18px] font-normal text-[#4F46E5]">
+                    {activeExperience.companyName}
+                  </p>
+                  <p className="mt-1 flex items-center gap-2 text-[14px] text-slate-500">
+                    <span aria-hidden="true">•</span>
+                    <span>{activeExperience.location}</span>
+                  </p>
+                </div>
+
+                <span className="rounded-full border border-slate-200 bg-slate-50/70 px-6 py-2 text-[13px] font-medium text-slate-700">
+                  {activeExperience.dateRange}
+                </span>
+              </div>
+
+              <ul className="mt-8 space-y-4">
+                {activeExperience.responsibilities.map((point, idx) => (
+                  <li
+                    key={idx}
+                    className="flex items-start gap-3.5 text-[15px] leading-[1.65] text-slate-600"
+                  >
+                    <span
+                      className="mt-2 h-2.5 w-2.5 shrink-0 rounded-full bg-[#10B981]"
+                      aria-hidden="true"
+                    />
+                    <span>{point}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="mt-8 flex flex-wrap gap-3 border-t border-slate-100 pt-6">
+              {activeExperience.skillsUsed.map((skill) => (
+                <span
+                  key={skill}
+                  className="rounded-lg border border-slate-200/70 bg-[#F1F5F9] px-5 py-2 text-[13px] text-slate-700"
+                >
+                  {skill}
+                </span>
+              ))}
+            </div>
+          </>
+        )}
+      </article>
+    </section>
+  );
+}

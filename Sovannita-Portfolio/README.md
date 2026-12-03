@@ -1,0 +1,67 @@
+# Sovannita Touch Portfolio & Private Admin CMS
+
+A production-quality personal developer portfolio and private Admin CMS built with **Next.js App Router**, **React**, **TypeScript**, **Tailwind CSS**, **Supabase (PostgreSQL, Auth, Storage, RLS)**, **Zod**, and **React Hook Form**.
+
+## Features
+
+- **Public Portfolio** (`/`): Recreated from `design-reference/WEB.pdf` with seven sections — Home, About, Education & Certificates, Projects, Experience, Skills, and Contact.
+- **Private Admin CMS** (`/admin`): Protected by Next.js middleware, server-side Supabase Auth session verification (`getUser()`), and `admin_users` authorization checks.
+  - Manage Profile (including Avatar & Resume PDF uploads), Education, Certificates, Projects (with image uploads), Experiences, Skills, Languages, Social Links, and Contact Messages Inbox.
+  - Supports Draft/Published visibility and Zod server-side validation.
+
+## Local Setup
+
+1. Install dependencies:
+   ```bash
+   cd Sovannita-Portfolio
+   npm install
+   ```
+
+2. Create `.env.local` from `.env.example`:
+   ```bash
+   cp .env.example .env.local
+   ```
+   Fill in your Supabase project values:
+   - `NEXT_PUBLIC_SUPABASE_URL`
+   - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+   - `ADMIN_EMAIL`
+
+3. Apply Supabase SQL migrations in the Supabase SQL Editor (in order):
+   1. `supabase/migrations/001_initial_schema.sql`
+   2. `supabase/migrations/002_rls_policies.sql`
+   3. `supabase/seed.sql`
+
+4. Create your single authorized Admin user in Supabase:
+   - In **Authentication → Providers → Email**, disable public sign-ups (**Allow new users to sign up** = OFF).
+   - In **Authentication → Users**, create your admin user and copy its `User UID`.
+   - Run in SQL Editor:
+     ```sql
+     INSERT INTO public.admin_users (user_id, email)
+     VALUES ('YOUR_USER_UID', 'your-admin-email@example.com');
+     ```
+
+5. Run locally:
+   ```bash
+   npm run dev
+   ```
+
+## Verification Scripts
+
+```bash
+npx tsc --noEmit
+npm run lint
+npm run build
+npm run test:db
+npm run test:auth
+npm run test:crud
+```
+
+## Deploying to Vercel
+
+1. Push the repository to GitHub (`.gitignore` excludes `.env.local` and `node_modules`).
+2. Import the repository in **Vercel** and set **Root Directory** to `Sovannita-Portfolio`.
+3. Add Environment Variables in Vercel Project Settings:
+   - `NEXT_PUBLIC_SUPABASE_URL`
+   - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+   - `ADMIN_EMAIL`
+4. Deploy.

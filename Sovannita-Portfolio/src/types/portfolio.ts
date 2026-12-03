@@ -1,0 +1,140 @@
+export type SectionId =
+  | "home"
+  | "about"
+  | "education"
+  | "project"
+  | "experience"
+  | "skill"
+  | "contact";
+
+export interface NavItem {
+  id: SectionId;
+  label: string;
+}
+
+export interface SocialLink {
+  id: string;
+  platform: "github" | "spotify" | "instagram" | "facebook" | "telegram";
+  label: string;
+  url: string;
+  placement: "hero" | "contact" | "both";
+}
+
+export interface ProfileData {
+  brandName: string;
+  brandSubtitle: string;
+  heroTitleTop: string;
+  heroTitleBottom: string;
+  heroHighlight: string;
+  availabilityText: string;
+  locationText: string;
+  locationSubtitle: string;
+  heroBio: string;
+  avatarUrl?: string | null;
+  resumeUrl: string;
+  aboutParagraphs: string[];
+  directEmail: string;
+  telegramHandle: string;
+  telegramUrl: string;
+}
+
+export interface LanguageItem {
+  id: string;
+  name: string;
+  subtitle?: string;
+  badgeLabel: string;
+  proficiencyLabel: string;
+  percentage: number;
+  description: string;
+}
+
+export interface EducationItem {
+  id: string;
+  institution: string;
+  degree: string;
+  periodLabel: string;
+  statusText: string;
+  focusTitle: string;
+  focusPoints: string[];
+  tagsTitle: string;
+  tags: string[];
+}
+
+export interface CertificateItem {
+  id: string;
+  title: string;
+  issuer: string;
+  completionLabel: string;
+  description: string;
+  tags: string[];
+}
+
+export type ProjectCategoryId =
+  | "web-1"
+  | "web-2"
+  | "wbd-1"
+  | "wbd-2"
+  | "web-pj"
+  | "flask"
+  | "django"
+  | "ecommerce";
+
+export interface ProjectCategory {
+  id: ProjectCategoryId;
+  label: string;
+}
+
+export interface ProjectItem {
+  id: string;
+  categoryId: ProjectCategoryId;
+  title: string;
+  subtitle: string;
+  description: string;
+  techStack: string[];
+  architectureSummary: string;
+  imageUrl?: string | null;
+  liveUrl: string;
+  githubUrl: string;
+}
+
+export interface ExperienceItem {
+  id: string;
+  tabLabel: string;
+  roleTitle: string;
+  companyName: string;
+  location: string;
+  dateRange: string;
+  responsibilities: string[];
+  skillsUsed: string[];
+  isLoadingCard?: boolean;
+}
+
+export type SkillCategoryId =
+  | "languages"
+  | "frontend"
+  | "backend"
+  | "database"
+  | "mobile"
+  | "cloud-devops"
+  | "tools"
+  | "version-control";
+
+export interface SkillCategory {
+  id: SkillCategoryId;
+  label: string;
+  shortLabel: string;
+}
+
+export type ProficiencyLevel = "Proficient" | "Intermediate" | "Learning";
+
+export interface SkillItem {
+  id: string;
+  categoryId: SkillCategoryId;
+  name: string;
+  description: string;
+  percentage: number;
+  proficiencyLevel: ProficiencyLevel;
+  dotColor: string;
+  barColor: string;
+  hasLeftAccent?: boolean;
+}
