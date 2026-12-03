@@ -11,9 +11,16 @@ export type AdminAuthResult =
     };
 
 export async function isAuthorizedAdminUser(user: User): Promise<boolean> {
-  const adminEmailEnv = process.env.ADMIN_EMAIL?.trim().toLowerCase();
-  if (adminEmailEnv && user.email?.toLowerCase() !== adminEmailEnv) {
-    return false;
+  const adminEmailEnv = process.env.ADMIN_EMAIL?.trim();
+  if (adminEmailEnv) {
+    const allowedEmails = adminEmailEnv
+      .split(",")
+      .map((e) => e.trim().toLowerCase())
+      .filter(Boolean);
+    const userEmail = user.email?.toLowerCase() ?? "";
+    if (allowedEmails.length > 0 && !allowedEmails.includes(userEmail)) {
+      return false;
+    }
   }
 
   const supabase = await createClient();
