@@ -94,11 +94,11 @@ export function SkillsSection({
       </div>
 
       {/* 3-Column Skill Cards Grid */}
-      <div className="mt-7 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-7 grid grid-cols-1 content-start gap-4 md:grid-cols-2 lg:min-h-[470px] lg:grid-cols-3">
         {filteredSkills.map((skill) => (
           <article
             key={skill.id}
-            className="relative overflow-hidden rounded-xl border border-slate-200/90 bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.02)]"
+            className="relative flex h-full min-h-[144px] flex-col justify-between overflow-hidden rounded-xl border border-slate-200/90 bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.02)]"
           >
             {skill.hasLeftAccent && (
               <span
