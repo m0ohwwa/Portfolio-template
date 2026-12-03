@@ -58,6 +58,7 @@ export function Navbar({
         >
           <ul
             data-tablist-container
+            data-nav-bar="main"
             className="flex items-center gap-1 lg:gap-2"
           >
             {NAV_ITEMS.map((item) => {

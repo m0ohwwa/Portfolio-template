@@ -70,6 +70,7 @@ export function SkillsSection({
       <div
         role="tablist"
         data-tablist-container
+        data-nav-bar="sub"
         aria-label="Skill Categories"
         className="flex flex-wrap items-center justify-center gap-2.5"
       >

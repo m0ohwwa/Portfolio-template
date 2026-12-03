@@ -26,6 +26,7 @@ export function ExperienceSection({
       <div
         role="tablist"
         data-tablist-container
+        data-nav-bar="sub"
         aria-label="Experience Roles"
         className="flex flex-wrap items-center justify-center gap-2.5"
       >

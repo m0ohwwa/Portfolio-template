@@ -22,7 +22,15 @@ export function PortfolioShell({ data }: PortfolioShellProps) {
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+      if (
+        e.key !== "ArrowLeft" &&
+        e.key !== "ArrowRight" &&
+        e.key !== "ArrowUp" &&
+        e.key !== "ArrowDown"
+      ) {
+        return;
+      }
+
       const target = e.target as HTMLElement | null;
       if (!target) return;
       const tag = target.tagName;
@@ -31,9 +39,38 @@ export function PortfolioShell({ data }: PortfolioShellProps) {
         tag === "TEXTAREA" ||
         tag === "SELECT" ||
         target.isContentEditable ||
-        target.closest('[role="tablist"]') ||
         target.closest('[role="dialog"]')
       ) {
+        return;
+      }
+
+      if (e.key === "ArrowDown") {
+        if (!target.closest('[data-nav-bar="sub"]')) {
+          const activeSubTab = document.querySelector<HTMLElement>(
+            '[data-nav-bar="sub"] [aria-selected="true"]'
+          );
+          if (activeSubTab) {
+            e.preventDefault();
+            activeSubTab.focus();
+          }
+        }
+        return;
+      }
+
+      if (e.key === "ArrowUp") {
+        if (target.closest('[data-nav-bar="sub"]')) {
+          const activeMainTab = document.querySelector<HTMLElement>(
+            '[data-nav-bar="main"] [aria-current="page"]'
+          );
+          if (activeMainTab) {
+            e.preventDefault();
+            activeMainTab.focus();
+          }
+        }
+        return;
+      }
+
+      if (target.closest('[role="tablist"]')) {
         return;
       }
 

@@ -39,6 +39,7 @@ export function ProjectsSection({
       <div
         role="tablist"
         data-tablist-container
+        data-nav-bar="sub"
         aria-label="Project Categories"
         className="flex flex-wrap items-center justify-center gap-2.5"
       >
