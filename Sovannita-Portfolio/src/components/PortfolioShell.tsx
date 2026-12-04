@@ -103,6 +103,7 @@ export function PortfolioShell({ data }: PortfolioShellProps) {
         onSelectSection={handleSelectSection}
         brandName={data.profile.brandName}
         brandSubtitle={data.profile.brandSubtitle}
+        avatarUrl={data.profile.avatarUrl}
       />
 
       <main className="pt-2">

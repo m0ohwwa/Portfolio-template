@@ -11,6 +11,7 @@ interface NavbarProps {
   onSelectSection: (section: SectionId) => void;
   brandName?: string;
   brandSubtitle?: string;
+  avatarUrl?: string | null;
 }
 
 export function Navbar({
@@ -18,6 +19,7 @@ export function Navbar({
   onSelectSection,
   brandName = PROFILE_DATA.brandName,
   brandSubtitle = PROFILE_DATA.brandSubtitle,
+  avatarUrl,
 }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -36,10 +38,19 @@ export function Navbar({
           className="flex items-center gap-3 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded-lg"
         >
           <span
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#1E56D9] p-[3.5px] shadow-sm"
+            className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#1E56D9] p-[3px] shadow-sm"
             aria-hidden="true"
           >
-            <span className="h-full w-full rounded-full bg-[#09122C]" />
+            {avatarUrl ? (
+              /* eslint-disable-next-line @next/next/no-img-element */
+              <img
+                src={avatarUrl}
+                alt={brandName}
+                className="h-full w-full rounded-full object-cover"
+              />
+            ) : (
+              <span className="h-full w-full rounded-full bg-[#09122C]" />
+            )}
           </span>
           <span className="flex flex-col leading-tight">
             <span className="font-serif text-[16px] font-semibold tracking-tight text-[#0F172A]">
