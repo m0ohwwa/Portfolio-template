@@ -45,6 +45,11 @@ export function ContactSection({
       s.platform !== "github" &&
       (s.placement === "contact" || s.placement === "both")
   );
+  const contactSocialUrls: Partial<Record<SocialLink["platform"], string>> = {
+    spotify: "https://open.spotify.com/user/31sj6qilthrxosnupbydd2auvnuq",
+    instagram: "https://www.instagram.com/kkgum_/",
+    facebook: "https://web.facebook.com/mcdonalddeu",
+  };
 
   const handleCopyEmail = async () => {
     try {
@@ -175,7 +180,7 @@ export function ContactSection({
               <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#0D9488] text-white">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src="https://i.pinimg.com/736x/59/7a/33/597a33b75ab84f6c934c4e27de978f00.jpg"
+                  src="/location-pin.png"
                   alt=""
                   className="h-5 w-5 object-contain"
                 />
@@ -206,11 +211,14 @@ export function ContactSection({
 
             <div className="mt-4 grid grid-cols-3 gap-2.5">
               {contactSocials.map((social) => {
+                const socialUrl =
+                  contactSocialUrls[social.platform] ?? social.url;
+
                 if (social.platform === "spotify") {
                   return (
                     <a
                       key={social.id}
-                      href={social.url}
+                      href={socialUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="flex flex-col items-center justify-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50/60 py-3 text-[12px] font-medium text-emerald-700 transition hover:bg-emerald-50"
@@ -224,7 +232,7 @@ export function ContactSection({
                   return (
                     <a
                       key={social.id}
-                      href={social.url}
+                      href={socialUrl}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="flex flex-col items-center justify-center gap-1.5 rounded-xl border border-pink-200 bg-pink-50/60 py-3 text-[12px] font-medium text-pink-600 transition hover:bg-pink-50"
@@ -237,7 +245,7 @@ export function ContactSection({
                 return (
                   <a
                     key={social.id}
-                    href={social.url}
+                    href={socialUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex flex-col items-center justify-center gap-1.5 rounded-xl border border-blue-200 bg-blue-50/60 py-3 text-[12px] font-medium text-blue-600 transition hover:bg-blue-50"
