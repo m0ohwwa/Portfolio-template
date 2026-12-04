@@ -12,9 +12,7 @@ export function AppearanceRuntime() {
   const pathname = usePathname();
 
   useEffect(() => {
-    if (!pathname || pathname === "/admin" || pathname.startsWith("/admin/")) {
-      return;
-    }
+    if (!pathname) return;
 
     const colorScheme = window.matchMedia("(prefers-color-scheme: dark)");
     let settings = readAppearanceSettings();

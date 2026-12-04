@@ -6,6 +6,7 @@ import { AlertBanner } from "@/components/admin/AdminUi";
 import {
   APPEARANCE_DIRECTIONS,
   DEFAULT_APPEARANCE_SETTINGS,
+  applyAppearanceSettings,
   getAppearanceSettingsSnapshot,
   getBackgroundCss,
   getServerAppearanceSettingsSnapshot,
@@ -237,10 +238,15 @@ export function AppearanceManager() {
             id="appearance-mode"
             value={settings.mode}
             onChange={(event) => {
-            updateAppearanceDraft({
-              ...settings,
+              const nextSettings = {
+                ...settings,
                 mode: event.target.value as AppearanceSettings["mode"],
-            });
+              };
+              updateAppearanceDraft(nextSettings);
+              applyAppearanceSettings(
+                nextSettings,
+                window.matchMedia("(prefers-color-scheme: dark)").matches,
+              );
               setSuccess(null);
               setError(null);
             }}
@@ -253,11 +259,12 @@ export function AppearanceManager() {
         </div>
 
         <div
-          className={`rounded-xl border p-5 ${
-            previewIsDark
-              ? "border-slate-700 bg-slate-900 text-white"
-              : "border-slate-200 bg-slate-50 text-slate-900"
-          }`}
+          className="rounded-xl border p-5"
+          style={{
+            backgroundColor: previewIsDark ? "#0f172a" : "#f8fafc",
+            borderColor: previewIsDark ? "#334155" : "#e2e8f0",
+            color: previewIsDark ? "#f8fafc" : "#0f172a",
+          }}
         >
           <p className="font-semibold">
             {previewIsDark ? "Dark mode preview" : "Light mode preview"}

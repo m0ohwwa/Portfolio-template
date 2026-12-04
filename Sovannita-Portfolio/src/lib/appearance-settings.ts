@@ -205,11 +205,6 @@ export const APPEARANCE_INIT_SCRIPT = `
   const root = document.documentElement;
   const storageKey = ${JSON.stringify(APPEARANCE_STORAGE_KEY)};
   const defaults = ${JSON.stringify(DEFAULT_APPEARANCE_SETTINGS)};
-  const isAdminPath =
-    window.location.pathname === "/admin" ||
-    window.location.pathname.startsWith("/admin/");
-
-  if (isAdminPath) return;
 
   const isRecord = (value) =>
     typeof value === "object" && value !== null && !Array.isArray(value);
