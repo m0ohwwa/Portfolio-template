@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import {
   Award,
   Briefcase,
+  ChevronDown,
   Code2,
   FolderKanban,
   GraduationCap,
@@ -16,9 +17,11 @@ import {
   Menu,
   Paintbrush,
   Share2,
+  Settings2,
   User,
   X,
 } from "lucide-react";
+import { LogoutButton } from "@/components/admin/LogoutButton";
 
 const ADMIN_LINKS = [
   { href: "/admin", label: "Overview", icon: LayoutDashboard },
@@ -31,15 +34,18 @@ const ADMIN_LINKS = [
   { href: "/admin/skills", label: "Skills", icon: Code2 },
   { href: "/admin/languages", label: "Languages", icon: Languages },
   { href: "/admin/social-links", label: "Social Links", icon: Share2 },
-  { href: "/admin/appearance", label: "Appearance", icon: Paintbrush },
   { href: "/admin/messages", label: "Messages", icon: Mail },
 ];
 
 export function AdminSidebar() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [settingsOpen, setSettingsOpen] = useState(
+    pathname.startsWith("/admin/appearance"),
+  );
+  const isAppearanceActive = pathname.startsWith("/admin/appearance");
 
-  const navContent = (
+  const navContent = (settingsMenuId: string) => (
     <nav aria-label="Admin Sidebar" className="space-y-1">
       {ADMIN_LINKS.map((item) => {
         const Icon = item.icon;
@@ -64,6 +70,43 @@ export function AdminSidebar() {
           </Link>
         );
       })}
+      <div>
+        <button
+          type="button"
+          aria-expanded={settingsOpen}
+          aria-controls={settingsMenuId}
+          onClick={() => setSettingsOpen((value) => !value)}
+          className="flex w-full items-center gap-3 rounded-xl px-3.5 py-2.5 text-[13.5px] font-medium text-slate-600 transition hover:bg-slate-100 hover:text-slate-900"
+        >
+          <Settings2 className="h-4 w-4 shrink-0" />
+          <span className="flex-1 text-left">Settings</span>
+          <ChevronDown
+            className={`h-4 w-4 transition-transform ${
+              settingsOpen ? "rotate-180" : ""
+            }`}
+          />
+        </button>
+        {settingsOpen && (
+          <div
+            id={settingsMenuId}
+            className="ml-4 mt-1 space-y-1 border-l border-slate-200 pl-3"
+          >
+            <Link
+              href="/admin/appearance"
+              onClick={() => setOpen(false)}
+              className={`flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-[13.5px] font-medium transition ${
+                isAppearanceActive
+                  ? "bg-[#4338CA] text-white shadow-xs"
+                  : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+              }`}
+            >
+              <Paintbrush className="h-4 w-4 shrink-0" />
+              <span>Appearance</span>
+            </Link>
+            <LogoutButton onClick={() => setOpen(false)} />
+          </div>
+        )}
+      </div>
     </nav>
   );
 
@@ -80,14 +123,14 @@ export function AdminSidebar() {
         </button>
         {open && (
           <div className="mt-2 rounded-2xl border border-slate-200 bg-white p-3 shadow-sm">
-            {navContent}
+            {navContent("admin-settings-menu-mobile")}
           </div>
         )}
       </div>
 
       <aside className="hidden w-60 shrink-0 lg:block">
         <div className="sticky top-6 rounded-2xl border border-slate-200 bg-white p-3">
-          {navContent}
+          {navContent("admin-settings-menu-desktop")}
         </div>
       </aside>
     </>
