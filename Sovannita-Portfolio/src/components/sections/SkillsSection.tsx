@@ -102,10 +102,10 @@ export function SkillsSection({
                   }
                 )
               }
-              className={`inline-flex items-center gap-2 rounded-lg px-4 py-2 text-[13px] font-medium transition cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 ${
+              className={`inline-flex items-center gap-2 px-4 py-2 text-[13px] font-medium transition-all duration-150 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 ${
                 isActive && showActivePill
-                  ? "bg-[#3B30D6] text-white shadow-sm"
-                  : "border border-slate-200 bg-white text-slate-600 hover:border-indigo-300 hover:text-indigo-600"
+                  ? "rounded-full bg-gradient-to-r from-[#4F46E5] to-[#0EA5E9] text-white shadow-sm"
+                  : "rounded-lg border border-slate-200 bg-white text-slate-600 hover:border-indigo-300 hover:text-indigo-600"
               }`}
             >
               {renderCategoryIcon(category.id)}
