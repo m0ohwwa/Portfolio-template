@@ -21,9 +21,16 @@ export function AboutSection({
         <article className="rounded-2xl border border-slate-200/90 bg-white px-6 py-7 shadow-[0_1px_3px_rgba(15,23,42,0.02)] sm:px-10 sm:py-8">
           <div className="flex items-center gap-3.5">
             <span
-              className="h-9 w-9 shrink-0 rounded-xl bg-[#EEF2FF]"
+              className="h-9 w-9 shrink-0 overflow-hidden rounded-xl bg-[#EEF2FF]"
               aria-hidden="true"
-            />
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="https://i.pinimg.com/736x/49/46/df/4946dfd4121505a07da1d96a2553dede.jpg"
+                alt=""
+                className="h-full w-full object-cover"
+              />
+            </span>
             <h2 className="font-serif text-[20px] font-semibold text-slate-900">
               About Me
             </h2>
