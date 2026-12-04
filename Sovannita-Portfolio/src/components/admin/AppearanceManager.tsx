@@ -9,6 +9,7 @@ import {
   applyAppearanceSettings,
   getAppearanceSettingsSnapshot,
   getBackgroundCss,
+  getBackgroundTextColor,
   getServerAppearanceSettingsSnapshot,
   parseAppearanceSettings,
   saveAppearanceSettings,
@@ -194,7 +195,7 @@ export function AppearanceManager() {
             className="flex min-h-36 items-center justify-center rounded-xl border border-slate-200 p-6 text-center transition-colors"
             style={{
               background: getBackgroundCss(settings.theme.background),
-              color: previewIsDark ? "#f8fafc" : "#0f172a",
+              color: getBackgroundTextColor(settings.theme.background),
             }}
           >
             <div>
@@ -263,7 +264,7 @@ export function AppearanceManager() {
           style={{
             backgroundColor: previewIsDark ? "#0f172a" : "#f8fafc",
             borderColor: previewIsDark ? "#334155" : "#e2e8f0",
-            color: previewIsDark ? "#f8fafc" : "#0f172a",
+            color: previewIsDark ? "#ffffff" : "#000000",
           }}
         >
           <p className="font-semibold">

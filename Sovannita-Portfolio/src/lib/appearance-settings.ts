@@ -207,6 +207,38 @@ function getBackgroundThemeColor(
     .join("")}`;
 }
 
+function getBackgroundLuminance(color: string): number {
+  const channel = (offset: number) => {
+    const value =
+      Number.parseInt(color.slice(offset, offset + 2), 16) / 255;
+    return value <= 0.04045
+      ? value / 12.92
+      : ((value + 0.055) / 1.055) ** 2.4;
+  };
+
+  return (
+    0.2126 * channel(1) +
+    0.7152 * channel(3) +
+    0.0722 * channel(5)
+  );
+}
+
+function getBackgroundTextContrast(
+  background: AppearanceSettings["theme"]["background"],
+): "light" | "dark" {
+  return getBackgroundLuminance(getBackgroundThemeColor(background)) < 0.179
+    ? "light"
+    : "dark";
+}
+
+export function getBackgroundTextColor(
+  background: AppearanceSettings["theme"]["background"],
+): string {
+  return getBackgroundTextContrast(background) === "light"
+    ? "#ffffff"
+    : "#000000";
+}
+
 export function applyAppearanceSettings(
   settings: AppearanceSettings,
   systemPrefersDark: boolean,
@@ -217,6 +249,9 @@ export function applyAppearanceSettings(
   const root = document.documentElement;
 
   root.dataset.theme = isDark ? "dark" : "light";
+  root.dataset.textContrast = getBackgroundTextContrast(
+    settings.theme.background,
+  );
   root.dataset.customBackground =
     settings.theme.background.type === "gradient" ||
     settings.theme.background.color.toLowerCase() !==
@@ -261,6 +296,18 @@ export const APPEARANCE_INIT_SCRIPT = `
       })
       .join("")}\`;
   };
+  const getTextContrast = (background) => {
+    const color = getThemeColor(background);
+    const channel = (offset) => {
+      const value = Number.parseInt(color.slice(offset, offset + 2), 16) / 255;
+      return value <= 0.04045
+      ? value / 12.92
+      : ((value + 0.055) / 1.055) ** 2.4;
+    };
+    const luminance =
+      0.2126 * channel(1) + 0.7152 * channel(3) + 0.0722 * channel(5);
+    return luminance < 0.179 ? "light" : "dark";
+  };
   const isValid = (value) =>
     isRecord(value) &&
     isRecord(value.theme) &&
@@ -302,6 +349,7 @@ export const APPEARANCE_INIT_SCRIPT = `
         : \`linear-gradient(\${background.direction}, \${background.color1}, \${background.color2})\`;
 
     root.dataset.theme = isDark ? "dark" : "light";
+    root.dataset.textContrast = getTextContrast(background);
     root.dataset.customBackground =
       background.type === "gradient" ||
       background.color.toLowerCase() !==
