@@ -38,7 +38,7 @@ export default async function AdminLoginPage({
         href="/"
         className="mt-6 text-[13px] font-medium text-slate-500 hover:text-indigo-600"
       >
-        ← Back to Public Portfolio
+        Back
       </Link>
     </div>
   );

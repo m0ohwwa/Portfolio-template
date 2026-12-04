@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Lock, LogIn } from "lucide-react";
+import { Lock } from "lucide-react";
 
 interface AdminLoginFormProps {
   redirectTo?: string;
@@ -55,19 +55,14 @@ export function AdminLoginForm({
   };
 
   return (
-    <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
-      <div className="flex items-center gap-3">
-        <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-r from-[#4F46E5] to-[#0EA5E9] text-white">
+    <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white px-8 py-8 shadow-sm">
+      <div className="mb-5 flex flex-col items-center text-center">
+        <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-r from-[#4F46E5] to-[#0EA5E9] text-white">
           <Lock className="h-5 w-5" />
         </span>
-        <div>
-          <h1 className="text-[20px] font-semibold text-slate-900">
-            Admin Sign In
-          </h1>
-          <p className="text-[12.5px] text-slate-500">
-            Sovannita Touch Portfolio CMS
-          </p>
-        </div>
+        <h1 className="mt-2 text-[13px] font-semibold text-sky-600">
+          Sign in as Admin
+        </h1>
       </div>
 
       {error && (
@@ -79,13 +74,13 @@ export function AdminLoginForm({
         </div>
       )}
 
-      <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+      <form onSubmit={handleSubmit} className="space-y-4">
         <div>
           <label
             htmlFor="admin-email"
-            className="block text-[12.5px] font-medium text-slate-700"
+            className="block text-[11px] font-medium text-slate-700"
           >
-            Administrator Email
+            Email
           </label>
           <input
             id="admin-email"
@@ -94,15 +89,15 @@ export function AdminLoginForm({
             autoComplete="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            placeholder="admin@example.com"
-            className="mt-1.5 w-full rounded-lg border border-slate-200 bg-slate-50/70 px-4 py-2.5 text-[14px] text-slate-900 focus:border-indigo-400 focus:bg-white focus:outline-none"
+            placeholder="Enter your email"
+            className="mt-2 w-full rounded-lg border border-slate-200 bg-slate-50/70 px-4 py-3 text-[13px] text-slate-900 focus:border-indigo-400 focus:bg-white focus:outline-none"
           />
         </div>
 
         <div>
           <label
             htmlFor="admin-password"
-            className="block text-[12.5px] font-medium text-slate-700"
+            className="block text-[11px] font-medium text-slate-700"
           >
             Password
           </label>
@@ -114,17 +109,16 @@ export function AdminLoginForm({
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             placeholder="••••••••"
-            className="mt-1.5 w-full rounded-lg border border-slate-200 bg-slate-50/70 px-4 py-2.5 text-[14px] text-slate-900 focus:border-indigo-400 focus:bg-white focus:outline-none"
+            className="mt-2 w-full rounded-lg border border-slate-200 bg-slate-50/70 px-4 py-3 text-[13px] text-slate-900 focus:border-indigo-400 focus:bg-white focus:outline-none"
           />
         </div>
 
         <button
           type="submit"
           disabled={loading}
-          className="mt-2 flex w-full items-center justify-center gap-2 rounded-lg bg-[#4338CA] py-2.5 text-[14px] font-medium text-white transition hover:bg-[#3730A3] disabled:opacity-60 cursor-pointer"
+          className="mt-1 flex w-full items-center justify-center rounded-lg bg-[#4338CA] py-3 text-[14px] font-medium text-white transition hover:bg-[#3730A3] disabled:opacity-60 cursor-pointer"
         >
-          <LogIn className="h-4 w-4" />
-          <span>{loading ? "Signing in..." : "Sign In"}</span>
+          <span>{loading ? "Signing in..." : "Log In"}</span>
         </button>
       </form>
     </div>
