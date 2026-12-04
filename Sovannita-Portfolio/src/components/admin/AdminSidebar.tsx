@@ -105,11 +105,12 @@ export function AdminSidebar() {
             <Link
               href="/"
               onClick={() => setOpen(false)}
-              aria-label="View public site"
-              title="View public site"
+              aria-label="View page"
+              title="View page"
               className="flex w-full items-center gap-3 rounded-xl px-3.5 py-2.5 text-[13.5px] font-medium text-slate-600 transition hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2"
             >
               <Eye className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>View page</span>
             </Link>
             <LogoutButton onClick={() => setOpen(false)} />
           </div>
