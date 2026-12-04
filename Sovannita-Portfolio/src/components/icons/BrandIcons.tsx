@@ -36,6 +36,33 @@ export function SpotifyBrandIcon({ className = "h-5 w-5" }: { className?: string
   );
 }
 
+export function GmailBrandIcon({ className = "h-5 w-5" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 48 48" className={className} aria-hidden="true">
+      <path
+        fill="#4285F4"
+        d="M6.5 39.5H12V25.3l-7.9-6.4v17.1c0 1.9 1.5 3.5 3.4 3.5z"
+      />
+      <path
+        fill="#34A853"
+        d="M36 39.5h5.5c1.9 0 3.5-1.5 3.5-3.5V18.9L36 25.3v14.2z"
+      />
+      <path
+        fill="#FBBC04"
+        d="M36 8.5v16.8l9-6.9v-8.2c0-4.2-4.8-6.6-8.1-4.1L36 8.5z"
+      />
+      <path
+        fill="#EA4335"
+        d="M12 25.3V8.5L24 18l12-9.5v16.8L24 34.8 12 25.3z"
+      />
+      <path
+        fill="#C5221F"
+        d="M4.1 10.2v8.2l7.9 6.9V8.5L8.3 6.1c-3.3-2.5-8.1-.1-8.1 4.1z"
+      />
+    </svg>
+  );
+}
+
 export function InstagramBrandIcon({ className = "h-5 w-5" }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
