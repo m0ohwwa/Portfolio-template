@@ -32,7 +32,7 @@ INSERT INTO public.profiles (
 
 -- 2. Social Links
 INSERT INTO public.social_links (id, platform, label, url, placement, display_order, status) VALUES
-  ('10000000-0000-0000-0000-000000000001', 'github', 'GitHub', 'https://github.com/m0ohwwa', 'hero', 1, 'published'),
+  ('10000000-0000-0000-0000-000000000001', 'github', 'GitHub', 'https://github.com/m0ohwwa', 'both', 1, 'published'),
   ('10000000-0000-0000-0000-000000000002', 'spotify', 'Spotify', 'https://open.spotify.com/user/31sj6qilthrxosnupbydd2auvnuq', 'both', 2, 'published'),
   ('10000000-0000-0000-0000-000000000003', 'instagram', 'Instagram', 'https://www.instagram.com/kkgum_/', 'both', 3, 'published'),
   ('10000000-0000-0000-0000-000000000004', 'facebook', 'Facebook', 'https://web.facebook.com/mcdonalddeu', 'both', 4, 'published')

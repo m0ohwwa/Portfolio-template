@@ -30,6 +30,10 @@ A production-quality personal developer portfolio and private Admin CMS built wi
    1. `supabase/migrations/001_initial_schema.sql`
    2. `supabase/migrations/002_rls_policies.sql`
    3. `supabase/seed.sql`
+   4. `supabase/migrations/003_contact_social_links.sql`
+
+   For an existing project, run `003_contact_social_links.sql` after the earlier
+   schema and seed scripts to add the Contact social links and update legacy defaults.
 
 4. Create your single authorized Admin user in Supabase:
    - In **Authentication → Providers → Email**, disable public sign-ups (**Allow new users to sign up** = OFF).

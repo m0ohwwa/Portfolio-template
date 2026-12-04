@@ -42,18 +42,8 @@ export function ContactSection({
   const contactSocials = socialLinks.filter(
     (s) =>
       s.platform !== "telegram" &&
-      (s.platform === "github" ||
-        s.placement === "contact" ||
-        s.placement === "both")
+      (s.placement === "contact" || s.placement === "both")
   );
-  const fallbackContactSocials = SOCIAL_LINKS.filter(
-    (social) =>
-      (social.platform === "spotify" || social.platform === "github") &&
-      !contactSocials.some(
-        (contactSocial) => contactSocial.platform === social.platform
-      )
-  );
-  contactSocials.push(...fallbackContactSocials);
 
   const handleCopyEmail = async () => {
     try {

@@ -49,7 +49,7 @@ export const SOCIAL_LINKS: SocialLink[] = [
     platform: "github",
     label: "GitHub",
     url: "https://github.com/m0ohwwa",
-    placement: "hero",
+    placement: "both",
   },
   {
     id: "social-spotify",

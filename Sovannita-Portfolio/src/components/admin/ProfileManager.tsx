@@ -82,7 +82,6 @@ export function ProfileManager({ mode = "profile" }: ProfileManagerProps) {
         }
         if (json.data) {
           const d = json.data;
-          const savedLocationSubtitle = String(d.location_subtitle ?? "");
           reset({
             brand_name: String(d.brand_name ?? ""),
             brand_subtitle: String(d.brand_subtitle ?? ""),
@@ -92,10 +91,7 @@ export function ProfileManager({ mode = "profile" }: ProfileManagerProps) {
             availability_text: String(d.availability_text ?? ""),
             is_available: Boolean(d.is_available ?? true),
             location_text: String(d.location_text ?? ""),
-            location_subtitle:
-              savedLocationSubtitle === "ICT & Tech Hub of Cambodia"
-                ? DEFAULT_CONTACT_ADDRESS
-                : savedLocationSubtitle,
+            location_subtitle: String(d.location_subtitle ?? ""),
             hero_bio: String(d.hero_bio ?? ""),
             about_text: Array.isArray(d.about_paragraphs)
               ? d.about_paragraphs.join("\n\n")
