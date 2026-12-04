@@ -29,7 +29,7 @@ export default async function AdminLoginPage({
   const initialError = params.error ? ERROR_MESSAGES[params.error] : undefined;
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-slate-50 px-4 py-12">
+    <div className="admin-theme flex min-h-screen flex-col items-center justify-center bg-transparent px-4 py-12">
       <AdminLoginForm
         redirectTo={params.redirectTo}
         initialError={initialError}
