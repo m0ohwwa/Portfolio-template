@@ -84,15 +84,7 @@ export interface CertificateItem {
   tags: string[];
 }
 
-export type ProjectCategoryId =
-  | "web-1"
-  | "web-2"
-  | "wbd-1"
-  | "wbd-2"
-  | "web-pj"
-  | "flask"
-  | "django"
-  | "ecommerce";
+export type ProjectCategoryId = string;
 
 export interface ProjectCategory {
   id: ProjectCategoryId;
@@ -115,6 +107,7 @@ export interface ProjectItem {
 export interface ExperienceItem {
   id: string;
   tabLabel: string;
+  categoryOrder?: number;
   roleTitle: string;
   companyName: string;
   location: string;
@@ -124,15 +117,7 @@ export interface ExperienceItem {
   isLoadingCard?: boolean;
 }
 
-export type SkillCategoryId =
-  | "languages"
-  | "frontend"
-  | "backend"
-  | "database"
-  | "mobile"
-  | "cloud-devops"
-  | "tools"
-  | "version-control";
+export type SkillCategoryId = string;
 
 export interface SkillCategory {
   id: SkillCategoryId;

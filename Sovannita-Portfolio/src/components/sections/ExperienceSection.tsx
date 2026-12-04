@@ -16,10 +16,16 @@ export function ExperienceSection({
   showActivePill = true,
   onActivateSubBar,
 }: ExperienceSectionProps) {
-  const [activeId, setActiveId] = useState<string>(experiences[0]?.id ?? "");
+  const orderedExperiences = [...experiences].sort(
+    (a, b) => (a.categoryOrder ?? 0) - (b.categoryOrder ?? 0)
+  );
+  const [activeId, setActiveId] = useState<string>(
+    orderedExperiences[0]?.id ?? ""
+  );
 
   const activeExperience =
-    experiences.find((item) => item.id === activeId) ?? experiences[0];
+    orderedExperiences.find((item) => item.id === activeId) ??
+    orderedExperiences[0];
 
   return (
     <section
@@ -34,7 +40,7 @@ export function ExperienceSection({
         aria-label="Experience Roles"
         className="flex flex-wrap items-center justify-center gap-2.5"
       >
-        {experiences.map((item) => {
+        {orderedExperiences.map((item) => {
           const isActive = item.id === activeId;
           return (
             <button
@@ -50,7 +56,7 @@ export function ExperienceSection({
               onKeyDown={(e) =>
                 handleTabListKeyDown(
                   e,
-                  experiences.map((exp) => exp.id),
+                  orderedExperiences.map((exp) => exp.id),
                   item.id,
                   (id) => {
                     onActivateSubBar?.();

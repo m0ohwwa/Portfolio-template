@@ -46,6 +46,7 @@ const publicTables = [
   "projects",
   "technologies",
   "project_technologies",
+  "experience_categories",
   "experiences",
   "skill_categories",
   "skills",

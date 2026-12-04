@@ -67,8 +67,23 @@ export const projectSchema = z.object({
   status: publishStatusSchema,
 });
 
+export const experienceCategorySchema = z.object({
+  slug: z.string().trim().min(1, "Slug is required").max(80).regex(
+    /^[a-z0-9]+(?:-[a-z0-9]+)*$/,
+    "Slug must use lowercase letters, numbers, and hyphens."
+  ),
+  label: z.string().trim().min(1, "Category name is required").max(80),
+  display_order: z.coerce.number().int().min(0).default(0),
+});
+
+export const projectCategorySchema = experienceCategorySchema;
+
+export const skillCategorySchema = experienceCategorySchema.extend({
+  short_label: z.string().trim().min(1, "Short label is required").max(40),
+});
+
 export const experienceSchema = z.object({
-  tab_label: z.string().trim().min(1, "Tab label is required").max(80),
+  experience_category_id: z.string().uuid("Valid experience category is required"),
   role_title: z.string().trim().min(1, "Role title is required").max(150),
   company_name: z.string().trim().min(1, "Company name is required").max(150),
   location: z.string().trim().max(150).default(""),

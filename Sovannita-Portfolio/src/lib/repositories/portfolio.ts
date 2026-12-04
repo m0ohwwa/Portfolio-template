@@ -129,7 +129,7 @@ export async function getPublicPortfolioData(): Promise<PublicPortfolioBundle> {
         .order("display_order", { ascending: true }),
       supabase
         .from("experiences")
-        .select("*")
+        .select("*, experience_categories!inner(label, display_order)")
         .eq("status", "published")
         .order("display_order", { ascending: true }),
       supabase
@@ -261,17 +261,28 @@ export async function getPublicPortfolioData(): Promise<PublicPortfolioBundle> {
     });
 
     const experiences: ExperienceItem[] = (experiencesRes.data ?? []).map(
-      (row) => ({
-        id: row.id,
-        tabLabel: row.tab_label,
-        roleTitle: row.role_title,
-        companyName: row.company_name,
-        location: row.location,
-        dateRange: row.date_range,
-        responsibilities: row.responsibilities ?? [],
-        skillsUsed: row.skills_used ?? [],
-        isLoadingCard: row.is_loading_card,
-      })
+      (row) => {
+        const categoryRelation = row.experience_categories as
+          | { label?: string; display_order?: number }
+          | { label?: string; display_order?: number }[]
+          | null;
+        const category = Array.isArray(categoryRelation)
+          ? categoryRelation[0]
+          : categoryRelation;
+
+        return {
+          id: row.id,
+          tabLabel: category?.label ?? "",
+          categoryOrder: category?.display_order,
+          roleTitle: row.role_title,
+          companyName: row.company_name,
+          location: row.location,
+          dateRange: row.date_range,
+          responsibilities: row.responsibilities ?? [],
+          skillsUsed: row.skills_used ?? [],
+          isLoadingCard: row.is_loading_card,
+        };
+      }
     );
 
     const skillCategories: SkillCategory[] = (

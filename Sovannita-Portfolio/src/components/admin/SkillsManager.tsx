@@ -1,12 +1,14 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import { Pencil, Plus, X } from "lucide-react";
 import {
   AlertBanner,
   ConfirmDeleteButton,
   StatusBadge,
 } from "@/components/admin/AdminUi";
+import { AdminCategoryManager } from "@/components/admin/AdminCategoryManager";
+import { useAdminCategories } from "@/lib/api/use-admin-categories";
 import { useAdminResource } from "@/lib/api/use-admin-resource";
 
 interface SkillRow {
@@ -21,11 +23,6 @@ interface SkillRow {
   has_left_accent: boolean;
   display_order: number;
   status: "draft" | "published";
-}
-
-interface CategoryOption {
-  id: string;
-  label: string;
 }
 
 const EMPTY_FORM = {
@@ -53,25 +50,15 @@ export function SkillsManager() {
     deleteItem,
   } = useAdminResource<SkillRow>("/api/admin/skills");
 
-  const [categories, setCategories] = useState<CategoryOption[]>([]);
+  const {
+    categories,
+    loading: categoriesLoading,
+    error: categoriesError,
+    refresh: refreshCategories,
+  } = useAdminCategories("skill");
   const [editingId, setEditingId] = useState<string | null>(null);
   const [formOpen, setFormOpen] = useState(false);
   const [form, setForm] = useState(EMPTY_FORM);
-
-  useEffect(() => {
-    fetch("/api/admin/categories")
-      .then((r) => r.json())
-      .then((json: { skillCategories?: CategoryOption[] }) => {
-        const cats = json.skillCategories ?? [];
-        setCategories(cats);
-        if (cats[0]) {
-          setForm((prev) =>
-            prev.category_id ? prev : { ...prev, category_id: cats[0].id }
-          );
-        }
-      })
-      .catch(() => {});
-  }, []);
 
   const openCreate = () => {
     setEditingId(null);
@@ -108,17 +95,25 @@ export function SkillsManager() {
     <div className="space-y-5">
       <div className="flex items-center justify-between">
         <h1 className="text-[22px] font-semibold text-slate-900">Skills</h1>
-        <button
-          type="button"
-          onClick={openCreate}
-          className="inline-flex items-center gap-2 rounded-lg bg-[#4338CA] px-4 py-2 text-[13px] font-medium text-white hover:bg-[#3730A3] cursor-pointer"
-        >
-          <Plus className="h-4 w-4" />
-          <span>Add Skill</span>
-        </button>
+        <div className="flex flex-wrap items-center gap-2">
+          <AdminCategoryManager
+            type="skill"
+            categories={categories}
+            onRefresh={refreshCategories}
+          />
+          <button
+            type="button"
+            onClick={openCreate}
+            disabled={categoriesLoading || categories.length === 0}
+            className="inline-flex items-center gap-2 rounded-lg bg-[#4338CA] px-4 py-2 text-[13px] font-medium text-white hover:bg-[#3730A3] disabled:opacity-60 cursor-pointer"
+          >
+            <Plus className="h-4 w-4" />
+            <span>Add Skill</span>
+          </button>
+        </div>
       </div>
 
-      <AlertBanner error={error} success={success} />
+      <AlertBanner error={error ?? categoriesError} success={success} />
 
       {formOpen && (
         <form
@@ -157,6 +152,20 @@ export function SkillsManager() {
                   </option>
                 ))}
               </select>
+              <div className="mt-2">
+                <AdminCategoryManager
+                  type="skill"
+                  categories={categories}
+                  onRefresh={refreshCategories}
+                  onCategoryCreated={(category) =>
+                    setForm((current) => ({
+                      ...current,
+                      category_id: category.id,
+                    }))
+                  }
+                  compact
+                />
+              </div>
             </div>
             <div>
               <label className="block text-[12px] font-medium text-slate-700">

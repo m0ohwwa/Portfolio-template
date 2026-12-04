@@ -7,6 +7,8 @@ import {
   ConfirmDeleteButton,
   StatusBadge,
 } from "@/components/admin/AdminUi";
+import { AdminCategoryManager } from "@/components/admin/AdminCategoryManager";
+import { useAdminCategories } from "@/lib/api/use-admin-categories";
 import {
   splitComma,
   splitLines,
@@ -15,7 +17,7 @@ import {
 
 interface ExperienceRow {
   id: string;
-  tab_label: string;
+  experience_category_id: string;
   role_title: string;
   company_name: string;
   location: string;
@@ -28,7 +30,7 @@ interface ExperienceRow {
 }
 
 const EMPTY_FORM = {
-  tab_label: "",
+  experience_category_id: "",
   role_title: "",
   company_name: "",
   location: "",
@@ -52,20 +54,29 @@ export function ExperiencesManager() {
     deleteItem,
   } = useAdminResource<ExperienceRow>("/api/admin/experiences");
 
+  const {
+    categories,
+    loading: categoriesLoading,
+    error: categoriesError,
+    refresh: refreshCategories,
+  } = useAdminCategories("experience");
   const [editingId, setEditingId] = useState<string | null>(null);
   const [formOpen, setFormOpen] = useState(false);
   const [form, setForm] = useState(EMPTY_FORM);
 
   const openCreate = () => {
     setEditingId(null);
-    setForm(EMPTY_FORM);
+    setForm({
+      ...EMPTY_FORM,
+      experience_category_id: categories[0]?.id ?? "",
+    });
     setFormOpen(true);
   };
 
   const openEdit = (row: ExperienceRow) => {
     setEditingId(row.id);
     setForm({
-      tab_label: row.tab_label,
+      experience_category_id: row.experience_category_id,
       role_title: row.role_title,
       company_name: row.company_name,
       location: row.location ?? "",
@@ -82,7 +93,7 @@ export function ExperiencesManager() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const payload = {
-      tab_label: form.tab_label,
+      experience_category_id: form.experience_category_id,
       role_title: form.role_title,
       company_name: form.company_name,
       location: form.location,
@@ -105,17 +116,25 @@ export function ExperiencesManager() {
         <h1 className="text-[22px] font-semibold text-slate-900">
           Experiences
         </h1>
-        <button
-          type="button"
-          onClick={openCreate}
-          className="inline-flex items-center gap-2 rounded-lg bg-[#4338CA] px-4 py-2 text-[13px] font-medium text-white hover:bg-[#3730A3] cursor-pointer"
-        >
-          <Plus className="h-4 w-4" />
-          <span>Add Experience</span>
-        </button>
+        <div className="flex flex-wrap items-center gap-2">
+          <AdminCategoryManager
+            type="experience"
+            categories={categories}
+            onRefresh={refreshCategories}
+          />
+          <button
+            type="button"
+            onClick={openCreate}
+            disabled={categoriesLoading || categories.length === 0}
+            className="inline-flex items-center gap-2 rounded-lg bg-[#4338CA] px-4 py-2 text-[13px] font-medium text-white hover:bg-[#3730A3] disabled:opacity-60 cursor-pointer"
+          >
+            <Plus className="h-4 w-4" />
+            <span>Add Experience</span>
+          </button>
+        </div>
       </div>
 
-      <AlertBanner error={error} success={success} />
+      <AlertBanner error={error ?? categoriesError} success={success} />
 
       {formOpen && (
         <form
@@ -138,16 +157,39 @@ export function ExperiencesManager() {
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
               <label className="block text-[12px] font-medium text-slate-700">
-                Tab Label
+                Category
               </label>
-              <input
+              <select
                 required
-                value={form.tab_label}
+                value={form.experience_category_id}
                 onChange={(e) =>
-                  setForm((f) => ({ ...f, tab_label: e.target.value }))
+                  setForm((f) => ({
+                    ...f,
+                    experience_category_id: e.target.value,
+                  }))
                 }
                 className="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-[13.5px]"
-              />
+              >
+                {categories.map((category) => (
+                  <option key={category.id} value={category.id}>
+                    {category.label}
+                  </option>
+                ))}
+              </select>
+              <div className="mt-2">
+                <AdminCategoryManager
+                  type="experience"
+                  categories={categories}
+                  onRefresh={refreshCategories}
+                  onCategoryCreated={(category) =>
+                    setForm((current) => ({
+                      ...current,
+                      experience_category_id: category.id,
+                    }))
+                  }
+                  compact
+                />
+              </div>
             </div>
             <div>
               <label className="block text-[12px] font-medium text-slate-700">
@@ -277,7 +319,10 @@ export function ExperiencesManager() {
                   <StatusBadge status={item.status} />
                 </div>
                 <p className="mt-0.5 text-[13px] text-slate-500">
-                  {item.company_name} • {item.date_range}
+                  {categories.find(
+                    (category) => category.id === item.experience_category_id
+                  )?.label ?? "Uncategorized"}{" "}
+                  · {item.company_name} · {item.date_range}
                 </p>
               </div>
               <div className="flex items-center gap-2">
