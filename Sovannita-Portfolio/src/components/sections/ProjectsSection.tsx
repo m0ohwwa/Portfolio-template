@@ -71,9 +71,9 @@ export function ProjectsSection({
                   }
                 )
               }
-              className={`rounded-full px-5 py-1.5 text-[12.5px] font-medium transition cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 ${
+              className={`rounded-full px-5 py-1.5 text-[12.5px] font-medium transition-all duration-150 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 ${
                 isActive && showActivePill
-                  ? "bg-[#3B30D6] text-white shadow-sm"
+                  ? "bg-gradient-to-r from-[#4F46E5] to-[#0EA5E9] text-white shadow-sm"
                   : "border border-slate-200 bg-white text-slate-600 hover:border-indigo-300 hover:text-indigo-600"
               }`}
             >
