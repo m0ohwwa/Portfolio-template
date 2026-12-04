@@ -14,7 +14,6 @@ import {
   Mail,
   MapPin,
   Menu,
-  Share2,
   User,
   X,
 } from "lucide-react";
@@ -29,7 +28,6 @@ const ADMIN_LINKS = [
   { href: "/admin/experiences", label: "Experiences", icon: Briefcase },
   { href: "/admin/skills", label: "Skills", icon: Code2 },
   { href: "/admin/languages", label: "Languages", icon: Languages },
-  { href: "/admin/social-links", label: "Social Links", icon: Share2 },
   { href: "/admin/messages", label: "Messages", icon: Mail },
 ];
 

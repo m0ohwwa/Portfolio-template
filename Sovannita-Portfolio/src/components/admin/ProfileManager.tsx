@@ -295,8 +295,7 @@ export function ProfileManager({ mode = "profile" }: ProfileManagerProps) {
               Contact Information
             </h2>
             <p className="mt-1 text-[12px] text-slate-500">
-              These details appear in the Contact section. Manage social profile
-              links from Social Links.
+              These details appear in the public Contact section.
             </p>
           </div>
           <div hidden={!isContactMode}>

@@ -6,7 +6,7 @@ A production-quality personal developer portfolio and private Admin CMS built wi
 
 - **Public Portfolio** (`/`): Recreated from `design-reference/WEB.pdf` with seven sections — Home, About, Education & Certificates, Projects, Experience, Skills, and Contact.
 - **Private Admin CMS** (`/admin`): Protected by Next.js middleware, server-side Supabase Auth session verification (`getUser()`), and `admin_users` authorization checks.
-  - Manage Profile (including Avatar & Resume PDF uploads), Education, Certificates, Projects (with image uploads), Experiences, Skills, Languages, Social Links, and Contact Messages Inbox.
+  - Manage Profile (including Avatar & Resume PDF uploads), Contact Information, Education, Certificates, Projects (with image uploads), Experiences, Skills, Languages, and Contact Messages Inbox.
   - Supports Draft/Published visibility and Zod server-side validation.
 
 ## Local Setup

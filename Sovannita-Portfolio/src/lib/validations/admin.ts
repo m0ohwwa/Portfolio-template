@@ -109,15 +109,6 @@ export const languageSchema = z.object({
   status: publishStatusSchema,
 });
 
-export const socialLinkSchema = z.object({
-  platform: z.enum(["github", "spotify", "instagram", "facebook", "telegram"]),
-  label: z.string().trim().min(1, "Label is required").max(80),
-  url: z.string().trim().url("Valid URL is required").max(300),
-  placement: z.enum(["hero", "contact", "both"]),
-  display_order: z.coerce.number().int().min(0).default(0),
-  status: publishStatusSchema,
-});
-
 export const messageUpdateSchema = z.object({
   is_read: z.boolean(),
 });
