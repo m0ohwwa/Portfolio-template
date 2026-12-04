@@ -1,6 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import { Eye, ShieldCheck } from "lucide-react";
+import { Mail, ShieldCheck } from "lucide-react";
 import { AdminSidebar } from "@/components/admin/AdminSidebar";
 import { requireAuthorizedAdmin } from "@/lib/auth/admin";
 import { createClient } from "@/lib/supabase/server";
@@ -52,14 +52,16 @@ export default async function ProtectedAdminLayout({
             </div>
           </Link>
 
-          <Link
-            href="/"
-            aria-label="View public site"
-            title="View public site"
-            className="inline-flex items-center justify-center rounded-lg border border-slate-200 p-2.5 text-slate-700 transition hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2"
-          >
-            <Eye className="h-4 w-4" aria-hidden="true" />
-          </Link>
+          <div className="flex items-center gap-2">
+            <Link
+              href="/admin/messages"
+              aria-label="Messages"
+              title="Messages"
+              className="inline-flex items-center justify-center rounded-lg border border-slate-200 p-2.5 text-slate-700 transition hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2"
+            >
+              <Mail className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          </div>
         </div>
       </header>
 

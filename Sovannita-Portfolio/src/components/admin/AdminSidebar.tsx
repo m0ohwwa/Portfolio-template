@@ -8,11 +8,11 @@ import {
   Briefcase,
   ChevronDown,
   Code2,
+  Eye,
   FolderKanban,
   GraduationCap,
   Languages,
   LayoutDashboard,
-  Mail,
   MapPin,
   Menu,
   Paintbrush,
@@ -34,7 +34,6 @@ const ADMIN_LINKS = [
   { href: "/admin/skills", label: "Skills", icon: Code2 },
   { href: "/admin/languages", label: "Languages", icon: Languages },
   { href: "/admin/social-links", label: "Social Links", icon: Share2 },
-  { href: "/admin/messages", label: "Messages", icon: Mail },
 ];
 
 export function AdminSidebar() {
@@ -76,7 +75,7 @@ export function AdminSidebar() {
           aria-expanded={settingsOpen}
           aria-controls={settingsMenuId}
           onClick={() => setSettingsOpen((value) => !value)}
-          className="flex w-full items-center gap-3 rounded-xl px-3.5 py-2.5 text-[13.5px] font-medium text-slate-600 transition hover:bg-slate-100 hover:text-slate-900"
+          className="flex w-full items-center gap-3 rounded-xl px-3.5 py-2.5 text-[13.5px] font-medium text-slate-600 transition hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2"
         >
           <Settings2 className="h-4 w-4 shrink-0" />
           <span className="flex-1 text-left">Settings</span>
@@ -102,6 +101,15 @@ export function AdminSidebar() {
             >
               <Paintbrush className="h-4 w-4 shrink-0" />
               <span>Appearance</span>
+            </Link>
+            <Link
+              href="/"
+              onClick={() => setOpen(false)}
+              aria-label="View public site"
+              title="View public site"
+              className="flex w-full items-center gap-3 rounded-xl px-3.5 py-2.5 text-[13.5px] font-medium text-slate-600 transition hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2"
+            >
+              <Eye className="h-4 w-4 shrink-0" aria-hidden="true" />
             </Link>
             <LogoutButton onClick={() => setOpen(false)} />
           </div>
