@@ -30,7 +30,7 @@ export const PROFILE_DATA: ProfileData = {
   heroHighlight: "Web & Mobile Apps",
   availabilityText: "Available for Hire",
   locationText: "Phnom Penh, Cambodia",
-  locationSubtitle: "ICT & Tech Hub of Cambodia",
+  locationSubtitle: "St. 150, Tuek L'ak 1, Tuol Kouk, Phnom Penh",
   heroBio:
     "Hello! I'm Touch Sovannita, a passionate software developer from Cambodia. I transform complex ideas into clean, reliable, and user-friendly software using Spring Boot, Flutter, Python, and React.",
   resumeUrl: "#resume-placeholder",
@@ -48,7 +48,7 @@ export const SOCIAL_LINKS: SocialLink[] = [
     id: "social-github",
     platform: "github",
     label: "GitHub",
-    url: "https://github.com/",
+    url: "https://github.com/m0ohwwa",
     placement: "hero",
   },
   {

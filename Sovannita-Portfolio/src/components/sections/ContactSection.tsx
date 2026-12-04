@@ -7,7 +7,6 @@ import {
   Mail,
   MessageSquare,
   Send,
-  Share2,
 } from "lucide-react";
 import { PROFILE_DATA, SOCIAL_LINKS } from "@/data/portfolio";
 import type { ProfileData, SocialLink } from "@/types/portfolio";
@@ -42,14 +41,19 @@ export function ContactSection({
 
   const contactSocials = socialLinks.filter(
     (s) =>
-      s.platform !== "github" &&
-      (s.placement === "contact" || s.placement === "both")
+      s.platform !== "telegram" &&
+      (s.platform === "github" ||
+        s.placement === "contact" ||
+        s.placement === "both")
   );
-  const contactSocialUrls: Partial<Record<SocialLink["platform"], string>> = {
-    spotify: "https://open.spotify.com/user/31sj6qilthrxosnupbydd2auvnuq",
-    instagram: "https://www.instagram.com/kkgum_/",
-    facebook: "https://web.facebook.com/mcdonalddeu",
-  };
+  const fallbackContactSocials = SOCIAL_LINKS.filter(
+    (social) =>
+      (social.platform === "spotify" || social.platform === "github") &&
+      !contactSocials.some(
+        (contactSocial) => contactSocial.platform === social.platform
+      )
+  );
+  contactSocials.push(...fallbackContactSocials);
 
   const handleCopyEmail = async () => {
     try {
@@ -192,33 +196,28 @@ export function ContactSection({
                 <p className="text-[14px] font-medium text-slate-800">
                   {profile.locationText}
                 </p>
-                <p className="text-[11.5px] leading-4 text-slate-500">
-                  St. 150, Tuek L&apos;ak 1, Tuol Kouk, Phnom Penh
-                </p>
+                {profile.locationSubtitle && (
+                  <p className="text-[11.5px] leading-4 text-slate-500">
+                    {profile.locationSubtitle}
+                  </p>
+                )}
               </div>
             </div>
           </div>
 
           {/* Social Profiles Card */}
-          <div className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-[0_1px_3px_rgba(15,23,42,0.02)]">
-            <div className="flex items-center justify-between text-[11px]">
-              <span className="inline-flex items-center gap-1.5 font-semibold tracking-wider text-slate-500 uppercase">
-                <Share2 className="h-3.5 w-3.5 text-indigo-500" />
-                SOCIAL PROFILES
-              </span>
-              <span className="text-slate-400">1-Tap Connect</span>
-            </div>
-
-            <div className="mt-4 grid grid-cols-3 gap-2.5">
+          <div
+            role="group"
+            aria-label="Social profiles"
+            className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-[0_1px_3px_rgba(15,23,42,0.02)]"
+          >
+            <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
               {contactSocials.map((social) => {
-                const socialUrl =
-                  contactSocialUrls[social.platform] ?? social.url;
-
                 if (social.platform === "spotify") {
                   return (
                     <a
                       key={social.id}
-                      href={socialUrl}
+                      href={social.url}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="flex flex-col items-center justify-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50/60 py-3 text-[12px] font-medium text-emerald-700 transition hover:bg-emerald-50"
@@ -232,7 +231,7 @@ export function ContactSection({
                   return (
                     <a
                       key={social.id}
-                      href={socialUrl}
+                      href={social.url}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="flex flex-col items-center justify-center gap-1.5 rounded-xl border border-pink-200 bg-pink-50/60 py-3 text-[12px] font-medium text-pink-600 transition hover:bg-pink-50"
@@ -242,28 +241,36 @@ export function ContactSection({
                     </a>
                   );
                 }
-                return (
-                  <a
-                    key={social.id}
-                    href={socialUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex flex-col items-center justify-center gap-1.5 rounded-xl border border-blue-200 bg-blue-50/60 py-3 text-[12px] font-medium text-blue-600 transition hover:bg-blue-50"
-                  >
-                    <FacebookBrandIcon className="h-5 w-5" />
-                    <span>{social.label}</span>
-                  </a>
-                );
+                if (social.platform === "facebook") {
+                  return (
+                    <a
+                      key={social.id}
+                      href={social.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex flex-col items-center justify-center gap-1.5 rounded-xl border border-blue-200 bg-blue-50/60 py-3 text-[12px] font-medium text-blue-600 transition hover:bg-blue-50"
+                    >
+                      <FacebookBrandIcon className="h-5 w-5" />
+                      <span>{social.label}</span>
+                    </a>
+                  );
+                }
+                if (social.platform === "github") {
+                  return (
+                    <a
+                      key={social.id}
+                      href={social.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="flex flex-col items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50/60 py-3 text-[12px] font-medium text-slate-700 transition hover:bg-slate-100"
+                    >
+                      <GitHubBrandIcon className="h-5 w-5" />
+                      <span>{social.label}</span>
+                    </a>
+                  );
+                }
+                return null;
               })}
-              <a
-                href="https://github.com/m0ohwwa"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex flex-col items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50/60 py-3 text-[12px] font-medium text-slate-700 transition hover:bg-slate-100"
-              >
-                <GitHubBrandIcon className="h-5 w-5" />
-                <span>GitHub</span>
-              </a>
             </div>
           </div>
         </div>

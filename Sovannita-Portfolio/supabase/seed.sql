@@ -16,7 +16,7 @@ INSERT INTO public.profiles (
   'Available for Hire',
   true,
   'Phnom Penh, Cambodia',
-  'ICT & Tech Hub of Cambodia',
+  'St. 150, Tuek L''ak 1, Tuol Kouk, Phnom Penh',
   'Hello! I''m Touch Sovannita, a passionate software developer from Cambodia. I transform complex ideas into clean, reliable, and user-friendly software using Spring Boot, Flutter, Python, and React.',
   ARRAY[
     'I am a fourth-year Management Information Systems (MIS) student with a strong passion for web development and building modern, responsive, and user-friendly applications. I have developed a solid foundation in frontend and backend development through academic learning and hands on projects, working with technologies such as HTML, CSS, JavaScript, Bootstrap, Angular, PHP, Laravel, Node.js, and WordPress, as well as database management using MySQL and MongoDB.',
@@ -32,10 +32,10 @@ INSERT INTO public.profiles (
 
 -- 2. Social Links
 INSERT INTO public.social_links (id, platform, label, url, placement, display_order, status) VALUES
-  ('10000000-0000-0000-0000-000000000001', 'github', 'GitHub', 'https://github.com/', 'hero', 1, 'published'),
-  ('10000000-0000-0000-0000-000000000002', 'spotify', 'Spotify', 'https://open.spotify.com/', 'both', 2, 'published'),
-  ('10000000-0000-0000-0000-000000000003', 'instagram', 'Instagram', 'https://instagram.com/', 'both', 3, 'published'),
-  ('10000000-0000-0000-0000-000000000004', 'facebook', 'Facebook', 'https://facebook.com/', 'both', 4, 'published')
+  ('10000000-0000-0000-0000-000000000001', 'github', 'GitHub', 'https://github.com/m0ohwwa', 'hero', 1, 'published'),
+  ('10000000-0000-0000-0000-000000000002', 'spotify', 'Spotify', 'https://open.spotify.com/user/31sj6qilthrxosnupbydd2auvnuq', 'both', 2, 'published'),
+  ('10000000-0000-0000-0000-000000000003', 'instagram', 'Instagram', 'https://www.instagram.com/kkgum_/', 'both', 3, 'published'),
+  ('10000000-0000-0000-0000-000000000004', 'facebook', 'Facebook', 'https://web.facebook.com/mcdonalddeu', 'both', 4, 'published')
 ON CONFLICT (id) DO NOTHING;
 
 -- 3. Languages

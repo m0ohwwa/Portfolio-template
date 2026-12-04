@@ -54,6 +54,13 @@ const LOCAL_FALLBACK_BUNDLE: PublicPortfolioBundle = {
   skills: SKILLS_DATA,
 };
 
+const LEGACY_SOCIAL_URLS: Partial<Record<SocialLink["platform"], string>> = {
+  github: "https://github.com/",
+  spotify: "https://open.spotify.com/",
+  instagram: "https://instagram.com/",
+  facebook: "https://facebook.com/",
+};
+
 export async function getPublicPortfolioData(): Promise<PublicPortfolioBundle> {
   const supabase = await createClient();
   if (!supabase) {
@@ -169,7 +176,10 @@ export async function getPublicPortfolioData(): Promise<PublicPortfolioBundle> {
       heroHighlight: p.hero_highlight,
       availabilityText: p.availability_text,
       locationText: p.location_text,
-      locationSubtitle: p.location_subtitle,
+      locationSubtitle:
+        p.location_subtitle === "ICT & Tech Hub of Cambodia"
+          ? PROFILE_DATA.locationSubtitle
+          : p.location_subtitle,
       heroBio: p.hero_bio,
       avatarUrl: p.avatar_url ?? null,
       resumeUrl: p.resume_url ?? "#resume-placeholder",
@@ -179,13 +189,21 @@ export async function getPublicPortfolioData(): Promise<PublicPortfolioBundle> {
       telegramUrl: p.telegram_url,
     };
 
-    const socialLinks: SocialLink[] = (socialRes.data ?? []).map((row) => ({
-      id: row.id,
-      platform: row.platform,
-      label: row.label,
-      url: row.url,
-      placement: row.placement,
-    }));
+    const socialLinks: SocialLink[] = (socialRes.data ?? []).map((row) => {
+      const legacySocial = SOCIAL_LINKS.find(
+        (social) =>
+          social.platform === row.platform &&
+          row.url === LEGACY_SOCIAL_URLS[social.platform]
+      );
+
+      return {
+        id: row.id,
+        platform: row.platform,
+        label: row.label,
+        url: legacySocial?.url ?? row.url,
+        placement: row.placement,
+      };
+    });
 
     const languages: LanguageItem[] = (languagesRes.data ?? []).map((row) => ({
       id: row.id,

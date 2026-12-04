@@ -27,6 +27,8 @@ interface ProfileFormValues {
   status: "draft" | "published";
 }
 
+const DEFAULT_CONTACT_ADDRESS = "St. 150, Tuek L'ak 1, Tuol Kouk, Phnom Penh";
+
 export function ProfileManager() {
   const router = useRouter();
   const [loading, setLoading] = useState(true);
@@ -49,7 +51,7 @@ export function ProfileManager() {
         availability_text: "Available for Hire",
         is_available: true,
         location_text: "Phnom Penh, Cambodia",
-        location_subtitle: "ICT & Tech Hub of Cambodia",
+        location_subtitle: DEFAULT_CONTACT_ADDRESS,
         hero_bio: "",
         about_text: "",
         avatar_url: "",
@@ -75,6 +77,7 @@ export function ProfileManager() {
         }
         if (json.data) {
           const d = json.data;
+          const savedLocationSubtitle = String(d.location_subtitle ?? "");
           reset({
             brand_name: String(d.brand_name ?? ""),
             brand_subtitle: String(d.brand_subtitle ?? ""),
@@ -84,7 +87,10 @@ export function ProfileManager() {
             availability_text: String(d.availability_text ?? ""),
             is_available: Boolean(d.is_available ?? true),
             location_text: String(d.location_text ?? ""),
-            location_subtitle: String(d.location_subtitle ?? ""),
+            location_subtitle:
+              savedLocationSubtitle === "ICT & Tech Hub of Cambodia"
+                ? DEFAULT_CONTACT_ADDRESS
+                : savedLocationSubtitle,
             hero_bio: String(d.hero_bio ?? ""),
             about_text: Array.isArray(d.about_paragraphs)
               ? d.about_paragraphs.join("\n\n")
@@ -273,9 +279,18 @@ export function ProfileManager() {
               className="mt-1 w-full rounded-lg border border-slate-200 px-3.5 py-2 text-[14px]"
             />
           </div>
+          <div className="border-t border-slate-100 pt-4 sm:col-span-2">
+            <h2 className="text-[15px] font-semibold text-slate-900">
+              Contact Information
+            </h2>
+            <p className="mt-1 text-[12px] text-slate-500">
+              These details appear in the Contact section. Manage social profile
+              links from Social Links.
+            </p>
+          </div>
           <div>
             <label className="block text-[12.5px] font-medium text-slate-700">
-              Location
+              Contact Location
             </label>
             <input
               {...register("location_text", { required: true })}
@@ -284,10 +299,11 @@ export function ProfileManager() {
           </div>
           <div>
             <label className="block text-[12.5px] font-medium text-slate-700">
-              Location Subtitle
+              Contact Address Details
             </label>
             <input
               {...register("location_subtitle")}
+              placeholder="Street address, city"
               className="mt-1 w-full rounded-lg border border-slate-200 px-3.5 py-2 text-[14px]"
             />
           </div>

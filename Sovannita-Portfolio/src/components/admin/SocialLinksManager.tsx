@@ -74,9 +74,14 @@ export function SocialLinksManager() {
   return (
     <div className="space-y-5">
       <div className="flex items-center justify-between">
-        <h1 className="text-[22px] font-semibold text-slate-900">
-          Social Links
-        </h1>
+        <div>
+          <h1 className="text-[22px] font-semibold text-slate-900">
+            Social Links
+          </h1>
+          <p className="mt-1 text-[12px] text-slate-500">
+            Edit the profile links shown in the Contact section.
+          </p>
+        </div>
         <button
           type="button"
           onClick={openCreate}
