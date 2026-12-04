@@ -29,7 +29,12 @@ interface ProfileFormValues {
 
 const DEFAULT_CONTACT_ADDRESS = "St. 150, Tuek L'ak 1, Tuol Kouk, Phnom Penh";
 
-export function ProfileManager() {
+interface ProfileManagerProps {
+  mode?: "profile" | "contact";
+}
+
+export function ProfileManager({ mode = "profile" }: ProfileManagerProps) {
+  const isContactMode = mode === "contact";
   const router = useRouter();
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -152,7 +157,11 @@ export function ProfileManager() {
         setError(json.error ?? "Failed to save profile.");
         return;
       }
-      setSuccess("Profile saved successfully.");
+      setSuccess(
+        isContactMode
+          ? "Contact information saved successfully."
+          : "Profile saved successfully."
+      );
       router.refresh();
     } catch {
       setError("Network error saving profile.");
@@ -169,7 +178,7 @@ export function ProfileManager() {
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-[22px] font-semibold text-slate-900">
-          Profile &amp; Hero Settings
+          {isContactMode ? "Contact Information" : "Profile & Hero Settings"}
         </h1>
       </div>
       <AlertBanner error={error} success={success} />
@@ -178,7 +187,10 @@ export function ProfileManager() {
         onSubmit={handleSubmit(onSubmit)}
         className="space-y-5 rounded-2xl border border-slate-200 bg-white p-6"
       >
-        <div className="flex flex-col items-center justify-center gap-3 rounded-xl border border-slate-100 bg-slate-50 p-5 text-center">
+        <div
+          hidden={isContactMode}
+          className="flex flex-col items-center justify-center gap-3 rounded-xl border border-slate-100 bg-slate-50 p-5 text-center"
+        >
           <p className="text-[12.5px] font-medium text-slate-700">
             Profile Photo (Supabase Storage)
           </p>
@@ -225,7 +237,7 @@ export function ProfileManager() {
         </div>
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-          <div>
+          <div hidden={isContactMode}>
             <label className="block text-[12.5px] font-medium text-slate-700">
               Brand Name
             </label>
@@ -234,7 +246,7 @@ export function ProfileManager() {
               className="mt-1 w-full rounded-lg border border-slate-200 px-3.5 py-2 text-[14px]"
             />
           </div>
-          <div>
+          <div hidden={isContactMode}>
             <label className="block text-[12.5px] font-medium text-slate-700">
               Brand Subtitle
             </label>
@@ -243,7 +255,7 @@ export function ProfileManager() {
               className="mt-1 w-full rounded-lg border border-slate-200 px-3.5 py-2 text-[14px]"
             />
           </div>
-          <div>
+          <div hidden={isContactMode}>
             <label className="block text-[12.5px] font-medium text-slate-700">
               Hero Title (Top)
             </label>
@@ -252,7 +264,7 @@ export function ProfileManager() {
               className="mt-1 w-full rounded-lg border border-slate-200 px-3.5 py-2 text-[14px]"
             />
           </div>
-          <div>
+          <div hidden={isContactMode}>
             <label className="block text-[12.5px] font-medium text-slate-700">
               Hero Title (Bottom)
             </label>
@@ -261,7 +273,7 @@ export function ProfileManager() {
               className="mt-1 w-full rounded-lg border border-slate-200 px-3.5 py-2 text-[14px]"
             />
           </div>
-          <div>
+          <div hidden={isContactMode}>
             <label className="block text-[12.5px] font-medium text-slate-700">
               Hero Highlight
             </label>
@@ -270,7 +282,7 @@ export function ProfileManager() {
               className="mt-1 w-full rounded-lg border border-slate-200 px-3.5 py-2 text-[14px]"
             />
           </div>
-          <div>
+          <div hidden={isContactMode}>
             <label className="block text-[12.5px] font-medium text-slate-700">
               Availability Text
             </label>
@@ -279,7 +291,10 @@ export function ProfileManager() {
               className="mt-1 w-full rounded-lg border border-slate-200 px-3.5 py-2 text-[14px]"
             />
           </div>
-          <div className="border-t border-slate-100 pt-4 sm:col-span-2">
+          <div
+            hidden={!isContactMode}
+            className="border-t border-slate-100 pt-4 sm:col-span-2"
+          >
             <h2 className="text-[15px] font-semibold text-slate-900">
               Contact Information
             </h2>
@@ -288,7 +303,7 @@ export function ProfileManager() {
               links from Social Links.
             </p>
           </div>
-          <div>
+          <div hidden={!isContactMode}>
             <label className="block text-[12.5px] font-medium text-slate-700">
               Contact Location
             </label>
@@ -297,7 +312,7 @@ export function ProfileManager() {
               className="mt-1 w-full rounded-lg border border-slate-200 px-3.5 py-2 text-[14px]"
             />
           </div>
-          <div>
+          <div hidden={!isContactMode}>
             <label className="block text-[12.5px] font-medium text-slate-700">
               Contact Address Details
             </label>
@@ -307,7 +322,7 @@ export function ProfileManager() {
               className="mt-1 w-full rounded-lg border border-slate-200 px-3.5 py-2 text-[14px]"
             />
           </div>
-          <div>
+          <div hidden={!isContactMode}>
             <label className="block text-[12.5px] font-medium text-slate-700">
               Direct Email
             </label>
@@ -317,7 +332,7 @@ export function ProfileManager() {
               className="mt-1 w-full rounded-lg border border-slate-200 px-3.5 py-2 text-[14px]"
             />
           </div>
-          <div>
+          <div hidden={!isContactMode}>
             <label className="block text-[12.5px] font-medium text-slate-700">
               Telegram Handle
             </label>
@@ -326,7 +341,7 @@ export function ProfileManager() {
               className="mt-1 w-full rounded-lg border border-slate-200 px-3.5 py-2 text-[14px]"
             />
           </div>
-          <div>
+          <div hidden={!isContactMode}>
             <label className="block text-[12.5px] font-medium text-slate-700">
               Telegram URL
             </label>
@@ -335,7 +350,7 @@ export function ProfileManager() {
               className="mt-1 w-full rounded-lg border border-slate-200 px-3.5 py-2 text-[14px]"
             />
           </div>
-          <div>
+          <div hidden={isContactMode}>
             <label className="block text-[12.5px] font-medium text-slate-700">
               Status
             </label>
@@ -349,7 +364,7 @@ export function ProfileManager() {
           </div>
         </div>
 
-        <div>
+        <div hidden={isContactMode}>
           <label className="block text-[12.5px] font-medium text-slate-700">
             Hero Bio
           </label>
@@ -360,7 +375,7 @@ export function ProfileManager() {
           />
         </div>
 
-        <div>
+        <div hidden={isContactMode}>
           <label className="block text-[12.5px] font-medium text-slate-700">
             About Me Paragraphs (separate paragraphs with a blank line)
           </label>
@@ -371,7 +386,10 @@ export function ProfileManager() {
           />
         </div>
 
-        <div className="rounded-xl border border-slate-100 bg-slate-50 p-4">
+        <div
+          hidden={isContactMode}
+          className="rounded-xl border border-slate-100 bg-slate-50 p-4"
+        >
           <p className="mb-2 text-[12.5px] font-medium text-slate-700">
             Resume PDF (Supabase Storage)
           </p>
@@ -386,9 +404,19 @@ export function ProfileManager() {
             }}
           />
         </div>
+        {isContactMode && (
+          <button
+            type="submit"
+            disabled={saving}
+            className="inline-flex items-center gap-2 rounded-lg bg-[#4338CA] px-5 py-2 text-[13px] font-medium text-white hover:bg-[#3730A3] disabled:opacity-60 cursor-pointer"
+          >
+            <Save className="h-4 w-4" />
+            <span>{saving ? "Saving..." : "Save Contact Information"}</span>
+          </button>
+        )}
       </form>
 
-      {cropFile && (
+      {cropFile && !isContactMode && (
         <AvatarCropModal
           file={cropFile}
           onCancel={() => setCropFile(null)}

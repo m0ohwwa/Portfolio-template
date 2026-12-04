@@ -12,6 +12,7 @@ import {
   Languages,
   LayoutDashboard,
   Mail,
+  MapPin,
   Menu,
   Share2,
   User,
@@ -20,6 +21,7 @@ import {
 
 const ADMIN_LINKS = [
   { href: "/admin", label: "Overview", icon: LayoutDashboard },
+  { href: "/admin/contact", label: "Contact", icon: MapPin },
   { href: "/admin/profile", label: "Profile", icon: User },
   { href: "/admin/education", label: "Education", icon: GraduationCap },
   { href: "/admin/certificates", label: "Certificates", icon: Award },
