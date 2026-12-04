@@ -14,6 +14,7 @@ import { PROFILE_DATA, SOCIAL_LINKS } from "@/data/portfolio";
 import type { ProfileData, SocialLink } from "@/types/portfolio";
 import {
   FacebookBrandIcon,
+  GitHubBrandIcon,
   InstagramBrandIcon,
   SpotifyBrandIcon,
   TelegramIcon,
@@ -41,7 +42,9 @@ export function ContactSection({
   const [submitError, setSubmitError] = useState<string | null>(null);
 
   const contactSocials = socialLinks.filter(
-    (s) => s.placement === "contact" || s.placement === "both"
+    (s) =>
+      s.platform !== "github" &&
+      (s.placement === "contact" || s.placement === "both")
   );
 
   const handleCopyEmail = async () => {
@@ -180,9 +183,6 @@ export function ContactSection({
                 <p className="text-[14px] font-medium text-slate-800">
                   {profile.locationText}
                 </p>
-                <p className="text-[11.5px] text-slate-500">
-                  {profile.locationSubtitle}
-                </p>
               </div>
             </div>
           </div>
@@ -240,6 +240,15 @@ export function ContactSection({
                   </a>
                 );
               })}
+              <a
+                href="https://github.com/m0ohwwa"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex flex-col items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50/60 py-3 text-[12px] font-medium text-slate-700 transition hover:bg-slate-100"
+              >
+                <GitHubBrandIcon className="h-5 w-5" />
+                <span>GitHub</span>
+              </a>
             </div>
           </div>
         </div>
@@ -371,7 +380,7 @@ export function ContactSection({
               <button
                 type="submit"
                 disabled={submitting}
-                className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#4338CA] py-3 text-[14px] font-medium text-white shadow-sm transition hover:bg-[#3730A3] disabled:opacity-60 cursor-pointer"
+                className="flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#4F46E5] to-[#0EA5E9] py-3 text-[14px] font-medium text-white shadow-sm transition-all duration-150 disabled:opacity-60 cursor-pointer"
               >
                 <Send className="h-4 w-4" />
                 <span>{submitting ? "Sending..." : "Send Message"}</span>
