@@ -253,3 +253,17 @@ html[data-text-contrast="light"][data-custom-background="true"]
   .admin-theme [class*="bg-[var(--admin-bg)]"] [class*="text-"]:not([class~="text-white"]) {
   color: #ffffff !important;
 }
+
+html[data-theme="dark"] .theme-tag,
+html[data-text-contrast="light"] .theme-tag {
+  background-color: var(--surface-muted) !important;
+  border-color: var(--border) !important;
+  color: #ffffff !important;
+}
+
+html[data-theme="dark"] .theme-tag[class*="text-"]:not([class~="text-white"]),
+html[data-text-contrast="light"] .theme-tag[class*="text-"]:not([class~="text-white"]),
+html[data-theme="dark"] .theme-tag [class*="text-"]:not([class~="text-white"]),
+html[data-text-contrast="light"] .theme-tag [class*="text-"]:not([class~="text-white"]) {
+  color: #ffffff !important;
+}

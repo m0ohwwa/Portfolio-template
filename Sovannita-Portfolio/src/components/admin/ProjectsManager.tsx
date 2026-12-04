@@ -346,7 +346,7 @@ export function ProjectsManager() {
                     </h3>
                     <StatusBadge status={item.status} />
                     {catLabel && (
-                      <span className="rounded bg-indigo-50 px-2 py-0.5 text-[11px] font-medium text-indigo-600">
+                      <span className="theme-tag rounded bg-indigo-50 px-2 py-0.5 text-[11px] font-medium text-indigo-600">
                         {catLabel}
                       </span>
                     )}

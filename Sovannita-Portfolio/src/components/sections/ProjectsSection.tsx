@@ -106,7 +106,7 @@ export function ProjectsSection({
                 {project.techStack.map((tech) => (
                   <span
                     key={tech}
-                    className="rounded-md bg-[#EEF2FF] px-2.5 py-1 text-[11px] font-medium text-[#4F46E5]"
+                    className="theme-tag rounded-md bg-[#EEF2FF] px-2.5 py-1 text-[11px] font-medium text-[#4F46E5]"
                   >
                     {tech}
                   </span>
@@ -203,7 +203,7 @@ export function ProjectsSection({
                 {selectedProject.techStack.map((tech) => (
                   <span
                     key={tech}
-                    className="rounded-md bg-[#EEF2FF] px-2.5 py-1 text-[11.5px] font-medium text-[#4F46E5]"
+                    className="theme-tag rounded-md bg-[#EEF2FF] px-2.5 py-1 text-[11.5px] font-medium text-[#4F46E5]"
                   >
                     {tech}
                   </span>

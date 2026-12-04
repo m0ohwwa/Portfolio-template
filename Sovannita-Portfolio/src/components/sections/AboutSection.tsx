@@ -90,7 +90,7 @@ export function AboutSection({
                     )}
                   </div>
 
-                  <span className="rounded-md bg-[#EEF2FF] px-2.5 py-1 text-[11px] font-medium text-[#4F46E5]">
+                  <span className="theme-tag rounded-md bg-[#EEF2FF] px-2.5 py-1 text-[11px] font-medium text-[#4F46E5]">
                     {lang.badgeLabel}
                   </span>
                 </div>

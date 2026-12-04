@@ -137,7 +137,7 @@ export function ExperienceSection({
               {activeExperience.skillsUsed.map((skill) => (
                 <span
                   key={skill}
-                  className="rounded-lg border border-slate-200/70 bg-[#F1F5F9] px-5 py-2 text-[13px] text-slate-700"
+                  className="theme-tag rounded-lg border border-slate-200/70 bg-[#F1F5F9] px-5 py-2 text-[13px] text-slate-700"
                 >
                   {skill}
                 </span>

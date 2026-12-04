@@ -156,7 +156,7 @@ export function EducationSection({
                   {cert.tags.map((tag) => (
                     <span
                       key={tag}
-                      className="rounded-md border border-slate-200/80 bg-slate-50 px-3 py-1 text-[11.5px] font-medium text-slate-700"
+                      className="theme-tag rounded-md border border-slate-200/80 bg-slate-50 px-3 py-1 text-[11.5px] font-medium text-slate-700"
                     >
                       {tag}
                     </span>

@@ -257,7 +257,7 @@ export function SocialLinksManager() {
                     {item.label}
                   </h3>
                   <StatusBadge status={item.status} />
-                  <span className="rounded bg-slate-100 px-2 py-0.5 text-[11px] text-slate-600">
+                  <span className="theme-tag rounded bg-slate-100 px-2 py-0.5 text-[11px] text-slate-600">
                     {item.placement}
                   </span>
                 </div>
