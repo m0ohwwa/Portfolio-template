@@ -184,6 +184,29 @@ export function getBackgroundCss(
     : `linear-gradient(${background.direction}, ${background.color1}, ${background.color2})`;
 }
 
+function getBackgroundThemeColor(
+  background: AppearanceSettings["theme"]["background"],
+): string {
+  if (background.type === "color") return background.color;
+
+  // Use the gradient midpoint to give shared surfaces a consistent theme color.
+  return `#${[1, 3, 5]
+    .map((offset) => {
+      const first = Number.parseInt(
+        background.color1.slice(offset, offset + 2),
+        16,
+      );
+      const second = Number.parseInt(
+        background.color2.slice(offset, offset + 2),
+        16,
+      );
+      return Math.round((first + second) / 2)
+        .toString(16)
+        .padStart(2, "0");
+    })
+    .join("")}`;
+}
+
 export function applyAppearanceSettings(
   settings: AppearanceSettings,
   systemPrefersDark: boolean,
@@ -194,6 +217,16 @@ export function applyAppearanceSettings(
   const root = document.documentElement;
 
   root.dataset.theme = isDark ? "dark" : "light";
+  root.dataset.customBackground =
+    settings.theme.background.type === "gradient" ||
+    settings.theme.background.color.toLowerCase() !==
+      DEFAULT_APPEARANCE_SETTINGS.theme.background.color
+      ? "true"
+      : "false";
+  root.style.setProperty(
+    "--theme-color",
+    getBackgroundThemeColor(settings.theme.background),
+  );
   root.style.setProperty(
     "--page-background",
     getBackgroundCss(settings.theme.background),
@@ -210,6 +243,24 @@ export const APPEARANCE_INIT_SCRIPT = `
     typeof value === "object" && value !== null && !Array.isArray(value);
   const isColor = (value) =>
     typeof value === "string" && /^#[\\da-f]{6}$/i.test(value);
+  const getThemeColor = (background) => {
+    if (background.type === "color") return background.color;
+    return \`#\${[1, 3, 5]
+      .map((offset) => {
+        const first = Number.parseInt(
+          background.color1.slice(offset, offset + 2),
+          16,
+        );
+        const second = Number.parseInt(
+          background.color2.slice(offset, offset + 2),
+          16,
+        );
+        return Math.round((first + second) / 2)
+          .toString(16)
+          .padStart(2, "0");
+      })
+      .join("")}\`;
+  };
   const isValid = (value) =>
     isRecord(value) &&
     isRecord(value.theme) &&
@@ -251,6 +302,13 @@ export const APPEARANCE_INIT_SCRIPT = `
         : \`linear-gradient(\${background.direction}, \${background.color1}, \${background.color2})\`;
 
     root.dataset.theme = isDark ? "dark" : "light";
+    root.dataset.customBackground =
+      background.type === "gradient" ||
+      background.color.toLowerCase() !==
+        defaults.theme.background.color.toLowerCase()
+        ? "true"
+        : "false";
+    root.style.setProperty("--theme-color", getThemeColor(background));
     root.style.setProperty("--page-background", pageBackground);
   };
 
