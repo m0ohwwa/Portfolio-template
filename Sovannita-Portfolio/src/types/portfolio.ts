@@ -14,7 +14,22 @@ export interface NavItem {
 
 export interface SocialLink {
   id: string;
-  platform: "github" | "spotify" | "instagram" | "facebook" | "telegram";
+  platform:
+    | "github"
+    | "spotify"
+    | "instagram"
+    | "facebook"
+    | "telegram"
+    | "linkedin"
+    | "youtube"
+    | "x"
+    | "tiktok"
+    | "discord"
+    | "threads"
+    | "snapchat"
+    | "whatsapp"
+    | "pinterest"
+    | "phone";
   label: string;
   url: string;
   placement: "hero" | "contact" | "both";

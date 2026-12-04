@@ -1,4 +1,17 @@
 import React from "react";
+import {
+  AtSign,
+  Camera,
+  Image as ImageIcon,
+  Linkedin,
+  MessageCircle,
+  MessagesSquare,
+  Music2,
+  Phone,
+  X as XIcon,
+  Youtube,
+} from "lucide-react";
+import type { SocialLink } from "@/types/portfolio";
 
 export function GitHubBrandIcon({ className = "h-5 w-5" }: { className?: string }) {
   return (
@@ -64,4 +77,45 @@ export function TelegramIcon({ className = "h-5 w-5" }: { className?: string }) 
       />
     </svg>
   );
+}
+
+export function SocialPlatformIcon({
+  platform,
+  className = "h-5 w-5",
+}: {
+  platform: SocialLink["platform"];
+  className?: string;
+}) {
+  switch (platform) {
+    case "github":
+      return <GitHubBrandIcon className={className} />;
+    case "spotify":
+      return <SpotifyBrandIcon className={className} />;
+    case "instagram":
+      return <InstagramBrandIcon className={className} />;
+    case "facebook":
+      return <FacebookBrandIcon className={className} />;
+    case "telegram":
+      return <TelegramIcon className={className} />;
+    case "linkedin":
+      return <Linkedin className={className} />;
+    case "youtube":
+      return <Youtube className={className} />;
+    case "x":
+      return <XIcon className={className} />;
+    case "tiktok":
+      return <Music2 className={className} />;
+    case "discord":
+      return <MessagesSquare className={className} />;
+    case "threads":
+      return <AtSign className={className} />;
+    case "snapchat":
+      return <Camera className={className} />;
+    case "whatsapp":
+      return <MessageCircle className={className} />;
+    case "pinterest":
+      return <ImageIcon className={className} />;
+    case "phone":
+      return <Phone className={className} />;
+  }
 }

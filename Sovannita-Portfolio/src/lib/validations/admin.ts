@@ -109,6 +109,51 @@ export const languageSchema = z.object({
   status: publishStatusSchema,
 });
 
+const socialLinkUrlSchema = z.string().trim().max(300).refine(
+  (value) => {
+    if (value.startsWith("tel:")) {
+      const number = value.slice(4);
+      return (
+        /^\+?[0-9][0-9(). -]*$/.test(number) &&
+        (number.match(/[0-9]/g)?.length ?? 0) >= 7
+      );
+    }
+
+    try {
+      const url = new URL(value);
+      return url.protocol === "http:" || url.protocol === "https:";
+    } catch {
+      return false;
+    }
+  },
+  "Enter a valid http(s) URL or tel: phone link."
+);
+
+export const socialLinkSchema = z.object({
+  platform: z.enum([
+    "github",
+    "spotify",
+    "instagram",
+    "facebook",
+    "telegram",
+    "linkedin",
+    "youtube",
+    "x",
+    "tiktok",
+    "discord",
+    "threads",
+    "snapchat",
+    "whatsapp",
+    "pinterest",
+    "phone",
+  ]),
+  label: z.string().trim().min(1, "Label is required").max(80),
+  url: socialLinkUrlSchema,
+  placement: z.enum(["hero", "contact", "both"]),
+  display_order: z.coerce.number().int().min(0).default(0),
+  status: publishStatusSchema,
+});
+
 export const messageUpdateSchema = z.object({
   is_read: z.boolean(),
 });

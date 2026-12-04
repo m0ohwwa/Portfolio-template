@@ -26,6 +26,7 @@ export default async function AdminDashboardPage() {
     educationCount,
     certificatesCount,
     languagesCount,
+    socialLinksCount,
     unreadMessagesCount,
   ] = await Promise.all([
     getCount("projects"),
@@ -34,6 +35,7 @@ export default async function AdminDashboardPage() {
     getCount("education"),
     getCount("certificates"),
     getCount("languages"),
+    getCount("social_links"),
     getCount("contact_messages", "is_read", false),
   ]);
 
@@ -44,6 +46,7 @@ export default async function AdminDashboardPage() {
     { label: "Education", count: educationCount, href: "/admin/education" },
     { label: "Certificates", count: certificatesCount, href: "/admin/certificates" },
     { label: "Languages", count: languagesCount, href: "/admin/languages" },
+    { label: "Social Links", count: socialLinksCount, href: "/admin/social-links" },
     {
       label: "Unread Messages",
       count: unreadMessagesCount,

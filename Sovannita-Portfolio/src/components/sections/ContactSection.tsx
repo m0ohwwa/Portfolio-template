@@ -10,18 +10,33 @@ import {
 } from "lucide-react";
 import { PROFILE_DATA, SOCIAL_LINKS } from "@/data/portfolio";
 import type { ProfileData, SocialLink } from "@/types/portfolio";
-import {
-  FacebookBrandIcon,
-  GitHubBrandIcon,
-  InstagramBrandIcon,
-  SpotifyBrandIcon,
-  TelegramIcon,
-} from "@/components/icons/BrandIcons";
+import { SocialPlatformIcon, TelegramIcon } from "@/components/icons/BrandIcons";
 
 interface ContactSectionProps {
   profile?: ProfileData;
   socialLinks?: SocialLink[];
 }
+
+const contactSocialStyles: Record<SocialLink["platform"], string> = {
+  github:
+    "border-slate-200 bg-slate-50/60 text-slate-700 hover:bg-slate-100",
+  spotify:
+    "border-emerald-200 bg-emerald-50/60 text-emerald-700 hover:bg-emerald-50",
+  instagram:
+    "border-pink-200 bg-pink-50/60 text-pink-600 hover:bg-pink-50",
+  facebook: "border-blue-200 bg-blue-50/60 text-blue-600 hover:bg-blue-50",
+  telegram: "border-sky-200 bg-sky-50/60 text-sky-700 hover:bg-sky-50",
+  linkedin: "border-sky-200 bg-sky-50/60 text-sky-700 hover:bg-sky-50",
+  youtube: "border-red-200 bg-red-50/60 text-red-600 hover:bg-red-50",
+  x: "border-slate-200 bg-slate-50/60 text-slate-700 hover:bg-slate-100",
+  tiktok: "border-slate-200 bg-slate-50/60 text-slate-800 hover:bg-slate-100",
+  discord: "border-indigo-200 bg-indigo-50/60 text-indigo-600 hover:bg-indigo-50",
+  threads: "border-slate-200 bg-slate-50/60 text-slate-800 hover:bg-slate-100",
+  snapchat: "border-amber-200 bg-amber-50/60 text-amber-700 hover:bg-amber-50",
+  whatsapp: "border-green-200 bg-green-50/60 text-green-700 hover:bg-green-50",
+  pinterest: "border-rose-200 bg-rose-50/60 text-rose-700 hover:bg-rose-50",
+  phone: "border-teal-200 bg-teal-50/60 text-teal-700 hover:bg-teal-50",
+};
 
 export function ContactSection({
   profile = PROFILE_DATA,
@@ -202,65 +217,22 @@ export function ContactSection({
             className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-[0_1px_3px_rgba(15,23,42,0.02)]"
           >
             <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-              {contactSocials.map((social) => {
-                if (social.platform === "spotify") {
-                  return (
-                    <a
-                      key={social.id}
-                      href={social.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex flex-col items-center justify-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50/60 py-3 text-[12px] font-medium text-emerald-700 transition hover:bg-emerald-50"
-                    >
-                      <SpotifyBrandIcon className="h-5 w-5" />
-                      <span>{social.label}</span>
-                    </a>
-                  );
-                }
-                if (social.platform === "instagram") {
-                  return (
-                    <a
-                      key={social.id}
-                      href={social.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex flex-col items-center justify-center gap-1.5 rounded-xl border border-pink-200 bg-pink-50/60 py-3 text-[12px] font-medium text-pink-600 transition hover:bg-pink-50"
-                    >
-                      <InstagramBrandIcon className="h-5 w-5" />
-                      <span>{social.label}</span>
-                    </a>
-                  );
-                }
-                if (social.platform === "facebook") {
-                  return (
-                    <a
-                      key={social.id}
-                      href={social.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex flex-col items-center justify-center gap-1.5 rounded-xl border border-blue-200 bg-blue-50/60 py-3 text-[12px] font-medium text-blue-600 transition hover:bg-blue-50"
-                    >
-                      <FacebookBrandIcon className="h-5 w-5" />
-                      <span>{social.label}</span>
-                    </a>
-                  );
-                }
-                if (social.platform === "github") {
-                  return (
-                    <a
-                      key={social.id}
-                      href={social.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex flex-col items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-slate-50/60 py-3 text-[12px] font-medium text-slate-700 transition hover:bg-slate-100"
-                    >
-                      <GitHubBrandIcon className="h-5 w-5" />
-                      <span>{social.label}</span>
-                    </a>
-                  );
-                }
-                return null;
-              })}
+              {contactSocials.map((social) => (
+                <a
+                  key={social.id}
+                  href={social.url}
+                  target={social.platform === "phone" ? undefined : "_blank"}
+                  rel={
+                    social.platform === "phone"
+                      ? undefined
+                      : "noopener noreferrer"
+                  }
+                  className={`flex flex-col items-center justify-center gap-1.5 rounded-xl border py-3 text-[12px] font-medium transition ${contactSocialStyles[social.platform]}`}
+                >
+                  <SocialPlatformIcon platform={social.platform} className="h-5 w-5" />
+                  <span>{social.label}</span>
+                </a>
+              ))}
             </div>
           </div>
         </div>

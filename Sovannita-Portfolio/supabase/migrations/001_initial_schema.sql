@@ -243,7 +243,13 @@ CREATE INDEX IF NOT EXISTS idx_languages_status_order
 -- 13. Social Links
 CREATE TABLE IF NOT EXISTS public.social_links (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-  platform TEXT NOT NULL CHECK (platform IN ('github', 'spotify', 'instagram', 'facebook', 'telegram')),
+  platform TEXT NOT NULL CHECK (
+    platform IN (
+      'github', 'spotify', 'instagram', 'facebook', 'telegram',
+      'linkedin', 'youtube', 'x', 'tiktok', 'discord', 'threads',
+      'snapchat', 'whatsapp', 'pinterest', 'phone'
+    )
+  ),
   label TEXT NOT NULL,
   url TEXT NOT NULL,
   placement TEXT NOT NULL DEFAULT 'both' CHECK (placement IN ('hero', 'contact', 'both')),

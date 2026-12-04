@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
 import { Inter, Playfair_Display } from "next/font/google";
+import Script from "next/script";
+import { AppearanceRuntime } from "@/components/appearance/AppearanceRuntime";
+import { APPEARANCE_INIT_SCRIPT } from "@/lib/appearance-settings";
 import "./globals.css";
 
 const inter = Inter({
@@ -27,9 +30,17 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${playfair.variable}`}>
-      <body className="min-h-screen bg-white text-slate-900 antialiased">
+    <html
+      lang="en"
+      className={`${inter.variable} ${playfair.variable}`}
+      suppressHydrationWarning
+    >
+      <body className="min-h-screen antialiased">
         {children}
+        <AppearanceRuntime />
+        <Script id="appearance-init" strategy="beforeInteractive">
+          {APPEARANCE_INIT_SCRIPT}
+        </Script>
       </body>
     </html>
   );

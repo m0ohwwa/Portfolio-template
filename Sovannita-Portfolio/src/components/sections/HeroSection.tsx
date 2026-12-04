@@ -2,12 +2,7 @@ import React from "react";
 import { ArrowRight, Download, Mail } from "lucide-react";
 import { PROFILE_DATA, SOCIAL_LINKS } from "@/data/portfolio";
 import type { ProfileData, SectionId, SocialLink } from "@/types/portfolio";
-import {
-  FacebookBrandIcon,
-  GitHubBrandIcon,
-  InstagramBrandIcon,
-  SpotifyBrandIcon,
-} from "@/components/icons/BrandIcons";
+import { SocialPlatformIcon } from "@/components/icons/BrandIcons";
 
 interface HeroSectionProps {
   onNavigate: (section: SectionId) => void;
@@ -15,19 +10,13 @@ interface HeroSectionProps {
   socialLinks?: SocialLink[];
 }
 
-function renderSocialIcon(platform: string) {
-  switch (platform) {
-    case "github":
-      return <GitHubBrandIcon className="h-5 w-5 text-slate-800" />;
-    case "spotify":
-      return <SpotifyBrandIcon className="h-5 w-5" />;
-    case "instagram":
-      return <InstagramBrandIcon className="h-5 w-5" />;
-    case "facebook":
-      return <FacebookBrandIcon className="h-5 w-5" />;
-    default:
-      return null;
-  }
+function renderSocialIcon(platform: SocialLink["platform"]) {
+  return (
+    <SocialPlatformIcon
+      platform={platform}
+      className={`h-5 w-5 ${platform === "github" ? "text-slate-800" : ""}`}
+    />
+  );
 }
 
 export function HeroSection({
@@ -79,8 +68,12 @@ export function HeroSection({
               <a
                 key={social.id}
                 href={social.url}
-                target="_blank"
-                rel="noopener noreferrer"
+                target={social.platform === "phone" ? undefined : "_blank"}
+                rel={
+                  social.platform === "phone"
+                    ? undefined
+                    : "noopener noreferrer"
+                }
                 className="inline-flex items-center gap-2 text-[14px] font-medium text-slate-600 transition hover:text-slate-900"
               >
                 {renderSocialIcon(social.platform)}
