@@ -5,7 +5,6 @@ import {
   Check,
   Copy,
   Mail,
-  MapPin,
   MessageSquare,
   Send,
   Share2,
@@ -174,7 +173,12 @@ export function ContactSection({
           <div className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-[0_1px_3px_rgba(15,23,42,0.02)]">
             <div className="flex items-center gap-3.5">
               <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#0D9488] text-white">
-                <MapPin className="h-5 w-5" />
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src="https://i.pinimg.com/736x/59/7a/33/597a33b75ab84f6c934c4e27de978f00.jpg"
+                  alt=""
+                  className="h-5 w-5 object-contain"
+                />
               </span>
               <div>
                 <p className="text-[10px] font-semibold tracking-wider text-slate-400 uppercase">
@@ -182,6 +186,9 @@ export function ContactSection({
                 </p>
                 <p className="text-[14px] font-medium text-slate-800">
                   {profile.locationText}
+                </p>
+                <p className="text-[11.5px] leading-4 text-slate-500">
+                  St. 150, Tuek L&apos;ak 1, Tuol Kouk, Phnom Penh
                 </p>
               </div>
             </div>
