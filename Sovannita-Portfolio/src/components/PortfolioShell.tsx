@@ -97,7 +97,7 @@ export function PortfolioShell({ data }: PortfolioShellProps) {
   }, [activeSection, subBarActive]);
 
   return (
-    <div className="min-h-screen bg-white text-slate-900">
+    <div className="min-h-screen text-slate-900">
       <Navbar
         activeSection={activeSection}
         onSelectSection={handleSelectSection}

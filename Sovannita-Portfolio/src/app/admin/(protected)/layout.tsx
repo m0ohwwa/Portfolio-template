@@ -27,7 +27,7 @@ export default async function ProtectedAdminLayout({
   const avatarUrl = profile?.avatar_url;
 
   return (
-    <div className="admin-theme min-h-screen bg-[var(--admin-bg)] text-[var(--admin-text)]">
+    <div className="admin-theme min-h-screen text-[var(--admin-text)]">
       <header className="border-b border-[var(--admin-border)] bg-[var(--admin-card)]">
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-8">
           <Link href="/admin/profile" className="flex items-center gap-3">

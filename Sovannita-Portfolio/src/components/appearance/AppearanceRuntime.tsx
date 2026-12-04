@@ -3,9 +3,11 @@
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
 import {
-  APPEARANCE_STORAGE_KEY,
   applyAppearanceSettings,
-  readAppearanceSettings,
+  DEFAULT_APPEARANCE_SETTINGS,
+  getAppearanceSettingsSnapshot,
+  parseAppearanceSettings,
+  subscribeToAppearanceSettings,
 } from "@/lib/appearance-settings";
 
 export function AppearanceRuntime() {
@@ -15,22 +17,24 @@ export function AppearanceRuntime() {
     if (!pathname) return;
 
     const colorScheme = window.matchMedia("(prefers-color-scheme: dark)");
-    let settings = readAppearanceSettings();
+    const readCurrentSettings = () =>
+      parseAppearanceSettings(
+        JSON.parse(getAppearanceSettingsSnapshot()) as unknown,
+      ) ?? DEFAULT_APPEARANCE_SETTINGS;
+    let settings = readCurrentSettings();
     const apply = () =>
       applyAppearanceSettings(settings, colorScheme.matches);
-    const handleStorage = (event: StorageEvent) => {
-      if (event.key !== APPEARANCE_STORAGE_KEY && event.key !== null) return;
-      settings = readAppearanceSettings();
+    const unsubscribe = subscribeToAppearanceSettings(() => {
+      settings = readCurrentSettings();
       apply();
-    };
+    });
 
     apply();
     colorScheme.addEventListener("change", apply);
-    window.addEventListener("storage", handleStorage);
 
     return () => {
       colorScheme.removeEventListener("change", apply);
-      window.removeEventListener("storage", handleStorage);
+      unsubscribe();
     };
   }, [pathname]);
 
