@@ -26,7 +26,7 @@ export function AboutSection({
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src="https://i.pinimg.com/736x/49/46/df/4946dfd4121505a07da1d96a2553dede.jpg"
+                src="https://i.pinimg.com/736x/73/4c/60/734c6087bfd6343d276e95a3bca12ab9.jpg"
                 alt=""
                 className="h-full w-full object-cover"
               />
