@@ -19,7 +19,7 @@ const playfair = Playfair_Display({
 });
 
 export const metadata: Metadata = {
-  title: "Sovannita Touch | Full-Stack Web Developer Portfolio",
+  title: "Portfolio",
   description:
     "Personal developer portfolio of Sovannita Touch — Turning Ideas Into Software (Web & Mobile Apps).",
 };
