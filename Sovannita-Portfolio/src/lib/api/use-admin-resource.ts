@@ -81,7 +81,7 @@ export function useAdminResource<T extends { id: string }>(endpoint: string) {
     setError(null);
     setSuccess(null);
     try {
-      const res = await fetch(`${endpoint}/${id}`, {
+      const res = await fetch(`${endpoint}/${encodeURIComponent(id)}`, {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
@@ -106,7 +106,9 @@ export function useAdminResource<T extends { id: string }>(endpoint: string) {
     setError(null);
     setSuccess(null);
     try {
-      const res = await fetch(`${endpoint}/${id}`, { method: "DELETE" });
+      const res = await fetch(`${endpoint}/${encodeURIComponent(id)}`, {
+        method: "DELETE",
+      });
       const json = (await res.json()) as { error?: string };
       if (!res.ok) {
         setError(json.error ?? "Failed to delete record.");

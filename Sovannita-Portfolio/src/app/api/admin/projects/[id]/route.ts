@@ -6,7 +6,7 @@ import {
   requireAdminAndClient,
 } from "@/lib/api/admin-crud";
 import { syncProjectTechnologies } from "@/lib/api/project-tech";
-import { projectSchema, uuidSchema } from "@/lib/validations/admin";
+import { projectSchema, recordIdSchema } from "@/lib/validations/admin";
 
 export async function PATCH(
   request: Request,
@@ -16,7 +16,7 @@ export async function PATCH(
   const { supabase, errorResponse } = await requireAdminAndClient();
   if (errorResponse || !supabase) return errorResponse!;
 
-  const idCheck = uuidSchema.safeParse(id);
+  const idCheck = recordIdSchema.safeParse(id);
   if (!idCheck.success) {
     return NextResponse.json({ error: "Invalid project ID." }, { status: 400 });
   }

@@ -3,6 +3,11 @@ import { z } from "zod";
 export const publishStatusSchema = z.enum(["draft", "published"]);
 
 export const uuidSchema = z.string().uuid("Invalid record ID.");
+export const recordIdSchema = z
+  .string()
+  .trim()
+  .min(1, "Invalid record ID.")
+  .max(128, "Invalid record ID.");
 
 export const profileSchema = z.object({
   brand_name: z.string().trim().min(1, "Brand name is required").max(100),

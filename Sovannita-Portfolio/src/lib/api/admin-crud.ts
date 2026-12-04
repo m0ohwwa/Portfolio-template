@@ -3,7 +3,7 @@ import { NextResponse } from "next/server";
 import type { ZodType } from "zod";
 import { requireAuthorizedAdminApi } from "@/lib/auth/admin";
 import { createClient } from "@/lib/supabase/server";
-import { uuidSchema } from "@/lib/validations/admin";
+import { recordIdSchema } from "@/lib/validations/admin";
 
 export async function parseValidatedBody<T>(
   request: Request,
@@ -115,7 +115,7 @@ export async function handleAdminUpdate<T extends Record<string, unknown>>(
   const { supabase, errorResponse } = await requireAdminAndClient();
   if (errorResponse || !supabase) return errorResponse!;
 
-  const idCheck = uuidSchema.safeParse(id);
+  const idCheck = recordIdSchema.safeParse(id);
   if (!idCheck.success) {
     return NextResponse.json({ error: "Invalid record ID." }, { status: 400 });
   }
@@ -142,7 +142,7 @@ export async function handleAdminDelete(table: string, id: string) {
   const { supabase, errorResponse } = await requireAdminAndClient();
   if (errorResponse || !supabase) return errorResponse!;
 
-  const idCheck = uuidSchema.safeParse(id);
+  const idCheck = recordIdSchema.safeParse(id);
   if (!idCheck.success) {
     return NextResponse.json({ error: "Invalid record ID." }, { status: 400 });
   }
