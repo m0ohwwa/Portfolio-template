@@ -12,12 +12,9 @@ import {
   Eye,
   FolderKanban,
   GraduationCap,
-  Languages,
-  LayoutDashboard,
   MapPin,
   Menu,
   Paintbrush,
-  Share2,
   Settings2,
   User,
   X,
@@ -25,8 +22,6 @@ import {
 import { LogoutButton } from "@/components/admin/LogoutButton";
 
 const ADMIN_LINKS = [
-  { href: "/admin", label: "Overview", icon: LayoutDashboard },
-  { href: "/admin/contact", label: "Contact", icon: MapPin },
   { href: "/admin/profile", label: "Profile", icon: User },
   { href: "/admin/about-me", label: "About Me", icon: BookOpen },
   { href: "/admin/education", label: "Education", icon: GraduationCap },
@@ -34,8 +29,7 @@ const ADMIN_LINKS = [
   { href: "/admin/projects", label: "Projects", icon: FolderKanban },
   { href: "/admin/experiences", label: "Experiences", icon: Briefcase },
   { href: "/admin/skills", label: "Skills", icon: Code2 },
-  { href: "/admin/languages", label: "Languages", icon: Languages },
-  { href: "/admin/social-links", label: "Social Links", icon: Share2 },
+  { href: "/admin/contact", label: "Contact", icon: MapPin },
 ];
 
 export function AdminSidebar() {

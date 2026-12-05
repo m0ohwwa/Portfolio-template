@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Save } from "lucide-react";
 import { AlertBanner } from "@/components/admin/AdminUi";
+import { LanguagesManager } from "@/components/admin/LanguagesManager";
 
 export function AboutMeManager() {
   const router = useRouter();
@@ -78,7 +79,7 @@ export function AboutMeManager() {
   }
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-8">
       <div>
         <h1 className="text-[22px] font-semibold text-slate-900">About Me</h1>
         <p className="mt-1 text-[13px] text-slate-500">
@@ -122,6 +123,10 @@ export function AboutMeManager() {
           <span>{saving ? "Saving..." : "Save About Me"}</span>
         </button>
       </form>
+
+      <section className="border-t border-slate-200 pt-6">
+        <LanguagesManager embedded />
+      </section>
     </div>
   );
 }

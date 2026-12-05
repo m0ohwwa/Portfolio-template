@@ -32,7 +32,7 @@ const EMPTY_FORM = {
   status: "draft" as "draft" | "published",
 };
 
-export function LanguagesManager() {
+export function LanguagesManager({ embedded = false }: { embedded?: boolean }) {
   const {
     items,
     loading,
@@ -82,9 +82,13 @@ export function LanguagesManager() {
   };
 
   return (
-    <div className="space-y-5">
+    <section className="space-y-5">
       <div className="flex items-center justify-between">
-        <h1 className="text-[22px] font-semibold text-slate-900">Languages</h1>
+        {embedded ? (
+          <h2 className="text-[20px] font-semibold text-slate-900">Languages</h2>
+        ) : (
+          <h1 className="text-[22px] font-semibold text-slate-900">Languages</h1>
+        )}
         <button
           type="button"
           onClick={openCreate}
@@ -256,6 +260,6 @@ export function LanguagesManager() {
           ))}
         </div>
       )}
-    </div>
+    </section>
   );
 }
