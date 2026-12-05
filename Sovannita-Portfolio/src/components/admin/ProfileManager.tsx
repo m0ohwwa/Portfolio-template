@@ -370,16 +370,7 @@ export function ProfileManager({ mode = "profile" }: ProfileManagerProps) {
           />
         </div>
 
-        <div hidden={isContactMode}>
-          <label className="block text-[12.5px] font-medium text-slate-700">
-            About Me Paragraphs (separate paragraphs with a blank line)
-          </label>
-          <textarea
-            rows={5}
-            {...register("about_text", { required: true })}
-            className="mt-1 w-full rounded-lg border border-slate-200 px-3.5 py-2 text-[14px]"
-          />
-        </div>
+        <input type="hidden" {...register("about_text", { required: true })} />
 
         <div
           hidden={isContactMode}

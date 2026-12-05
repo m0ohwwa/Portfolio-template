@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   Award,
+  BookOpen,
   Briefcase,
   ChevronDown,
   Code2,
@@ -27,6 +28,7 @@ const ADMIN_LINKS = [
   { href: "/admin", label: "Overview", icon: LayoutDashboard },
   { href: "/admin/contact", label: "Contact", icon: MapPin },
   { href: "/admin/profile", label: "Profile", icon: User },
+  { href: "/admin/about-me", label: "About Me", icon: BookOpen },
   { href: "/admin/education", label: "Education", icon: GraduationCap },
   { href: "/admin/certificates", label: "Certificates", icon: Award },
   { href: "/admin/projects", label: "Projects", icon: FolderKanban },

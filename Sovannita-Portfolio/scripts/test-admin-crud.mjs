@@ -4,6 +4,7 @@ const BASE_URL = process.env.BASE_URL ?? "http://localhost:3012";
 const PROTECTED_PAGES = [
   "/admin",
   "/admin/profile",
+  "/admin/about-me",
   "/admin/education",
   "/admin/certificates",
   "/admin/projects",
@@ -17,6 +18,8 @@ const PROTECTED_PAGES = [
 const PROTECTED_API_MUTATIONS = [
   { method: "GET", path: "/api/admin/profile" },
   { method: "PUT", path: "/api/admin/profile" },
+  { method: "GET", path: "/api/admin/about-me" },
+  { method: "PUT", path: "/api/admin/about-me" },
   { method: "GET", path: "/api/admin/education" },
   { method: "POST", path: "/api/admin/education" },
   { method: "PATCH", path: "/api/admin/education/00000000-0000-0000-0000-000000000001" },

@@ -29,6 +29,10 @@ export const profileSchema = z.object({
   status: publishStatusSchema,
 });
 
+export const aboutMeSchema = profileSchema.pick({
+  about_paragraphs: true,
+});
+
 export const educationSchema = z.object({
   institution: z.string().trim().min(1, "Institution is required").max(150),
   degree: z.string().trim().min(1, "Degree is required").max(200),
