@@ -108,12 +108,8 @@ export function HeroSection({
           </div>
 
           {/* Bio Paragraph */}
-          <p className="mt-6 max-w-[540px] font-serif text-[16px] leading-[1.7] text-slate-600">
-            Hello! I&apos;m{" "}
-            <strong className="font-bold text-slate-900">Touch Sovannita</strong>,
-            a passionate software developer from Cambodia. I transform complex
-            ideas into clean, reliable, and user-friendly software using Spring
-            Boot, Flutter, Python, and React.
+          <p className="mt-6 max-w-[540px] whitespace-pre-line font-serif text-[16px] leading-[1.7] text-slate-600">
+            {profile.heroBio || PROFILE_DATA.heroBio}
           </p>
 
           {/* CTA Buttons */}
