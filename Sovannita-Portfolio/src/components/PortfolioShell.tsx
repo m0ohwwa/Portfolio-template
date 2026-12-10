@@ -12,12 +12,16 @@ import { SkillsSection } from "@/components/sections/SkillsSection";
 import { NAV_ITEMS } from "@/data/portfolio";
 import type { PublicPortfolioBundle } from "@/lib/repositories/portfolio";
 import type { SectionId } from "@/types/portfolio";
+import type { WelcomeSettings } from "@/lib/welcome-settings";
+import { WelcomeIntro } from "@/components/WelcomeIntro";
 
 interface PortfolioShellProps {
   data: PublicPortfolioBundle;
+  welcomeSettings?: WelcomeSettings;
 }
 
-export function PortfolioShell({ data }: PortfolioShellProps) {
+export function PortfolioShell({ data, welcomeSettings }: PortfolioShellProps) {
+  const [entered, setEntered] = useState(!welcomeSettings?.enabled);
   const [activeSection, setActiveSection] = useState<SectionId>("home");
   const [subBarActive, setSubBarActive] = useState(false);
 
@@ -98,6 +102,12 @@ export function PortfolioShell({ data }: PortfolioShellProps) {
 
   return (
     <div className="min-h-screen text-slate-900">
+      {!entered && welcomeSettings?.enabled && (
+        <WelcomeIntro
+          settings={welcomeSettings}
+          onEnter={() => setEntered(true)}
+        />
+      )}
       <Navbar
         activeSection={activeSection}
         onSelectSection={handleSelectSection}

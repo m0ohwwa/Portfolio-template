@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { requireAdminAndClient } from "@/lib/api/admin-crud";
 
-const ALLOWED_FOLDERS = new Set(["avatars", "resumes", "projects", "appearance"]);
+const ALLOWED_FOLDERS = new Set(["avatars", "resumes", "projects", "appearance", "welcome"]);
 const IMAGE_MIME_TYPES = new Set([
   "image/jpeg",
   "image/png",

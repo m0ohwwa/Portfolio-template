@@ -16,6 +16,7 @@ import {
   Menu,
   Paintbrush,
   Settings2,
+  Sparkles,
   User,
   X,
 } from "lucide-react";
@@ -31,6 +32,7 @@ const ADMIN_LINKS = [
   { href: "/admin/skills", label: "Skills", icon: Code2 },
   { href: "/admin/contact", label: "Contact", icon: MapPin },
   { href: "/admin/appearance", label: "Appearance", icon: Paintbrush },
+  { href: "/admin/welcome", label: "Welcome Page", icon: Sparkles },
 ];
 
 export function AdminSidebar() {
