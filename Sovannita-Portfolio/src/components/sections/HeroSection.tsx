@@ -38,20 +38,9 @@ export function HeroSection({
         {/* Left Column: Avatar Frame + Social Links */}
         <div className="flex flex-col items-center lg:col-span-5">
           <div
-            className="w-full max-w-[430px] aspect-square rounded-[28px] p-[3.5px] shadow-[0_10px_30px_rgba(79,70,229,0.08)]"
-            style={{
-              background:
-                "linear-gradient(135deg, #22D3EE 0%, #60A5FA 45%, #A855F7 100%)",
-            }}
+            className="flex w-full max-w-[430px] aspect-square items-center justify-center overflow-hidden rounded-[28px] shadow-[0_10px_30px_rgba(79,70,229,0.08)]"
+            aria-label="Profile portrait"
           >
-            <div
-              className="flex h-full w-full items-center justify-center overflow-hidden rounded-[24.5px]"
-              style={{
-                background:
-                  "linear-gradient(180deg, #4BA3E3 0%, #83BDE7 55%, #C1DDF1 100%)",
-              }}
-              aria-label="Profile portrait"
-            >
               {(() => {
                 const mediaUrl = profile.heroMediaUrl || profile.avatarUrl;
                 if (!mediaUrl) return null;
@@ -91,7 +80,6 @@ export function HeroSection({
                   />
                 );
               })()}
-            </div>
           </div>
 
           {/* 4 Social Links Row */}

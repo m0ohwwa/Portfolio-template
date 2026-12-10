@@ -38,7 +38,7 @@ export function Navbar({
           className="flex items-center gap-3 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded-lg"
         >
           <span
-            className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#1E56D9] p-[3px] shadow-sm"
+            className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full shadow-sm"
             aria-hidden="true"
           >
             {avatarUrl ? (
