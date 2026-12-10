@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -12,6 +12,7 @@ import {
   Eye,
   FolderKanban,
   GraduationCap,
+  GripVertical,
   MapPin,
   Menu,
   Paintbrush,
@@ -22,7 +23,7 @@ import {
 } from "lucide-react";
 import { LogoutButton } from "@/components/admin/LogoutButton";
 
-const ADMIN_LINKS = [
+const DEFAULT_ADMIN_LINKS = [
   { href: "/admin/profile", label: "Profile", icon: User },
   { href: "/admin/about-me", label: "About Me", icon: BookOpen },
   { href: "/admin/education", label: "Education", icon: GraduationCap },
@@ -35,36 +36,179 @@ const ADMIN_LINKS = [
   { href: "/admin/welcome", label: "Welcome Page", icon: Sparkles },
 ];
 
+type AdminLinkItem = (typeof DEFAULT_ADMIN_LINKS)[number];
+
+function applyOrder(savedHrefs: string[]): AdminLinkItem[] {
+  const byHref = new Map(DEFAULT_ADMIN_LINKS.map((item) => [item.href, item]));
+  const ordered: AdminLinkItem[] = [];
+  for (const href of savedHrefs) {
+    const found = byHref.get(href);
+    if (found) {
+      ordered.push(found);
+      byHref.delete(href);
+    }
+  }
+  for (const remaining of byHref.values()) {
+    ordered.push(remaining);
+  }
+  return ordered;
+}
+
 export function AdminSidebar() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [links, setLinks] = useState<AdminLinkItem[]>(DEFAULT_ADMIN_LINKS);
+  const [draggingHref, setDraggingHref] = useState<string | null>(null);
+  const draggingHrefRef = useRef<string | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    async function loadOrder() {
+      try {
+        const res = await fetch("/api/admin/sidebar-order", {
+          cache: "no-store",
+        });
+        const json = (await res.json()) as { data?: string[] | null };
+        if (active && res.ok && Array.isArray(json.data) && json.data.length > 0) {
+          setLinks(applyOrder(json.data));
+        }
+      } catch {
+        // Keep default order on network error
+      }
+    }
+    loadOrder();
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const persistOrder = async (nextLinks: AdminLinkItem[]) => {
+    try {
+      await fetch("/api/admin/sidebar-order", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ order: nextLinks.map((l) => l.href) }),
+      });
+    } catch {
+      // Ignore transient network errors
+    }
+  };
+
+  const moveItem = (fromIdx: number, toIdx: number) => {
+    if (
+      fromIdx === toIdx ||
+      fromIdx < 0 ||
+      toIdx < 0 ||
+      fromIdx >= links.length ||
+      toIdx >= links.length
+    ) {
+      return;
+    }
+    const next = [...links];
+    const [moved] = next.splice(fromIdx, 1);
+    next.splice(toIdx, 0, moved);
+    setLinks(next);
+    return next;
+  };
+
+  const handlePointerDown = (
+    e: React.PointerEvent<HTMLButtonElement>,
+    href: string,
+  ) => {
+    e.preventDefault();
+    e.currentTarget.setPointerCapture(e.pointerId);
+    draggingHrefRef.current = href;
+    setDraggingHref(href);
+  };
+
+  const handlePointerMove = (e: React.PointerEvent<HTMLButtonElement>) => {
+    const activeHref = draggingHrefRef.current;
+    if (!activeHref) return;
+
+    const el = document.elementFromPoint(e.clientX, e.clientY);
+    const targetRow = el?.closest<HTMLElement>("[data-sidebar-href]");
+    const targetHref = targetRow?.dataset.sidebarHref;
+    if (!targetHref || targetHref === activeHref) return;
+
+    setLinks((prev) => {
+      const fromIdx = prev.findIndex((i) => i.href === activeHref);
+      const toIdx = prev.findIndex((i) => i.href === targetHref);
+      if (fromIdx === -1 || toIdx === -1 || fromIdx === toIdx) return prev;
+      const next = [...prev];
+      const [moved] = next.splice(fromIdx, 1);
+      next.splice(toIdx, 0, moved);
+      return next;
+    });
+  };
+
+  const handlePointerUp = () => {
+    if (!draggingHrefRef.current) return;
+    draggingHrefRef.current = null;
+    setDraggingHref(null);
+    void persistOrder(links);
+  };
+
+  const handleKeyDown = (
+    e: React.KeyboardEvent<HTMLButtonElement>,
+    index: number,
+  ) => {
+    if (e.key !== "ArrowUp" && e.key !== "ArrowDown") return;
+    e.preventDefault();
+    const targetIdx = e.key === "ArrowUp" ? index - 1 : index + 1;
+    const next = moveItem(index, targetIdx);
+    if (next) void persistOrder(next);
+  };
 
   const navContent = (settingsMenuId: string) => (
     <nav aria-label="Admin Sidebar" className="space-y-1">
-      {ADMIN_LINKS.map((item) => {
+      {links.map((item, index) => {
         const Icon = item.icon;
         const isActive =
           item.href === "/admin"
             ? pathname === "/admin"
             : pathname.startsWith(item.href);
+        const isDragging = draggingHref === item.href;
 
         return (
-          <Link
+          <div
             key={item.href}
-            href={item.href}
-            onClick={() => setOpen(false)}
-            className={`flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-[13.5px] font-medium transition ${
-              isActive
-                ? "bg-[#4338CA] text-white shadow-xs"
-                : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+            data-sidebar-href={item.href}
+            className={`group flex items-center gap-1 rounded-xl transition ${
+              isDragging ? "bg-indigo-50 ring-2 ring-indigo-300" : ""
             }`}
           >
-            <Icon className="h-4 w-4 shrink-0" />
-            <span>{item.label}</span>
-          </Link>
+            <Link
+              href={item.href}
+              onClick={() => setOpen(false)}
+              className={`flex flex-1 items-center gap-3 rounded-xl px-3.5 py-2.5 text-[13.5px] font-medium transition ${
+                isActive
+                  ? "bg-[#4338CA] text-white shadow-xs"
+                  : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
+              }`}
+            >
+              <Icon className="h-4 w-4 shrink-0" />
+              <span>{item.label}</span>
+            </Link>
+
+            <button
+              type="button"
+              aria-label={`Reorder ${item.label}. Use Up or Down arrow keys, or drag.`}
+              onPointerDown={(e) => handlePointerDown(e, item.href)}
+              onPointerMove={handlePointerMove}
+              onPointerUp={handlePointerUp}
+              onPointerCancel={handlePointerUp}
+              onKeyDown={(e) => handleKeyDown(e, index)}
+              className={`touch-none rounded-lg p-1.5 text-slate-400 transition hover:text-slate-700 focus:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 cursor-grab active:cursor-grabbing ${
+                isDragging ? "opacity-100 text-indigo-600" : "opacity-0 group-hover:opacity-100"
+              }`}
+            >
+              <GripVertical className="h-4 w-4" />
+            </button>
+          </div>
         );
       })}
+
       <div>
         <button
           type="button"
@@ -108,11 +252,11 @@ export function AdminSidebar() {
       <div className="mb-4 lg:hidden">
         <button
           type="button"
-          onClick={() => setOpen((v) => !v)}
-          className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-[13px] font-medium text-slate-700"
+          onClick={() => setOpen((prev) => !prev)}
+          className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-[13px] font-medium text-slate-700"
         >
           {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
-          <span>Admin Menu</span>
+          <span>Menu</span>
         </button>
         {open && (
           <div className="mt-2 rounded-2xl border border-slate-200 bg-white p-3 shadow-sm">
