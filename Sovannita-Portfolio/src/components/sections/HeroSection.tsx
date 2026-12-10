@@ -3,7 +3,8 @@ import { ArrowRight, Download, Mail } from "lucide-react";
 import { PROFILE_DATA, SOCIAL_LINKS } from "@/data/portfolio";
 import type { ProfileData, SectionId, SocialLink } from "@/types/portfolio";
 import { SocialPlatformIcon } from "@/components/icons/BrandIcons";
-import { getHeroFrameStyles, getVideoEmbedUrl } from "@/lib/hero-media";
+import { FrameStyle } from "@/components/ui/FrameStyle";
+import { getVideoEmbedUrl } from "@/lib/hero-media";
 
 interface HeroSectionProps {
   onNavigate: (section: SectionId) => void;
@@ -38,59 +39,54 @@ export function HeroSection({
         {/* Left Column: Avatar Frame + Social Links */}
         <div className="flex flex-col items-center lg:col-span-5">
           {(() => {
-            const frame = getHeroFrameStyles({
-              frameStyle: profile.heroFrameStyle,
-              shadowStyle: profile.heroShadowStyle,
-              shadowColor: profile.heroShadowColor,
-              borderColor1: profile.heroBorderColor1,
-              borderColor2: profile.heroBorderColor2,
-            });
             const mediaUrl = profile.heroMediaUrl || profile.avatarUrl;
 
             return (
-              <div
-                className={frame.outerClassName}
-                style={frame.outerStyle}
-                aria-label="Profile portrait"
+              <FrameStyle
+                shape={profile.heroFrameStyle}
+                shadow={profile.heroShadowStyle}
+                shadowColor={profile.heroShadowColor}
+                borderColor1={profile.heroBorderColor1}
+                borderColor2={profile.heroBorderColor2}
+                className="w-full max-w-[430px] aspect-square"
+                ariaLabel="Profile portrait"
               >
-                <div className={frame.innerClassName}>
-                  {mediaUrl &&
-                    (profile.heroMediaUrl && profile.heroMediaType === "video" ? (
-                      (() => {
-                        const embedUrl = getVideoEmbedUrl(mediaUrl);
-                        if (embedUrl) {
-                          return (
-                            <iframe
-                              src={embedUrl}
-                              title={profile.brandName}
-                              className="h-full w-full border-0"
-                              allow="autoplay; encrypted-media; picture-in-picture"
-                              allowFullScreen
-                            />
-                          );
-                        }
+                {mediaUrl &&
+                  (profile.heroMediaUrl && profile.heroMediaType === "video" ? (
+                    (() => {
+                      const embedUrl = getVideoEmbedUrl(mediaUrl);
+                      if (embedUrl) {
                         return (
-                          <video
-                            key={mediaUrl}
-                            src={mediaUrl}
-                            autoPlay
-                            muted
-                            loop
-                            playsInline
-                            className="h-full w-full object-cover"
+                          <iframe
+                            src={embedUrl}
+                            title={profile.brandName}
+                            className="h-full w-full border-0"
+                            allow="autoplay; encrypted-media; picture-in-picture"
+                            allowFullScreen
                           />
                         );
-                      })()
-                    ) : (
-                      /* eslint-disable-next-line @next/next/no-img-element */
-                      <img
-                        src={mediaUrl}
-                        alt={profile.brandName}
-                        className="h-full w-full object-cover"
-                      />
-                    ))}
-                </div>
-              </div>
+                      }
+                      return (
+                        <video
+                          key={mediaUrl}
+                          src={mediaUrl}
+                          autoPlay
+                          muted
+                          loop
+                          playsInline
+                          className="h-full w-full object-cover"
+                        />
+                      );
+                    })()
+                  ) : (
+                    /* eslint-disable-next-line @next/next/no-img-element */
+                    <img
+                      src={mediaUrl}
+                      alt={profile.brandName}
+                      className="h-full w-full object-cover"
+                    />
+                  ))}
+              </FrameStyle>
             );
           })()}
 

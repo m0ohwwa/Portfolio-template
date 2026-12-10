@@ -53,6 +53,9 @@ export interface ProfileData {
   heroShadowColor?: string;
   heroBorderColor1?: string;
   heroBorderColor2?: string;
+  navbarFrameStyle?: "none" | "solid" | "gradient" | "circle" | "rounded" | "square" | "polaroid";
+  navbarShadowStyle?: "none" | "soft" | "medium" | "large" | "glow";
+  navbarShadowColor?: string;
   resumeUrl: string;
   aboutParagraphs: string[];
   directEmail: string;

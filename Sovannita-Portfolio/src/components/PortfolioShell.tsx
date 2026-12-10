@@ -114,6 +114,9 @@ export function PortfolioShell({ data, welcomeSettings }: PortfolioShellProps) {
         brandName={data.profile.brandName}
         brandSubtitle={data.profile.brandSubtitle}
         avatarUrl={data.profile.avatarUrl}
+        avatarFrameStyle={data.profile.navbarFrameStyle}
+        avatarShadowStyle={data.profile.navbarShadowStyle}
+        avatarShadowColor={data.profile.navbarShadowColor}
       />
 
       <main className="pt-2">

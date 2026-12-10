@@ -6,8 +6,9 @@ import { useForm } from "react-hook-form";
 import { Image as ImageIcon, Loader2, Save, Trash2, Upload, Video } from "lucide-react";
 import { AlertBanner, StorageUploader } from "@/components/admin/AdminUi";
 import { AvatarCropModal } from "@/components/admin/AvatarCropModal";
+import { FrameStyleControls } from "@/components/admin/FrameStyleControls";
+import { FrameStyle } from "@/components/ui/FrameStyle";
 import {
-  getHeroFrameStyles,
   getVideoEmbedUrl,
   isValidHeroMediaUrl,
   type HeroFrameStyle,
@@ -34,6 +35,9 @@ interface ProfileFormValues {
   hero_shadow_color: string;
   hero_border_color_1: string;
   hero_border_color_2: string;
+  navbar_frame_style: HeroFrameStyle;
+  navbar_shadow_style: HeroShadowStyle;
+  navbar_shadow_color: string;
   resume_url: string;
   direct_email: string;
   telegram_handle: string;
@@ -63,6 +67,9 @@ export function ProfileManager({ mode = "profile" }: ProfileManagerProps) {
   const [heroShadowColor, setHeroShadowColor] = useState("#4F46E5");
   const [heroBorderColor1, setHeroBorderColor1] = useState("#22D3EE");
   const [heroBorderColor2, setHeroBorderColor2] = useState("#A855F7");
+  const [navbarFrameStyle, setNavbarFrameStyle] = useState<HeroFrameStyle>("circle");
+  const [navbarShadowStyle, setNavbarShadowStyle] = useState<HeroShadowStyle>("soft");
+  const [navbarShadowColor, setNavbarShadowColor] = useState("#4F46E5");
   const [uploadingHeroMedia, setUploadingHeroMedia] = useState(false);
   const [resumeUrl, setResumeUrl] = useState("");
   const [cropFile, setCropFile] = useState<File | null>(null);
@@ -89,6 +96,9 @@ export function ProfileManager({ mode = "profile" }: ProfileManagerProps) {
         hero_shadow_color: "#4F46E5",
         hero_border_color_1: "#22D3EE",
         hero_border_color_2: "#A855F7",
+        navbar_frame_style: "circle",
+        navbar_shadow_style: "soft",
+        navbar_shadow_color: "#4F46E5",
         resume_url: "",
         direct_email: "",
         telegram_handle: "",
@@ -133,6 +143,9 @@ export function ProfileManager({ mode = "profile" }: ProfileManagerProps) {
             hero_shadow_color: String(d.hero_shadow_color ?? "#4F46E5"),
             hero_border_color_1: String(d.hero_border_color_1 ?? "#22D3EE"),
             hero_border_color_2: String(d.hero_border_color_2 ?? "#A855F7"),
+            navbar_frame_style: (d.navbar_frame_style as HeroFrameStyle) ?? "circle",
+            navbar_shadow_style: (d.navbar_shadow_style as HeroShadowStyle) ?? "soft",
+            navbar_shadow_color: String(d.navbar_shadow_color ?? "#4F46E5"),
             resume_url: String(d.resume_url ?? ""),
             direct_email: String(d.direct_email ?? ""),
             telegram_handle: String(d.telegram_handle ?? ""),
@@ -147,6 +160,9 @@ export function ProfileManager({ mode = "profile" }: ProfileManagerProps) {
           setHeroShadowColor(String(d.hero_shadow_color ?? "#4F46E5"));
           setHeroBorderColor1(String(d.hero_border_color_1 ?? "#22D3EE"));
           setHeroBorderColor2(String(d.hero_border_color_2 ?? "#A855F7"));
+          setNavbarFrameStyle((d.navbar_frame_style as HeroFrameStyle) ?? "circle");
+          setNavbarShadowStyle((d.navbar_shadow_style as HeroShadowStyle) ?? "soft");
+          setNavbarShadowColor(String(d.navbar_shadow_color ?? "#4F46E5"));
           setResumeUrl(String(d.resume_url ?? ""));
         }
       } catch {
@@ -197,6 +213,9 @@ export function ProfileManager({ mode = "profile" }: ProfileManagerProps) {
           hero_shadow_color: values.hero_shadow_color,
           hero_border_color_1: values.hero_border_color_1,
           hero_border_color_2: values.hero_border_color_2,
+          navbar_frame_style: values.navbar_frame_style,
+          navbar_shadow_style: values.navbar_shadow_style,
+          navbar_shadow_color: values.navbar_shadow_color,
           resume_url: values.resume_url || null,
           direct_email: values.direct_email,
           telegram_handle: values.telegram_handle,
@@ -302,14 +321,19 @@ export function ProfileManager({ mode = "profile" }: ProfileManagerProps) {
             Navbar Profile Photo (Small Circle • Supabase Storage)
           </p>
           {avatarUrl && (
-            <div>
+            <FrameStyle
+              shape={navbarFrameStyle}
+              shadow={navbarShadowStyle}
+              shadowColor={navbarShadowColor}
+              className="mx-auto h-20 w-20"
+            >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={avatarUrl}
                 alt="Profile preview"
-                className="mx-auto h-20 w-20 rounded-full border border-slate-200 object-cover"
+                className="h-full w-full object-cover"
               />
-            </div>
+            </FrameStyle>
           )}
           <div className="flex flex-wrap items-center justify-center gap-3">
             <label className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-[13px] font-medium text-slate-700 hover:bg-slate-100 cursor-pointer">
@@ -341,6 +365,27 @@ export function ProfileManager({ mode = "profile" }: ProfileManagerProps) {
               Current: <span className="text-indigo-600">{avatarUrl}</span>
             </p>
           )}
+
+          <div className="w-full text-left">
+            <FrameStyleControls
+              title="Navbar Photo Frame Style"
+              shape={navbarFrameStyle}
+              shadow={navbarShadowStyle}
+              shadowColor={navbarShadowColor}
+              onChangeShape={(v) => {
+                setNavbarFrameStyle(v);
+                setValue("navbar_frame_style", v);
+              }}
+              onChangeShadow={(v) => {
+                setNavbarShadowStyle(v);
+                setValue("navbar_shadow_style", v);
+              }}
+              onChangeShadowColor={(v) => {
+                setNavbarShadowColor(v);
+                setValue("navbar_shadow_color", v);
+              }}
+            />
+          </div>
         </div>
 
         {/* Hero Media (Independent from Navbar Photo) */}
@@ -459,142 +504,34 @@ export function ProfileManager({ mode = "profile" }: ProfileManagerProps) {
             </span>
           </div>
 
-          {/* Frame Style Controls */}
-          <div className="space-y-4 border-t border-slate-200/80 pt-4">
-            <p className="text-[13px] font-semibold text-slate-800">
-              Frame Style
-            </p>
-
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              <div>
-                <label className="block text-[12.5px] font-medium text-slate-700">
-                  Frame style
-                </label>
-                <select
-                  value={heroFrameStyle}
-                  onChange={(e) => {
-                    const next = e.target.value as HeroFrameStyle;
-                    setHeroFrameStyle(next);
-                    setValue("hero_frame_style", next);
-                  }}
-                  className="mt-1 w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-[14px]"
-                >
-                  <option value="none">None</option>
-                  <option value="solid">Solid border</option>
-                  <option value="gradient">Gradient border</option>
-                  <option value="circle">Circle</option>
-                  <option value="rounded">Rounded</option>
-                  <option value="square">Square</option>
-                  <option value="polaroid">Polaroid</option>
-                </select>
-              </div>
-
-              <div>
-                <label className="block text-[12.5px] font-medium text-slate-700">
-                  Shadow
-                </label>
-                <select
-                  value={heroShadowStyle}
-                  onChange={(e) => {
-                    const next = e.target.value as HeroShadowStyle;
-                    setHeroShadowStyle(next);
-                    setValue("hero_shadow_style", next);
-                  }}
-                  className="mt-1 w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-[14px]"
-                >
-                  <option value="none">None</option>
-                  <option value="soft">Soft</option>
-                  <option value="medium">Medium</option>
-                  <option value="large">Large</option>
-                  <option value="glow">Glow</option>
-                </select>
-              </div>
-
-              <div>
-                <label className="block text-[12.5px] font-medium text-slate-700">
-                  Shadow color
-                </label>
-                <div className="mt-1 flex items-center gap-2">
-                  <input
-                    type="color"
-                    value={heroShadowColor}
-                    onChange={(e) => {
-                      setHeroShadowColor(e.target.value);
-                      setValue("hero_shadow_color", e.target.value);
-                    }}
-                    className="h-10 w-14 cursor-pointer rounded-lg border border-slate-200 bg-white p-1"
-                  />
-                  <input
-                    type="text"
-                    value={heroShadowColor}
-                    onChange={(e) => {
-                      setHeroShadowColor(e.target.value);
-                      setValue("hero_shadow_color", e.target.value);
-                    }}
-                    className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 font-mono text-[13px]"
-                  />
-                </div>
-              </div>
-
-              {(heroFrameStyle === "solid" || heroFrameStyle === "gradient") && (
-                <div>
-                  <label className="block text-[12.5px] font-medium text-slate-700">
-                    {heroFrameStyle === "gradient"
-                      ? "Border color 1"
-                      : "Border color"}
-                  </label>
-                  <div className="mt-1 flex items-center gap-2">
-                    <input
-                      type="color"
-                      value={heroBorderColor1}
-                      onChange={(e) => {
-                        setHeroBorderColor1(e.target.value);
-                        setValue("hero_border_color_1", e.target.value);
-                      }}
-                      className="h-10 w-14 cursor-pointer rounded-lg border border-slate-200 bg-white p-1"
-                    />
-                    <input
-                      type="text"
-                      value={heroBorderColor1}
-                      onChange={(e) => {
-                        setHeroBorderColor1(e.target.value);
-                        setValue("hero_border_color_1", e.target.value);
-                      }}
-                      className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 font-mono text-[13px]"
-                    />
-                  </div>
-                </div>
-              )}
-
-              {heroFrameStyle === "gradient" && (
-                <div>
-                  <label className="block text-[12.5px] font-medium text-slate-700">
-                    Border color 2
-                  </label>
-                  <div className="mt-1 flex items-center gap-2">
-                    <input
-                      type="color"
-                      value={heroBorderColor2}
-                      onChange={(e) => {
-                        setHeroBorderColor2(e.target.value);
-                        setValue("hero_border_color_2", e.target.value);
-                      }}
-                      className="h-10 w-14 cursor-pointer rounded-lg border border-slate-200 bg-white p-1"
-                    />
-                    <input
-                      type="text"
-                      value={heroBorderColor2}
-                      onChange={(e) => {
-                        setHeroBorderColor2(e.target.value);
-                        setValue("hero_border_color_2", e.target.value);
-                      }}
-                      className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 font-mono text-[13px]"
-                    />
-                  </div>
-                </div>
-              )}
-            </div>
-          </div>
+          <FrameStyleControls
+            title="Frame Style"
+            shape={heroFrameStyle}
+            shadow={heroShadowStyle}
+            shadowColor={heroShadowColor}
+            borderColor1={heroBorderColor1}
+            borderColor2={heroBorderColor2}
+            onChangeShape={(v) => {
+              setHeroFrameStyle(v);
+              setValue("hero_frame_style", v);
+            }}
+            onChangeShadow={(v) => {
+              setHeroShadowStyle(v);
+              setValue("hero_shadow_style", v);
+            }}
+            onChangeShadowColor={(v) => {
+              setHeroShadowColor(v);
+              setValue("hero_shadow_color", v);
+            }}
+            onChangeBorderColor1={(v) => {
+              setHeroBorderColor1(v);
+              setValue("hero_border_color_1", v);
+            }}
+            onChangeBorderColor2={(v) => {
+              setHeroBorderColor2(v);
+              setValue("hero_border_color_2", v);
+            }}
+          />
 
           {(() => {
             const previewUrl =
@@ -603,57 +540,51 @@ export function ProfileManager({ mode = "profile" }: ProfileManagerProps) {
                 : avatarUrl;
             if (!previewUrl) return null;
 
-            const frame = getHeroFrameStyles({
-              frameStyle: heroFrameStyle,
-              shadowStyle: heroShadowStyle,
-              shadowColor: heroShadowColor,
-              borderColor1: heroBorderColor1,
-              borderColor2: heroBorderColor2,
-            });
-
             return (
               <div className="pt-2">
                 <p className="mb-2 text-[12px] font-medium text-slate-600">
                   Live Frame Preview
                 </p>
-                <div
-                  className={`${frame.outerClassName} mx-auto !max-w-[240px]`}
-                  style={frame.outerStyle}
+                <FrameStyle
+                  shape={heroFrameStyle}
+                  shadow={heroShadowStyle}
+                  shadowColor={heroShadowColor}
+                  borderColor1={heroBorderColor1}
+                  borderColor2={heroBorderColor2}
+                  className="mx-auto w-full max-w-[240px] aspect-square"
                 >
-                  <div className={frame.innerClassName}>
-                    {heroMediaUrl && heroMediaType === "video" ? (
-                      (() => {
-                        const embedUrl = getVideoEmbedUrl(previewUrl);
-                        return embedUrl ? (
-                          <iframe
-                            src={embedUrl}
-                            title="Hero video preview"
-                            className="h-full w-full border-0"
-                            allow="autoplay; encrypted-media; picture-in-picture"
-                            allowFullScreen
-                          />
-                        ) : (
-                          <video
-                            key={previewUrl}
-                            src={previewUrl}
-                            autoPlay
-                            muted
-                            loop
-                            playsInline
-                            className="h-full w-full object-cover"
-                          />
-                        );
-                      })()
-                    ) : (
-                      /* eslint-disable-next-line @next/next/no-img-element */
-                      <img
-                        src={previewUrl}
-                        alt="Hero media preview"
-                        className="h-full w-full object-cover"
-                      />
-                    )}
-                  </div>
-                </div>
+                  {heroMediaUrl && heroMediaType === "video" ? (
+                    (() => {
+                      const embedUrl = getVideoEmbedUrl(previewUrl);
+                      return embedUrl ? (
+                        <iframe
+                          src={embedUrl}
+                          title="Hero video preview"
+                          className="h-full w-full border-0"
+                          allow="autoplay; encrypted-media; picture-in-picture"
+                          allowFullScreen
+                        />
+                      ) : (
+                        <video
+                          key={previewUrl}
+                          src={previewUrl}
+                          autoPlay
+                          muted
+                          loop
+                          playsInline
+                          className="h-full w-full object-cover"
+                        />
+                      );
+                    })()
+                  ) : (
+                    /* eslint-disable-next-line @next/next/no-img-element */
+                    <img
+                      src={previewUrl}
+                      alt="Hero media preview"
+                      className="h-full w-full object-cover"
+                    />
+                  )}
+                </FrameStyle>
               </div>
             );
           })()}

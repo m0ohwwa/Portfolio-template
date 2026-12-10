@@ -62,6 +62,17 @@ export const profileSchema = z.object({
     .trim()
     .regex(/^#[\da-f]{6}$/i, "Enter a valid hex color")
     .default("#A855F7"),
+  navbar_frame_style: z
+    .enum(["none", "solid", "gradient", "circle", "rounded", "square", "polaroid"])
+    .default("circle"),
+  navbar_shadow_style: z
+    .enum(["none", "soft", "medium", "large", "glow"])
+    .default("soft"),
+  navbar_shadow_color: z
+    .string()
+    .trim()
+    .regex(/^#[\da-f]{6}$/i, "Enter a valid hex color")
+    .default("#4F46E5"),
   resume_url: z.string().trim().nullable().optional(),
   direct_email: z.string().trim().email("Valid email is required").max(254),
   telegram_handle: z.string().trim().min(1, "Telegram handle is required").max(80),
