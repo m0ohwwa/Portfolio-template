@@ -1,3 +1,91 @@
+import type React from "react";
+import { hexToRgba } from "@/lib/appearance-settings";
+
+export type HeroFrameStyle =
+  | "none"
+  | "solid"
+  | "gradient"
+  | "circle"
+  | "rounded"
+  | "square"
+  | "polaroid";
+
+export type HeroShadowStyle = "none" | "soft" | "medium" | "large" | "glow";
+
+export function getHeroFrameStyles({
+  frameStyle = "rounded",
+  shadowStyle = "soft",
+  shadowColor = "#4F46E5",
+  borderColor1 = "#22D3EE",
+  borderColor2 = "#A855F7",
+}: {
+  frameStyle?: HeroFrameStyle;
+  shadowStyle?: HeroShadowStyle;
+  shadowColor?: string;
+  borderColor1?: string;
+  borderColor2?: string;
+}): {
+  outerClassName: string;
+  outerStyle: React.CSSProperties;
+  innerClassName: string;
+} {
+  let outerClassName = "w-full max-w-[430px] aspect-square overflow-hidden";
+  let innerClassName =
+    "flex h-full w-full items-center justify-center overflow-hidden";
+  const outerStyle: React.CSSProperties = {};
+
+  switch (frameStyle) {
+    case "solid":
+      outerClassName += " rounded-[28px] p-[4px]";
+      innerClassName += " rounded-[24px]";
+      outerStyle.backgroundColor = borderColor1;
+      break;
+    case "gradient":
+      outerClassName += " rounded-[28px] p-[4px]";
+      innerClassName += " rounded-[24px]";
+      outerStyle.background = `linear-gradient(135deg, ${borderColor1} 0%, ${borderColor2} 100%)`;
+      break;
+    case "circle":
+      outerClassName += " rounded-full";
+      innerClassName += " rounded-full";
+      break;
+    case "square":
+      outerClassName += " rounded-none";
+      innerClassName += " rounded-none";
+      break;
+    case "polaroid":
+      outerClassName += " rounded-[14px] bg-white p-3 pb-10";
+      innerClassName += " rounded-[8px]";
+      break;
+    case "none":
+    case "rounded":
+    default:
+      outerClassName += " rounded-[28px]";
+      innerClassName += " rounded-[28px]";
+      break;
+  }
+
+  switch (shadowStyle) {
+    case "soft":
+      outerStyle.boxShadow = `0 10px 30px ${hexToRgba(shadowColor, 10)}`;
+      break;
+    case "medium":
+      outerStyle.boxShadow = `0 16px 40px ${hexToRgba(shadowColor, 20)}`;
+      break;
+    case "large":
+      outerStyle.boxShadow = `0 24px 60px ${hexToRgba(shadowColor, 30)}`;
+      break;
+    case "glow":
+      outerStyle.boxShadow = `0 0 36px ${hexToRgba(shadowColor, 45)}`;
+      break;
+    case "none":
+    default:
+      break;
+  }
+
+  return { outerClassName, outerStyle, innerClassName };
+}
+
 export function getVideoEmbedUrl(rawUrl: string): string | null {
   try {
     const url = new URL(rawUrl.trim());

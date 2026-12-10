@@ -6,7 +6,13 @@ import { useForm } from "react-hook-form";
 import { Image as ImageIcon, Loader2, Save, Trash2, Upload, Video } from "lucide-react";
 import { AlertBanner, StorageUploader } from "@/components/admin/AdminUi";
 import { AvatarCropModal } from "@/components/admin/AvatarCropModal";
-import { getVideoEmbedUrl, isValidHeroMediaUrl } from "@/lib/hero-media";
+import {
+  getHeroFrameStyles,
+  getVideoEmbedUrl,
+  isValidHeroMediaUrl,
+  type HeroFrameStyle,
+  type HeroShadowStyle,
+} from "@/lib/hero-media";
 
 interface ProfileFormValues {
   brand_name: string;
@@ -23,6 +29,11 @@ interface ProfileFormValues {
   avatar_url: string;
   hero_media_type: "image" | "video";
   hero_media_url: string;
+  hero_frame_style: HeroFrameStyle;
+  hero_shadow_style: HeroShadowStyle;
+  hero_shadow_color: string;
+  hero_border_color_1: string;
+  hero_border_color_2: string;
   resume_url: string;
   direct_email: string;
   telegram_handle: string;
@@ -47,6 +58,11 @@ export function ProfileManager({ mode = "profile" }: ProfileManagerProps) {
   const [avatarUrl, setAvatarUrl] = useState("");
   const [heroMediaType, setHeroMediaType] = useState<"image" | "video">("image");
   const [heroMediaUrl, setHeroMediaUrl] = useState("");
+  const [heroFrameStyle, setHeroFrameStyle] = useState<HeroFrameStyle>("rounded");
+  const [heroShadowStyle, setHeroShadowStyle] = useState<HeroShadowStyle>("soft");
+  const [heroShadowColor, setHeroShadowColor] = useState("#4F46E5");
+  const [heroBorderColor1, setHeroBorderColor1] = useState("#22D3EE");
+  const [heroBorderColor2, setHeroBorderColor2] = useState("#A855F7");
   const [uploadingHeroMedia, setUploadingHeroMedia] = useState(false);
   const [resumeUrl, setResumeUrl] = useState("");
   const [cropFile, setCropFile] = useState<File | null>(null);
@@ -68,6 +84,11 @@ export function ProfileManager({ mode = "profile" }: ProfileManagerProps) {
         avatar_url: "",
         hero_media_type: "image",
         hero_media_url: "",
+        hero_frame_style: "rounded",
+        hero_shadow_style: "soft",
+        hero_shadow_color: "#4F46E5",
+        hero_border_color_1: "#22D3EE",
+        hero_border_color_2: "#A855F7",
         resume_url: "",
         direct_email: "",
         telegram_handle: "",
@@ -107,6 +128,11 @@ export function ProfileManager({ mode = "profile" }: ProfileManagerProps) {
             avatar_url: String(d.avatar_url ?? ""),
             hero_media_type: d.hero_media_type === "video" ? "video" : "image",
             hero_media_url: String(d.hero_media_url ?? ""),
+            hero_frame_style: (d.hero_frame_style as HeroFrameStyle) ?? "rounded",
+            hero_shadow_style: (d.hero_shadow_style as HeroShadowStyle) ?? "soft",
+            hero_shadow_color: String(d.hero_shadow_color ?? "#4F46E5"),
+            hero_border_color_1: String(d.hero_border_color_1 ?? "#22D3EE"),
+            hero_border_color_2: String(d.hero_border_color_2 ?? "#A855F7"),
             resume_url: String(d.resume_url ?? ""),
             direct_email: String(d.direct_email ?? ""),
             telegram_handle: String(d.telegram_handle ?? ""),
@@ -116,6 +142,11 @@ export function ProfileManager({ mode = "profile" }: ProfileManagerProps) {
           setAvatarUrl(String(d.avatar_url ?? ""));
           setHeroMediaType(d.hero_media_type === "video" ? "video" : "image");
           setHeroMediaUrl(String(d.hero_media_url ?? ""));
+          setHeroFrameStyle((d.hero_frame_style as HeroFrameStyle) ?? "rounded");
+          setHeroShadowStyle((d.hero_shadow_style as HeroShadowStyle) ?? "soft");
+          setHeroShadowColor(String(d.hero_shadow_color ?? "#4F46E5"));
+          setHeroBorderColor1(String(d.hero_border_color_1 ?? "#22D3EE"));
+          setHeroBorderColor2(String(d.hero_border_color_2 ?? "#A855F7"));
           setResumeUrl(String(d.resume_url ?? ""));
         }
       } catch {
@@ -161,6 +192,11 @@ export function ProfileManager({ mode = "profile" }: ProfileManagerProps) {
           avatar_url: values.avatar_url || null,
           hero_media_type: values.hero_media_type,
           hero_media_url: values.hero_media_url.trim() || null,
+          hero_frame_style: values.hero_frame_style,
+          hero_shadow_style: values.hero_shadow_style,
+          hero_shadow_color: values.hero_shadow_color,
+          hero_border_color_1: values.hero_border_color_1,
+          hero_border_color_2: values.hero_border_color_2,
           resume_url: values.resume_url || null,
           direct_email: values.direct_email,
           telegram_handle: values.telegram_handle,
@@ -423,41 +459,204 @@ export function ProfileManager({ mode = "profile" }: ProfileManagerProps) {
             </span>
           </div>
 
-          {heroMediaUrl && isValidHeroMediaUrl(heroMediaUrl) && (
-            <div className="mx-auto w-full max-w-[240px] overflow-hidden rounded-2xl border border-slate-200 bg-slate-900 aspect-square">
-              {heroMediaType === "video" ? (
-                (() => {
-                  const embedUrl = getVideoEmbedUrl(heroMediaUrl);
-                  return embedUrl ? (
-                    <iframe
-                      src={embedUrl}
-                      title="Hero video preview"
-                      className="h-full w-full border-0"
-                      allow="autoplay; encrypted-media; picture-in-picture"
-                      allowFullScreen
+          {/* Frame Style Controls */}
+          <div className="space-y-4 border-t border-slate-200/80 pt-4">
+            <p className="text-[13px] font-semibold text-slate-800">
+              Frame Style
+            </p>
+
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              <div>
+                <label className="block text-[12.5px] font-medium text-slate-700">
+                  Frame style
+                </label>
+                <select
+                  value={heroFrameStyle}
+                  onChange={(e) => {
+                    const next = e.target.value as HeroFrameStyle;
+                    setHeroFrameStyle(next);
+                    setValue("hero_frame_style", next);
+                  }}
+                  className="mt-1 w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-[14px]"
+                >
+                  <option value="none">None</option>
+                  <option value="solid">Solid border</option>
+                  <option value="gradient">Gradient border</option>
+                  <option value="circle">Circle</option>
+                  <option value="rounded">Rounded</option>
+                  <option value="square">Square</option>
+                  <option value="polaroid">Polaroid</option>
+                </select>
+              </div>
+
+              <div>
+                <label className="block text-[12.5px] font-medium text-slate-700">
+                  Shadow
+                </label>
+                <select
+                  value={heroShadowStyle}
+                  onChange={(e) => {
+                    const next = e.target.value as HeroShadowStyle;
+                    setHeroShadowStyle(next);
+                    setValue("hero_shadow_style", next);
+                  }}
+                  className="mt-1 w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-[14px]"
+                >
+                  <option value="none">None</option>
+                  <option value="soft">Soft</option>
+                  <option value="medium">Medium</option>
+                  <option value="large">Large</option>
+                  <option value="glow">Glow</option>
+                </select>
+              </div>
+
+              <div>
+                <label className="block text-[12.5px] font-medium text-slate-700">
+                  Shadow color
+                </label>
+                <div className="mt-1 flex items-center gap-2">
+                  <input
+                    type="color"
+                    value={heroShadowColor}
+                    onChange={(e) => {
+                      setHeroShadowColor(e.target.value);
+                      setValue("hero_shadow_color", e.target.value);
+                    }}
+                    className="h-10 w-14 cursor-pointer rounded-lg border border-slate-200 bg-white p-1"
+                  />
+                  <input
+                    type="text"
+                    value={heroShadowColor}
+                    onChange={(e) => {
+                      setHeroShadowColor(e.target.value);
+                      setValue("hero_shadow_color", e.target.value);
+                    }}
+                    className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 font-mono text-[13px]"
+                  />
+                </div>
+              </div>
+
+              {(heroFrameStyle === "solid" || heroFrameStyle === "gradient") && (
+                <div>
+                  <label className="block text-[12.5px] font-medium text-slate-700">
+                    {heroFrameStyle === "gradient"
+                      ? "Border color 1"
+                      : "Border color"}
+                  </label>
+                  <div className="mt-1 flex items-center gap-2">
+                    <input
+                      type="color"
+                      value={heroBorderColor1}
+                      onChange={(e) => {
+                        setHeroBorderColor1(e.target.value);
+                        setValue("hero_border_color_1", e.target.value);
+                      }}
+                      className="h-10 w-14 cursor-pointer rounded-lg border border-slate-200 bg-white p-1"
                     />
-                  ) : (
-                    <video
-                      key={heroMediaUrl}
-                      src={heroMediaUrl}
-                      autoPlay
-                      muted
-                      loop
-                      playsInline
-                      className="h-full w-full object-cover"
+                    <input
+                      type="text"
+                      value={heroBorderColor1}
+                      onChange={(e) => {
+                        setHeroBorderColor1(e.target.value);
+                        setValue("hero_border_color_1", e.target.value);
+                      }}
+                      className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 font-mono text-[13px]"
                     />
-                  );
-                })()
-              ) : (
-                /* eslint-disable-next-line @next/next/no-img-element */
-                <img
-                  src={heroMediaUrl}
-                  alt="Hero media preview"
-                  className="h-full w-full object-cover"
-                />
+                  </div>
+                </div>
+              )}
+
+              {heroFrameStyle === "gradient" && (
+                <div>
+                  <label className="block text-[12.5px] font-medium text-slate-700">
+                    Border color 2
+                  </label>
+                  <div className="mt-1 flex items-center gap-2">
+                    <input
+                      type="color"
+                      value={heroBorderColor2}
+                      onChange={(e) => {
+                        setHeroBorderColor2(e.target.value);
+                        setValue("hero_border_color_2", e.target.value);
+                      }}
+                      className="h-10 w-14 cursor-pointer rounded-lg border border-slate-200 bg-white p-1"
+                    />
+                    <input
+                      type="text"
+                      value={heroBorderColor2}
+                      onChange={(e) => {
+                        setHeroBorderColor2(e.target.value);
+                        setValue("hero_border_color_2", e.target.value);
+                      }}
+                      className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 font-mono text-[13px]"
+                    />
+                  </div>
+                </div>
               )}
             </div>
-          )}
+          </div>
+
+          {(() => {
+            const previewUrl =
+              heroMediaUrl && isValidHeroMediaUrl(heroMediaUrl)
+                ? heroMediaUrl
+                : avatarUrl;
+            if (!previewUrl) return null;
+
+            const frame = getHeroFrameStyles({
+              frameStyle: heroFrameStyle,
+              shadowStyle: heroShadowStyle,
+              shadowColor: heroShadowColor,
+              borderColor1: heroBorderColor1,
+              borderColor2: heroBorderColor2,
+            });
+
+            return (
+              <div className="pt-2">
+                <p className="mb-2 text-[12px] font-medium text-slate-600">
+                  Live Frame Preview
+                </p>
+                <div
+                  className={`${frame.outerClassName} mx-auto !max-w-[240px]`}
+                  style={frame.outerStyle}
+                >
+                  <div className={frame.innerClassName}>
+                    {heroMediaUrl && heroMediaType === "video" ? (
+                      (() => {
+                        const embedUrl = getVideoEmbedUrl(previewUrl);
+                        return embedUrl ? (
+                          <iframe
+                            src={embedUrl}
+                            title="Hero video preview"
+                            className="h-full w-full border-0"
+                            allow="autoplay; encrypted-media; picture-in-picture"
+                            allowFullScreen
+                          />
+                        ) : (
+                          <video
+                            key={previewUrl}
+                            src={previewUrl}
+                            autoPlay
+                            muted
+                            loop
+                            playsInline
+                            className="h-full w-full object-cover"
+                          />
+                        );
+                      })()
+                    ) : (
+                      /* eslint-disable-next-line @next/next/no-img-element */
+                      <img
+                        src={previewUrl}
+                        alt="Hero media preview"
+                        className="h-full w-full object-cover"
+                      />
+                    )}
+                  </div>
+                </div>
+              </div>
+            );
+          })()}
         </div>
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">

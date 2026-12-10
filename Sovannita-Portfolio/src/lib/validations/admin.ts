@@ -41,6 +41,27 @@ export const profileSchema = z.object({
   avatar_url: z.string().trim().nullable().optional(),
   hero_media_type: z.enum(["image", "video"]).default("image"),
   hero_media_url: optionalHttpUrlSchema.nullable().optional(),
+  hero_frame_style: z
+    .enum(["none", "solid", "gradient", "circle", "rounded", "square", "polaroid"])
+    .default("rounded"),
+  hero_shadow_style: z
+    .enum(["none", "soft", "medium", "large", "glow"])
+    .default("soft"),
+  hero_shadow_color: z
+    .string()
+    .trim()
+    .regex(/^#[\da-f]{6}$/i, "Enter a valid hex color")
+    .default("#4F46E5"),
+  hero_border_color_1: z
+    .string()
+    .trim()
+    .regex(/^#[\da-f]{6}$/i, "Enter a valid hex color")
+    .default("#22D3EE"),
+  hero_border_color_2: z
+    .string()
+    .trim()
+    .regex(/^#[\da-f]{6}$/i, "Enter a valid hex color")
+    .default("#A855F7"),
   resume_url: z.string().trim().nullable().optional(),
   direct_email: z.string().trim().email("Valid email is required").max(254),
   telegram_handle: z.string().trim().min(1, "Telegram handle is required").max(80),
