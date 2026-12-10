@@ -16,7 +16,6 @@ import {
   MapPin,
   Menu,
   Paintbrush,
-  RotateCcw,
   Settings2,
   Sparkles,
   User,
@@ -161,15 +160,6 @@ export function AdminSidebar() {
     if (next) void persistOrder(next);
   };
 
-  const isCustomOrder = links.some(
-    (item, idx) => item.href !== DEFAULT_ADMIN_LINKS[idx]?.href,
-  );
-
-  const handleResetOrder = () => {
-    setLinks(DEFAULT_ADMIN_LINKS);
-    void persistOrder(DEFAULT_ADMIN_LINKS);
-  };
-
   const navContent = (settingsMenuId: string) => (
     <nav aria-label="Admin Sidebar" className="space-y-1">
       {links.map((item, index) => {
@@ -218,17 +208,6 @@ export function AdminSidebar() {
           </div>
         );
       })}
-
-      {isCustomOrder && (
-        <button
-          type="button"
-          onClick={handleResetOrder}
-          className="flex w-full cursor-pointer items-center gap-2 rounded-xl px-3.5 py-2 text-[12px] font-medium text-slate-500 transition hover:bg-slate-100 hover:text-slate-800"
-        >
-          <RotateCcw className="h-3.5 w-3.5" />
-          <span>Reset order</span>
-        </button>
-      )}
 
       <div>
         <button
