@@ -9,6 +9,23 @@ export const recordIdSchema = z
   .min(1, "Invalid record ID.")
   .max(128, "Invalid record ID.");
 
+const optionalHttpUrlSchema = z
+  .string()
+  .trim()
+  .max(1000)
+  .refine(
+    (value) => {
+      if (!value) return true;
+      try {
+        const parsed = new URL(value);
+        return parsed.protocol === "http:" || parsed.protocol === "https:";
+      } catch {
+        return false;
+      }
+    },
+    "Enter a valid http:// or https:// URL."
+  );
+
 export const profileSchema = z.object({
   brand_name: z.string().trim().min(1, "Brand name is required").max(100),
   brand_subtitle: z.string().trim().min(1, "Subtitle is required").max(100),
@@ -22,6 +39,8 @@ export const profileSchema = z.object({
   hero_bio: z.string().trim().min(1, "Hero bio is required").max(1000),
   about_paragraphs: z.array(z.string().trim().min(1)).min(1, "At least one paragraph is required"),
   avatar_url: z.string().trim().nullable().optional(),
+  hero_media_type: z.enum(["image", "video"]).default("image"),
+  hero_media_url: optionalHttpUrlSchema.nullable().optional(),
   resume_url: z.string().trim().nullable().optional(),
   direct_email: z.string().trim().email("Valid email is required").max(254),
   telegram_handle: z.string().trim().min(1, "Telegram handle is required").max(80),
@@ -176,23 +195,6 @@ export const socialLinkSchema = z.object({
 export const messageUpdateSchema = z.object({
   is_read: z.boolean(),
 });
-
-const optionalHttpUrlSchema = z
-  .string()
-  .trim()
-  .max(1000)
-  .refine(
-    (value) => {
-      if (!value) return true;
-      try {
-        const parsed = new URL(value);
-        return parsed.protocol === "http:" || parsed.protocol === "https:";
-      } catch {
-        return false;
-      }
-    },
-    "Enter a valid http:// or https:// URL."
-  );
 
 const hexColorSchema = z
   .string()

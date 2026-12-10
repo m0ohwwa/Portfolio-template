@@ -3,6 +3,7 @@ import { ArrowRight, Download, Mail } from "lucide-react";
 import { PROFILE_DATA, SOCIAL_LINKS } from "@/data/portfolio";
 import type { ProfileData, SectionId, SocialLink } from "@/types/portfolio";
 import { SocialPlatformIcon } from "@/components/icons/BrandIcons";
+import { getVideoEmbedUrl } from "@/lib/hero-media";
 
 interface HeroSectionProps {
   onNavigate: (section: SectionId) => void;
@@ -51,14 +52,45 @@ export function HeroSection({
               }}
               aria-label="Profile portrait"
             >
-              {profile.avatarUrl && (
-                /* eslint-disable-next-line @next/next/no-img-element */
-                <img
-                  src={profile.avatarUrl}
-                  alt={profile.brandName}
-                  className="h-full w-full object-cover"
-                />
-              )}
+              {(() => {
+                const mediaUrl = profile.heroMediaUrl || profile.avatarUrl;
+                if (!mediaUrl) return null;
+
+                if (profile.heroMediaUrl && profile.heroMediaType === "video") {
+                  const embedUrl = getVideoEmbedUrl(mediaUrl);
+                  if (embedUrl) {
+                    return (
+                      <iframe
+                        src={embedUrl}
+                        title={profile.brandName}
+                        className="h-full w-full border-0"
+                        allow="autoplay; encrypted-media; picture-in-picture"
+                        allowFullScreen
+                      />
+                    );
+                  }
+                  return (
+                    <video
+                      key={mediaUrl}
+                      src={mediaUrl}
+                      autoPlay
+                      muted
+                      loop
+                      playsInline
+                      className="h-full w-full object-cover"
+                    />
+                  );
+                }
+
+                return (
+                  /* eslint-disable-next-line @next/next/no-img-element */
+                  <img
+                    src={mediaUrl}
+                    alt={profile.brandName}
+                    className="h-full w-full object-cover"
+                  />
+                );
+              })()}
             </div>
           </div>
 

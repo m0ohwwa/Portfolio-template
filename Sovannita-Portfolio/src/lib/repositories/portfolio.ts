@@ -172,6 +172,8 @@ export async function getPublicPortfolioData(): Promise<PublicPortfolioBundle> {
       locationSubtitle: p.location_subtitle,
       heroBio: p.hero_bio,
       avatarUrl: p.avatar_url ?? null,
+      heroMediaType: p.hero_media_type === "video" ? "video" : "image",
+      heroMediaUrl: p.hero_media_url ?? null,
       resumeUrl: p.resume_url ?? "#resume-placeholder",
       aboutParagraphs: p.about_paragraphs ?? [],
       directEmail: p.direct_email,

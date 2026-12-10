@@ -46,6 +46,8 @@ export interface ProfileData {
   locationSubtitle: string;
   heroBio: string;
   avatarUrl?: string | null;
+  heroMediaType?: "image" | "video";
+  heroMediaUrl?: string | null;
   resumeUrl: string;
   aboutParagraphs: string[];
   directEmail: string;
