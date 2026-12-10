@@ -4,6 +4,7 @@ import Script from "next/script";
 import { AppearanceRuntime } from "@/components/appearance/AppearanceRuntime";
 import { GlobalArrowKeyNavigation } from "@/components/GlobalArrowKeyNavigation";
 import { APPEARANCE_INIT_SCRIPT } from "@/lib/appearance-settings";
+import { getPublicAppearanceSettings } from "@/lib/repositories/appearance";
 import "./globals.css";
 
 const inter = Inter({
@@ -25,11 +26,13 @@ export const metadata: Metadata = {
     "Personal developer portfolio of Sovannita Touch — Turning Ideas Into Software (Web & Mobile Apps).",
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const initialAppearance = await getPublicAppearanceSettings();
+
   return (
     <html
       lang="en"
@@ -39,7 +42,7 @@ export default function RootLayout({
       <body className="min-h-screen antialiased">
         {children}
         <GlobalArrowKeyNavigation />
-        <AppearanceRuntime />
+        <AppearanceRuntime initialSettings={initialAppearance} />
         <Script id="appearance-init" strategy="beforeInteractive">
           {APPEARANCE_INIT_SCRIPT}
         </Script>

@@ -176,3 +176,47 @@ export const socialLinkSchema = z.object({
 export const messageUpdateSchema = z.object({
   is_read: z.boolean(),
 });
+
+const optionalHttpUrlSchema = z
+  .string()
+  .trim()
+  .max(1000)
+  .refine(
+    (value) => {
+      if (!value) return true;
+      try {
+        const parsed = new URL(value);
+        return parsed.protocol === "http:" || parsed.protocol === "https:";
+      } catch {
+        return false;
+      }
+    },
+    "Enter a valid http:// or https:// URL."
+  );
+
+const hexColorSchema = z
+  .string()
+  .trim()
+  .regex(/^#[\da-f]{6}$/i, "Enter a valid 6-digit hex color.");
+
+export const appearanceSettingsSchema = z.object({
+  theme: z.object({
+    background: z.object({
+      type: z.enum(["color", "gradient", "image", "video"]),
+      enabled: z.boolean().default(true),
+      color: hexColorSchema,
+      color1: hexColorSchema,
+      color2: hexColorSchema,
+      direction: z.enum(["to right", "to bottom", "135deg"]),
+      imageUrl: optionalHttpUrlSchema.default(""),
+      videoUrl: optionalHttpUrlSchema.default(""),
+      videoFallbackUrl: optionalHttpUrlSchema.default(""),
+      size: z.enum(["cover", "contain"]).default("cover"),
+      position: z.enum(["center", "top", "bottom"]).default("center"),
+      overlayColor: hexColorSchema.default("#0f172a"),
+      overlayOpacity: z.coerce.number().int().min(0).max(100).default(35),
+      blur: z.coerce.number().int().min(0).max(24).default(0),
+    }),
+  }),
+  mode: z.enum(["light", "dark", "system"]),
+});

@@ -1,14 +1,23 @@
 import { NextResponse } from "next/server";
 import { requireAdminAndClient } from "@/lib/api/admin-crud";
 
-const ALLOWED_FOLDERS = new Set(["avatars", "resumes", "projects"]);
-const ALLOWED_MIME_TYPES = new Set([
+const ALLOWED_FOLDERS = new Set(["avatars", "resumes", "projects", "appearance"]);
+const IMAGE_MIME_TYPES = new Set([
   "image/jpeg",
   "image/png",
   "image/webp",
+]);
+const VIDEO_MIME_TYPES = new Set([
+  "video/mp4",
+  "video/webm",
+]);
+const ALLOWED_MIME_TYPES = new Set([
+  ...IMAGE_MIME_TYPES,
+  ...VIDEO_MIME_TYPES,
   "application/pdf",
 ]);
-const MAX_FILE_SIZE_BYTES = 5 * 1024 * 1024; // 5MB
+const MAX_IMAGE_OR_PDF_BYTES = 5 * 1024 * 1024; // 5MB
+const MAX_VIDEO_BYTES = 50 * 1024 * 1024; // 50MB
 
 export async function POST(request: Request) {
   const { supabase, errorResponse } = await requireAdminAndClient();
@@ -37,14 +46,20 @@ export async function POST(request: Request) {
 
   if (!ALLOWED_MIME_TYPES.has(file.type)) {
     return NextResponse.json(
-      { error: "Unsupported file type. Allowed: JPG, PNG, WebP, PDF." },
+      { error: "Unsupported file type. Allowed: JPG, PNG, WebP, MP4, WebM, PDF." },
       { status: 400 }
     );
   }
 
-  if (file.size > MAX_FILE_SIZE_BYTES) {
+  const isVideo = VIDEO_MIME_TYPES.has(file.type);
+  const maxBytes = isVideo ? MAX_VIDEO_BYTES : MAX_IMAGE_OR_PDF_BYTES;
+  if (file.size > maxBytes) {
     return NextResponse.json(
-      { error: "File exceeds the 5MB maximum size limit." },
+      {
+        error: isVideo
+          ? "Video exceeds the 50MB maximum size limit."
+          : "File exceeds the 5MB maximum size limit.",
+      },
       { status: 400 }
     );
   }

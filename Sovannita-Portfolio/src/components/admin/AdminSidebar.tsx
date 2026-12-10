@@ -30,15 +30,13 @@ const ADMIN_LINKS = [
   { href: "/admin/experiences", label: "Experiences", icon: Briefcase },
   { href: "/admin/skills", label: "Skills", icon: Code2 },
   { href: "/admin/contact", label: "Contact", icon: MapPin },
+  { href: "/admin/appearance", label: "Appearance", icon: Paintbrush },
 ];
 
 export function AdminSidebar() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
-  const [settingsOpen, setSettingsOpen] = useState(
-    pathname.startsWith("/admin/appearance"),
-  );
-  const isAppearanceActive = pathname.startsWith("/admin/appearance");
+  const [settingsOpen, setSettingsOpen] = useState(false);
 
   const navContent = (settingsMenuId: string) => (
     <nav aria-label="Admin Sidebar" className="space-y-1">
@@ -86,18 +84,6 @@ export function AdminSidebar() {
             id={settingsMenuId}
             className="ml-4 mt-1 space-y-1 border-l border-slate-200 pl-3"
           >
-            <Link
-              href="/admin/appearance"
-              onClick={() => setOpen(false)}
-              className={`flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-[13.5px] font-medium transition ${
-                isAppearanceActive
-                  ? "bg-[#4338CA] text-white shadow-xs"
-                  : "text-slate-600 hover:bg-slate-100 hover:text-slate-900"
-              }`}
-            >
-              <Paintbrush className="h-4 w-4 shrink-0" />
-              <span>Appearance</span>
-            </Link>
             <Link
               href="/"
               onClick={() => setOpen(false)}
