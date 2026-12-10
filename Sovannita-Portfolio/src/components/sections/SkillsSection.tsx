@@ -13,7 +13,6 @@ import {
 } from "lucide-react";
 import { SKILL_CATEGORIES, SKILLS_DATA } from "@/data/portfolio";
 import { handleTabListKeyDown } from "@/lib/ui/keyboard-nav";
-import { FrameStyle } from "@/components/ui/FrameStyle";
 import type {
   SkillCategory,
   SkillCategoryId,
@@ -119,65 +118,57 @@ export function SkillsSection({
       {/* 3-Column Skill Cards Grid */}
       <div className="mt-7 grid grid-cols-1 content-start gap-4 md:grid-cols-2 lg:min-h-[470px] lg:grid-cols-3">
         {filteredSkills.map((skill) => (
-          <FrameStyle
+          <article
             key={skill.id}
-            shape="rounded"
-            shadow="soft"
-            shadowColor="#4F46E5"
-            className="h-full"
-            innerClassName="h-full w-full"
+            className="relative flex h-full min-h-[144px] flex-col justify-between overflow-hidden rounded-xl border border-slate-200/90 bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.02)]"
           >
-            <article
-              className="relative flex h-full w-full min-h-[144px] flex-col justify-between overflow-hidden rounded-xl border border-slate-200/90 bg-white p-5 shadow-[0_1px_2px_rgba(15,23,42,0.02)]"
-            >
-              {skill.hasLeftAccent && (
+            {skill.hasLeftAccent && (
+              <span
+                className="absolute inset-y-2 left-0 w-[3px] rounded-r-full"
+                style={{ backgroundColor: skill.dotColor }}
+                aria-hidden="true"
+              />
+            )}
+
+            <div className="flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
                 <span
-                  className="absolute inset-y-2 left-0 w-[3px] rounded-r-full"
+                  className="h-2.5 w-2.5 shrink-0 rounded-full"
                   style={{ backgroundColor: skill.dotColor }}
                   aria-hidden="true"
                 />
-              )}
-
-              <div className="flex items-center justify-between gap-2">
-                <div className="flex items-center gap-2">
-                  <span
-                    className="h-2.5 w-2.5 shrink-0 rounded-full"
-                    style={{ backgroundColor: skill.dotColor }}
-                    aria-hidden="true"
-                  />
-                  <h3 className="text-[16px] font-medium text-slate-900">
-                    {skill.name}
-                  </h3>
-                </div>
-
-                <span className="text-[12px] font-medium text-slate-500">
-                  {skill.percentage}%
-                </span>
+                <h3 className="text-[16px] font-medium text-slate-900">
+                  {skill.name}
+                </h3>
               </div>
 
-              <p className="mt-2.5 min-h-[38px] text-[12.5px] leading-[1.5] text-slate-600">
-                {skill.description}
-              </p>
+              <span className="text-[12px] font-medium text-slate-500">
+                {skill.percentage}%
+              </span>
+            </div>
 
-              {/* Progress Bar */}
-              <div className="mt-4 h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
-                <div
-                  className="h-full rounded-full"
-                  style={{
-                    width: `${skill.percentage}%`,
-                    background: skill.barColor,
-                  }}
-                />
-              </div>
+            <p className="mt-2.5 min-h-[38px] text-[12.5px] leading-[1.5] text-slate-600">
+              {skill.description}
+            </p>
 
-              <div className="mt-2 flex items-center justify-between text-[10.5px] text-slate-400">
-                <span className="uppercase tracking-wide">
-                  {activeCategory.shortLabel}
-                </span>
-                <span>{skill.proficiencyLevel}</span>
-              </div>
-            </article>
-          </FrameStyle>
+            {/* Progress Bar */}
+            <div className="mt-4 h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
+              <div
+                className="h-full rounded-full"
+                style={{
+                  width: `${skill.percentage}%`,
+                  background: skill.barColor,
+                }}
+              />
+            </div>
+
+            <div className="mt-2 flex items-center justify-between text-[10.5px] text-slate-400">
+              <span className="uppercase tracking-wide">
+                {activeCategory.shortLabel}
+              </span>
+              <span>{skill.proficiencyLevel}</span>
+            </div>
+          </article>
         ))}
       </div>
     </section>
