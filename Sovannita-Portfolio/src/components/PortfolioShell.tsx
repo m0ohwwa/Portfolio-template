@@ -131,6 +131,7 @@ export function PortfolioShell({
           const activeFrame = sectionFrames?.[activeSection];
           const hasCustomFrame =
             activeSection !== "home" &&
+            activeSection !== "skill" &&
             activeFrame &&
             (activeFrame.frameStyle !== "none" ||
               activeFrame.shadowStyle !== "none");
