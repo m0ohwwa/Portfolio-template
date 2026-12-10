@@ -145,12 +145,20 @@ export function WelcomeIntro({ settings, onEnter }: WelcomeIntroProps) {
         className={`relative z-10 mx-auto flex w-full max-w-4xl flex-col gap-5 ${ALIGN_CLASSES[settings.textAlign]}`}
         style={{ color: settings.textColor }}
       >
-        <h1 className="font-serif text-[38px] font-bold leading-[1.1] tracking-tight sm:text-[54px] lg:text-[64px]">
+        <h1
+          data-welcome-text="true"
+          className="font-serif text-[38px] font-bold leading-[1.1] tracking-tight sm:text-[54px] lg:text-[64px]"
+          style={{ color: settings.textColor }}
+        >
           {settings.heading}
         </h1>
 
         {settings.description && (
-          <p className="max-w-2xl text-[16px] leading-relaxed opacity-90 sm:text-[18px]">
+          <p
+            data-welcome-text="true"
+            className="max-w-2xl text-[16px] leading-relaxed opacity-90 sm:text-[18px]"
+            style={{ color: settings.textColor }}
+          >
             {settings.description}
           </p>
         )}
@@ -158,7 +166,13 @@ export function WelcomeIntro({ settings, onEnter }: WelcomeIntroProps) {
         <div className="mt-3">
           <button
             type="button"
+            data-welcome-text="true"
             onClick={handleEnter}
+            style={
+              settings.buttonStyle === "outline"
+                ? { color: settings.textColor, borderColor: settings.textColor }
+                : undefined
+            }
             className={`inline-flex cursor-pointer items-center gap-2.5 rounded-xl px-7 py-3.5 text-[15px] font-semibold transition ${BUTTON_CLASSES[settings.buttonStyle]}`}
           >
             <span>{settings.buttonText}</span>

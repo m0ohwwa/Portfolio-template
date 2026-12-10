@@ -188,12 +188,12 @@ html[data-text-contrast="dark"] {
   --admin-muted: #000000;
 }
 
-html[data-text-contrast="light"] [class*="text-"]:not([class~="text-white"]),
+html[data-text-contrast="light"] [class*="text-"]:not([class~="text-white"]):not([data-welcome-text="true"]),
 html[data-text-contrast="light"] [class*="placeholder:text-"]::placeholder {
   color: #ffffff !important;
 }
 
-html[data-text-contrast="dark"] [class*="text-"]:not([class~="text-white"]),
+html[data-text-contrast="dark"] [class*="text-"]:not([class~="text-white"]):not([data-welcome-text="true"]),
 html[data-text-contrast="dark"] [class*="placeholder:text-"]::placeholder {
   color: #000000 !important;
 }

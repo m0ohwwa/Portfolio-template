@@ -591,11 +591,19 @@ export function WelcomeManager() {
             }`}
             style={{ color: draft.textColor }}
           >
-            <h3 className="font-serif text-[28px] font-bold leading-tight">
+            <h3
+              data-welcome-text="true"
+              className="font-serif text-[28px] font-bold leading-tight"
+              style={{ color: draft.textColor }}
+            >
               {draft.heading || "Welcome to My Portfolio"}
             </h3>
             {draft.description && (
-              <p className="max-w-lg text-[14px] opacity-90">
+              <p
+                data-welcome-text="true"
+                className="max-w-lg text-[14px] opacity-90"
+                style={{ color: draft.textColor }}
+              >
                 {draft.description}
               </p>
             )}
