@@ -129,13 +129,7 @@ export function PortfolioShell({
       <main className="pt-2">
         {(() => {
           const activeFrame = sectionFrames?.[activeSection];
-          const hasCustomFrame =
-            activeSection !== "home" &&
-            activeSection !== "skill" &&
-            activeFrame &&
-            (activeFrame.frameStyle !== "none" ||
-              activeFrame.shadowStyle !== "none");
-
+            const hasCustomFrame = false;
           const sectionContent = (
             <>
               {activeSection === "home" && (
