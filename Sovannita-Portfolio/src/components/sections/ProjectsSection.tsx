@@ -9,6 +9,7 @@ import type {
   ProjectCategoryId,
   ProjectItem,
 } from "@/types/portfolio";
+import { FrameStyle } from "@/components/ui/FrameStyle";
 
 interface ProjectsSectionProps {
   categories?: ProjectCategory[];
@@ -86,61 +87,67 @@ export function ProjectsSection({
       {/* 2x2 Project Cards Grid */}
       <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2">
         {filteredProjects.map((project) => (
-          <article
+          <FrameStyle
             key={project.id}
-            className="flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-6 shadow-[0_1px_3px_rgba(15,23,42,0.02)] transition hover:border-indigo-200"
+            shape="rounded"
+            shadow="soft"
+            shadowColor="#4F46E5"
+            className="h-full"
+            innerClassName="h-full w-full"
           >
-            <div>
-              <h3 className="text-[20px] font-medium text-slate-900">
-                {project.title}
-              </h3>
-              <p className="mt-0.5 text-[12.5px] text-slate-500">
-                {project.subtitle}
-              </p>
+            <article className="flex h-full w-full flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-6 shadow-[0_1px_3px_rgba(15,23,42,0.02)] transition hover:border-indigo-200">
+              <div>
+                <h3 className="text-[20px] font-medium text-slate-900">
+                  {project.title}
+                </h3>
+                <p className="mt-0.5 text-[12.5px] text-slate-500">
+                  {project.subtitle}
+                </p>
 
-              <p className="mt-4 text-[13.5px] leading-[1.6] text-slate-700">
-                {project.description}
-              </p>
+                <p className="mt-4 text-[13.5px] leading-[1.6] text-slate-700">
+                  {project.description}
+                </p>
 
-              <div className="mt-4 flex flex-wrap gap-2">
-                {project.techStack.map((tech) => (
-                  <span
-                    key={tech}
-                    className="theme-tag rounded-md bg-[#EEF2FF] px-2.5 py-1 text-[11px] font-medium text-[#4F46E5]"
+                <div className="mt-4 flex flex-wrap gap-2">
+                  {project.techStack.map((tech) => (
+                    <span
+                      key={tech}
+                      className="theme-tag rounded-md bg-[#EEF2FF] px-2.5 py-1 text-[11px] font-medium text-[#4F46E5]"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <div className="mt-5 flex items-center justify-between border-t border-slate-100 pt-4">
+                <button
+                  type="button"
+                  onClick={() => setSelectedProject(project)}
+                  className="text-[13px] font-medium text-[#4F46E5] hover:underline cursor-pointer"
+                >
+                  View Architecture &amp; Details
+                </button>
+
+                <div className="flex items-center gap-2">
+                  <a
+                    href={project.liveUrl}
+                    aria-label={`Open ${project.title} live demo`}
+                    className="flex h-8 w-8 items-center justify-center rounded-md border border-slate-200 bg-slate-50 text-slate-600 transition hover:bg-slate-100 hover:text-slate-900"
                   >
-                    {tech}
-                  </span>
-                ))}
+                    <ExternalLink className="h-3.5 w-3.5" />
+                  </a>
+                  <a
+                    href={project.githubUrl}
+                    aria-label={`Open ${project.title} repository`}
+                    className="flex h-8 w-8 items-center justify-center rounded-md border border-slate-200 bg-slate-50 text-slate-600 transition hover:bg-slate-100 hover:text-slate-900"
+                  >
+                    <Globe className="h-3.5 w-3.5" />
+                  </a>
+                </div>
               </div>
-            </div>
-
-            <div className="mt-5 flex items-center justify-between border-t border-slate-100 pt-4">
-              <button
-                type="button"
-                onClick={() => setSelectedProject(project)}
-                className="text-[13px] font-medium text-[#4F46E5] hover:underline cursor-pointer"
-              >
-                View Architecture &amp; Details
-              </button>
-
-              <div className="flex items-center gap-2">
-                <a
-                  href={project.liveUrl}
-                  aria-label={`Open ${project.title} live demo`}
-                  className="flex h-8 w-8 items-center justify-center rounded-md border border-slate-200 bg-slate-50 text-slate-600 transition hover:bg-slate-100 hover:text-slate-900"
-                >
-                  <ExternalLink className="h-3.5 w-3.5" />
-                </a>
-                <a
-                  href={project.githubUrl}
-                  aria-label={`Open ${project.title} repository`}
-                  className="flex h-8 w-8 items-center justify-center rounded-md border border-slate-200 bg-slate-50 text-slate-600 transition hover:bg-slate-100 hover:text-slate-900"
-                >
-                  <Globe className="h-3.5 w-3.5" />
-                </a>
-              </div>
-            </div>
-          </article>
+            </article>
+          </FrameStyle>
         ))}
       </div>
 
