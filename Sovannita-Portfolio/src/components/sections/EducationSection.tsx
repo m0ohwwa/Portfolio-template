@@ -39,13 +39,13 @@ export function EducationSection({
             {education.map((edu) => (
               <FrameStyle
                 key={edu.id}
-                shape="rounded"
+                shape="none"
                 shadow="soft"
                 shadowColor="#4F46E5"
                 className="h-full"
                 innerClassName="h-full w-full"
               >
-              <article className="w-full rounded-2xl border-[1.5px] border-[#22D3EE] bg-white p-6 shadow-[0_1px_3px_rgba(15,23,42,0.02)]">
+              <article className="w-full rounded-2xl border border-slate-200/90 bg-white p-6 shadow-[0_1px_3px_rgba(15,23,42,0.02)]">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
                     <h3 className="text-[23px] font-medium leading-snug text-slate-900">
@@ -133,13 +133,13 @@ export function EducationSection({
             {certificates.map((cert) => (
               <FrameStyle
                 key={cert.id}
-                shape="rounded"
+                shape="none"
                 shadow="soft"
                 shadowColor="#4F46E5"
                 className="h-full"
                 innerClassName="h-full w-full"
               >
-              <article className="w-full rounded-2xl border-[1.5px] border-[#FBBF24] bg-white p-6 shadow-[0_1px_3px_rgba(15,23,42,0.02)]">
+              <article className="w-full rounded-2xl border border-slate-200/90 bg-white p-6 shadow-[0_1px_3px_rgba(15,23,42,0.02)]">
                 <div className="flex items-start gap-3.5">
                   <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-amber-100 bg-amber-50/80 text-amber-500">
                     <ShieldCheck className="h-5 w-5" />
