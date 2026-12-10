@@ -2,6 +2,7 @@ import React from "react";
 import { Award, GraduationCap, ShieldCheck } from "lucide-react";
 import { CERTIFICATES_DATA, EDUCATION_DATA } from "@/data/portfolio";
 import type { CertificateItem, EducationItem } from "@/types/portfolio";
+import { FrameStyle } from "@/components/ui/FrameStyle";
 
 interface EducationSectionProps {
   education?: EducationItem[];
@@ -36,10 +37,15 @@ export function EducationSection({
 
           <div className="space-y-5">
             {education.map((edu) => (
-              <article
+              <FrameStyle
                 key={edu.id}
-                className="rounded-2xl border-[1.5px] border-[#22D3EE] bg-white p-6 shadow-[0_1px_3px_rgba(15,23,42,0.02)]"
+                shape="rounded"
+                shadow="soft"
+                shadowColor="#4F46E5"
+                className="h-full"
+                innerClassName="h-full w-full"
               >
+              <article className="w-full rounded-2xl border-[1.5px] border-[#22D3EE] bg-white p-6 shadow-[0_1px_3px_rgba(15,23,42,0.02)]">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
                     <h3 className="text-[23px] font-medium leading-snug text-slate-900">
@@ -102,6 +108,7 @@ export function EducationSection({
                   </div>
                 </div>
               </article>
+              </FrameStyle>
             ))}
           </div>
         </div>
@@ -124,10 +131,15 @@ export function EducationSection({
 
           <div className="space-y-5">
             {certificates.map((cert) => (
-              <article
+              <FrameStyle
                 key={cert.id}
-                className="rounded-2xl border-[1.5px] border-[#FBBF24] bg-white p-6 shadow-[0_1px_3px_rgba(15,23,42,0.02)]"
+                shape="rounded"
+                shadow="soft"
+                shadowColor="#4F46E5"
+                className="h-full"
+                innerClassName="h-full w-full"
               >
+              <article className="w-full rounded-2xl border-[1.5px] border-[#FBBF24] bg-white p-6 shadow-[0_1px_3px_rgba(15,23,42,0.02)]">
                 <div className="flex items-start gap-3.5">
                   <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-amber-100 bg-amber-50/80 text-amber-500">
                     <ShieldCheck className="h-5 w-5" />
@@ -163,6 +175,7 @@ export function EducationSection({
                   ))}
                 </div>
               </article>
+              </FrameStyle>
             ))}
           </div>
         </div>
