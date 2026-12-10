@@ -14,6 +14,7 @@ import {
   SocialPlatformIcon,
   TelegramIcon,
 } from "@/components/icons/BrandIcons";
+import { FrameStyle } from "@/components/ui/FrameStyle";
 
 interface ContactSectionProps {
   profile?: ProfileData;
@@ -125,7 +126,8 @@ export function ContactSection({
         {/* Left Column: Contact Info Cards */}
         <div className="space-y-4 lg:col-span-4">
           {/* Direct Email Card */}
-          <div className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-[0_1px_3px_rgba(15,23,42,0.02)]">
+          <FrameStyle shape="rounded" shadow="soft" shadowColor="#4F46E5" className="w-full" innerClassName="w-full">
+          <div className="w-full rounded-2xl border border-slate-200/90 bg-white p-5 shadow-[0_1px_3px_rgba(15,23,42,0.02)]">
             <div className="flex items-center gap-3.5">
               <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#7C3AED] text-white">
                 <GmailBrandIcon className="h-5 w-5" />
@@ -158,9 +160,11 @@ export function ContactSection({
               )}
             </button>
           </div>
+          </FrameStyle>
 
           {/* Telegram Card */}
-          <div className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-[0_1px_3px_rgba(15,23,42,0.02)]">
+          <FrameStyle shape="rounded" shadow="soft" shadowColor="#4F46E5" className="w-full" innerClassName="w-full">
+          <div className="w-full rounded-2xl border border-slate-200/90 bg-white p-5 shadow-[0_1px_3px_rgba(15,23,42,0.02)]">
             <div className="flex items-center gap-3.5">
               <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#0EA5E9] text-white">
                 <TelegramIcon className="h-5 w-5" />
@@ -185,9 +189,11 @@ export function ContactSection({
               <span>Message on Telegram</span>
             </a>
           </div>
+          </FrameStyle>
 
           {/* Location Card */}
-          <div className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-[0_1px_3px_rgba(15,23,42,0.02)]">
+          <FrameStyle shape="rounded" shadow="soft" shadowColor="#4F46E5" className="w-full" innerClassName="w-full">
+          <div className="w-full rounded-2xl border border-slate-200/90 bg-white p-5 shadow-[0_1px_3px_rgba(15,23,42,0.02)]">
             <div className="flex items-center gap-3.5">
               <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#6b7280] text-white">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -212,12 +218,14 @@ export function ContactSection({
               </div>
             </div>
           </div>
+          </FrameStyle>
 
           {/* Social Profiles Card */}
+          <FrameStyle shape="rounded" shadow="soft" shadowColor="#4F46E5" className="w-full" innerClassName="w-full">
           <div
             role="group"
             aria-label="Social profiles"
-            className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-[0_1px_3px_rgba(15,23,42,0.02)]"
+            className="w-full rounded-2xl border border-slate-200/90 bg-white p-5 shadow-[0_1px_3px_rgba(15,23,42,0.02)]"
           >
             <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
               {contactSocials.map((social) => (
@@ -238,6 +246,7 @@ export function ContactSection({
               ))}
             </div>
           </div>
+          </FrameStyle>
         </div>
 
         {/* Right Column: Direct Message Form */}
