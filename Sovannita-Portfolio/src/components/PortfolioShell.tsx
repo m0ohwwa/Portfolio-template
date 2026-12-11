@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useEffect, useState } from "react";
@@ -21,12 +22,14 @@ interface PortfolioShellProps {
   data: PublicPortfolioBundle;
   welcomeSettings?: WelcomeSettings;
   sectionFrames?: Record<string, SectionFrameConfig>;
+  sectionIcons?: Record<string, string>;
 }
 
 export function PortfolioShell({
   data,
   welcomeSettings,
   sectionFrames,
+  sectionIcons,
 }: PortfolioShellProps) {
   const [entered, setEntered] = useState(!welcomeSettings?.enabled);
   const [activeSection, setActiveSection] = useState<SectionId>("home");
@@ -143,12 +146,14 @@ export function PortfolioShell({
                 <AboutSection
                   aboutParagraphs={data.profile.aboutParagraphs}
                   languages={data.languages}
+                  icons={sectionIcons}
                 />
               )}
               {activeSection === "education" && (
                 <EducationSection
                   education={data.education}
                   certificates={data.certificates}
+                  icons={sectionIcons}
                 />
               )}
               {activeSection === "project" && (
@@ -178,6 +183,7 @@ export function PortfolioShell({
                 <ContactSection
                   profile={data.profile}
                   socialLinks={data.socialLinks}
+                  icons={sectionIcons}
                 />
               )}
             </>

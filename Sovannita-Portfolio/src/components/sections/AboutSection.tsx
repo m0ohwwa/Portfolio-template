@@ -1,16 +1,21 @@
-import React from "react";
+﻿import React from "react";
 import { LANGUAGES_DATA, PROFILE_DATA } from "@/data/portfolio";
 import type { LanguageItem } from "@/types/portfolio";
 import { FrameStyle } from "@/components/ui/FrameStyle";
 
+const DEFAULT_AVATAR_URL =
+  "https://i.pinimg.com/736x/73/4c/60/734c6087bfd6343d276e95a3bca12ab9.jpg";
+
 interface AboutSectionProps {
   aboutParagraphs?: string[];
   languages?: LanguageItem[];
+  icons?: Record<string, string>;
 }
 
 export function AboutSection({
   aboutParagraphs = PROFILE_DATA.aboutParagraphs,
   languages = LANGUAGES_DATA,
+  icons = {},
 }: AboutSectionProps) {
   return (
     <section
@@ -34,7 +39,7 @@ export function AboutSection({
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src="https://i.pinimg.com/736x/73/4c/60/734c6087bfd6343d276e95a3bca12ab9.jpg"
+                  src={icons["about-avatar"] || DEFAULT_AVATAR_URL}
                   alt=""
                   className="h-full w-full object-cover"
                 />
@@ -64,10 +69,19 @@ export function AboutSection({
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div className="flex items-center gap-3.5">
                 <span
-                  className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#ECFEFF] text-[14px] font-semibold text-[#0891B2]"
+                  className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-[#ECFEFF] text-[14px] font-semibold text-[#0891B2]"
                   aria-hidden="true"
                 >
-                  æ–‡A
+                  {icons["about-language"] ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={icons["about-language"]}
+                      alt=""
+                      className="h-full w-full object-cover"
+                    />
+                  ) : (
+                    "文A"
+                  )}
                 </span>
                 <div>
                   <h2 className="text-[18px] font-semibold text-slate-900">
