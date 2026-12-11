@@ -22,16 +22,23 @@ function loadEnvLocal() {
 loadEnvLocal();
 
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+const configuredAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+const publishableKey = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
+const anonKey =
+  configuredAnonKey &&
+  !configuredAnonKey.includes("your-supabase-anon-key")
+    ? configuredAnonKey
+    : publishableKey;
 
 if (
   !url ||
   !anonKey ||
   url.includes("your-project-ref") ||
-  anonKey.includes("your-supabase-anon-key")
+  anonKey.includes("your-supabase-anon-key") ||
+  anonKey.includes("your-supabase-publishable-key")
 ) {
   console.log(
-    "SKIP: NEXT_PUBLIC_SUPABASE_URL / NEXT_PUBLIC_SUPABASE_ANON_KEY not configured in .env.local."
+    "SKIP: Set NEXT_PUBLIC_SUPABASE_URL and either NEXT_PUBLIC_SUPABASE_ANON_KEY or NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY in .env.local."
   );
   process.exit(0);
 }

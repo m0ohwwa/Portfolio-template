@@ -1,20 +1,26 @@
 export function getSupabaseConfig() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  const configuredAnonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  const publishableKey = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
+  const apiKey =
+    configuredAnonKey &&
+    !configuredAnonKey.includes("your-supabase-anon-key")
+      ? configuredAnonKey
+      : publishableKey;
 
-  if (!url || !anonKey) {
+  if (!url || !apiKey) {
     return null;
   }
 
-  // Treat placeholder values from .env.example as unconfigured
   if (
     url.includes("your-project-ref") ||
-    anonKey.includes("your-supabase-anon-key")
+    apiKey.includes("your-supabase-anon-key") ||
+    apiKey.includes("your-supabase-publishable-key")
   ) {
     return null;
   }
 
-  return { url, anonKey };
+  return { url, apiKey };
 }
 
 export function isSupabaseConfigured(): boolean {

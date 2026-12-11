@@ -32,7 +32,7 @@ export async function middleware(request: NextRequest) {
 
   let response = NextResponse.next({ request });
 
-  const supabase = createServerClient(config.url, config.anonKey, {
+  const supabase = createServerClient(config.url, config.apiKey, {
     cookies: {
       getAll() {
         return request.cookies.getAll();

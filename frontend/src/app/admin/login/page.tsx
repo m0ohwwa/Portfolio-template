@@ -14,7 +14,7 @@ const ERROR_MESSAGES: Record<string, string> = {
   unauthorized: "Your account is not authorized for administrator access.",
   session_required: "Please sign in with an administrator account to continue.",
   unconfigured:
-    "Supabase Auth is not configured yet. Please set NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY in .env.local.",
+    "Supabase Auth is not configured yet. Please set NEXT_PUBLIC_SUPABASE_URL and either NEXT_PUBLIC_SUPABASE_ANON_KEY or NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY in .env.local.",
 };
 
 export default async function AdminLoginPage({

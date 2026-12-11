@@ -34,7 +34,7 @@ Keep route definitions in `frontend/src/app/api`; route handlers delegate server
    ```
    Fill in your Supabase project values:
    - `NEXT_PUBLIC_SUPABASE_URL`
-   - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+   - Either `NEXT_PUBLIC_SUPABASE_ANON_KEY` or `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
    - `ADMIN_EMAIL`
 
 3. Apply Supabase SQL migrations from `frontend/supabase` using the Supabase SQL Editor (in order):
@@ -82,6 +82,6 @@ npm run test:crud
 2. Import the repository in **Vercel** and set **Root Directory** to `frontend`.
 3. Add Environment Variables in Vercel Project Settings:
    - `NEXT_PUBLIC_SUPABASE_URL`
-   - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+   - Either `NEXT_PUBLIC_SUPABASE_ANON_KEY` or `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
    - `ADMIN_EMAIL`
 4. Deploy.

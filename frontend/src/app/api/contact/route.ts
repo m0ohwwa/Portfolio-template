@@ -84,7 +84,7 @@ export async function POST(request: Request) {
     return NextResponse.json(
       {
         error:
-          "Database is not configured yet. Add NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY to .env.local.",
+          "Database is not configured yet. Add NEXT_PUBLIC_SUPABASE_URL and either NEXT_PUBLIC_SUPABASE_ANON_KEY or NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY to .env.local.",
       },
       { status: 503 }
     );
