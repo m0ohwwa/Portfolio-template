@@ -35,6 +35,7 @@ export const PROFILE_DATA: ProfileData = {
     "Hello! I'm Touch Sovannita, a passionate software developer from Cambodia. I transform complex ideas into clean, reliable, and user-friendly software using Spring Boot, Flutter, Python, and React.",
   heroThoughtType: "text",
   heroThoughtText: "Thinking...",
+  heroThoughtDuration: 5,
   resumeUrl: "#resume-placeholder",
   aboutParagraphs: [
     "I am a fourth-year Management Information Systems (MIS) student with a strong passion for web development and building modern, responsive, and user-friendly applications. I have developed a solid foundation in frontend and backend development through academic learning and hands on projects, working with technologies such as HTML, CSS, JavaScript, Bootstrap, Angular, PHP, Laravel, Node.js, and WordPress, as well as database management using MySQL and MongoDB.",

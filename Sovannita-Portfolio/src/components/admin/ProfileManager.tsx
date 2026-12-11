@@ -33,6 +33,7 @@ interface ProfileFormValues {
   hero_thought_type: "none" | "text" | "image";
   hero_thought_text: string;
   hero_thought_image_url: string;
+  hero_thought_duration: number;
   hero_frame_style: HeroFrameStyle;
   hero_shadow_style: HeroShadowStyle;
   hero_shadow_color: string;
@@ -101,6 +102,7 @@ export function ProfileManager({ mode = "profile" }: ProfileManagerProps) {
         hero_thought_type: "text",
         hero_thought_text: "Thinking...",
         hero_thought_image_url: "",
+        hero_thought_duration: 5,
         hero_frame_style: "rounded",
         hero_shadow_style: "soft",
         hero_shadow_color: "#4F46E5",
@@ -157,6 +159,7 @@ export function ProfileManager({ mode = "profile" }: ProfileManagerProps) {
             hero_thought_image_url: String(
               d.hero_thought_image_url ?? "",
             ),
+            hero_thought_duration: Number(d.hero_thought_duration ?? 5),
             hero_frame_style: (d.hero_frame_style as HeroFrameStyle) ?? "rounded",
             hero_shadow_style: (d.hero_shadow_style as HeroShadowStyle) ?? "soft",
             hero_shadow_color: String(d.hero_shadow_color ?? "#4F46E5"),
@@ -259,6 +262,7 @@ export function ProfileManager({ mode = "profile" }: ProfileManagerProps) {
           hero_thought_text: values.hero_thought_text.trim(),
           hero_thought_image_url:
             values.hero_thought_image_url.trim() || null,
+          hero_thought_duration: values.hero_thought_duration,
           hero_frame_style: values.hero_frame_style,
           hero_shadow_style: values.hero_shadow_style,
           hero_shadow_color: values.hero_shadow_color,
@@ -631,6 +635,25 @@ export function ProfileManager({ mode = "profile" }: ProfileManagerProps) {
                 </div>
               </div>
             )}
+
+            <div>
+              <label className="block text-[12.5px] font-medium text-slate-700">
+                Display Duration (seconds)
+              </label>
+              <input
+                type="number"
+                min={1}
+                max={60}
+                step={1}
+                {...register("hero_thought_duration", {
+                  valueAsNumber: true,
+                  min: 1,
+                  max: 60,
+                  required: true,
+                })}
+                className="mt-1 w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-[14px]"
+              />
+            </div>
           </div>
 
           <FrameStyleControls

@@ -51,6 +51,7 @@ export interface ProfileData {
   heroThoughtType?: "none" | "text" | "image";
   heroThoughtText?: string;
   heroThoughtImageUrl?: string | null;
+  heroThoughtDuration?: number;
   heroFrameStyle?: "none" | "solid" | "gradient" | "circle" | "rounded" | "square" | "polaroid";
   heroShadowStyle?: "none" | "soft" | "medium" | "large" | "glow";
   heroShadowColor?: string;

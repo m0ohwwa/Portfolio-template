@@ -177,6 +177,7 @@ export async function getPublicPortfolioData(): Promise<PublicPortfolioBundle> {
       heroThoughtType: p.hero_thought_type ?? "text",
       heroThoughtText: p.hero_thought_text ?? "Thinking...",
       heroThoughtImageUrl: p.hero_thought_image_url ?? null,
+      heroThoughtDuration: p.hero_thought_duration ?? 5,
       heroFrameStyle: p.hero_frame_style ?? "rounded",
       heroShadowStyle: p.hero_shadow_style ?? "soft",
       heroShadowColor: p.hero_shadow_color ?? "#4F46E5",

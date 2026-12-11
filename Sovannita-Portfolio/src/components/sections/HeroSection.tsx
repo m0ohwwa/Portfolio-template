@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { ArrowRight, Download, Mail } from "lucide-react";
 import { PROFILE_DATA, SOCIAL_LINKS } from "@/data/portfolio";
 import type { ProfileData, SectionId, SocialLink } from "@/types/portfolio";
@@ -26,9 +26,32 @@ export function HeroSection({
   profile = PROFILE_DATA,
   socialLinks = SOCIAL_LINKS,
 }: HeroSectionProps) {
+  const [showThoughtBubble, setShowThoughtBubble] = useState(true);
   const heroSocials = socialLinks.filter(
     (s) => s.placement === "hero" || s.placement === "both"
   );
+
+  useEffect(() => {
+    let hideTimer: number | undefined;
+    const resetTimer = window.setTimeout(() => {
+      setShowThoughtBubble(true);
+      hideTimer = window.setTimeout(() => {
+        setShowThoughtBubble(false);
+      }, (profile.heroThoughtDuration ?? 5) * 1000);
+    }, 0);
+
+    return () => {
+      window.clearTimeout(resetTimer);
+      if (hideTimer !== undefined) {
+        window.clearTimeout(hideTimer);
+      }
+    };
+  }, [
+    profile.heroThoughtType,
+    profile.heroThoughtText,
+    profile.heroThoughtImageUrl,
+    profile.heroThoughtDuration,
+  ]);
 
   return (
     <section
@@ -43,36 +66,37 @@ export function HeroSection({
             const thoughtType = profile.heroThoughtType ?? "none";
             const thoughtText = profile.heroThoughtText?.trim();
             const thoughtImageUrl = profile.heroThoughtImageUrl?.trim();
-            const showThought =
+            const hasThought =
               (thoughtType === "text" && Boolean(thoughtText)) ||
               (thoughtType === "image" && Boolean(thoughtImageUrl));
+            const showThought = showThoughtBubble && hasThought;
 
             return (
               <div className="relative w-full max-w-[430px]">
                 {showThought && (
                   <div
                     aria-label="Thought bubble"
-                    className="absolute z-20 -left-2 -top-20 w-[170px] rounded-2xl border-2 border-slate-200 bg-white px-4 py-3 text-[13px] text-slate-700 shadow-lg sm:-left-14 sm:-top-24 sm:w-[210px]"
+                    className="absolute z-20 -right-4 top-12 w-max max-w-[calc(100vw-2rem)] rounded-2xl border-2 border-slate-200 bg-white px-4 py-3 text-[13px] text-slate-700 shadow-lg sm:-right-16 sm:top-12"
                   >
                     {thoughtType === "image" && thoughtImageUrl ? (
                       /* eslint-disable-next-line @next/next/no-img-element */
                       <img
                         src={thoughtImageUrl}
                         alt=""
-                        className="h-24 w-full rounded-xl object-cover"
+                        className="h-auto w-auto max-h-[160px] max-w-[210px] rounded-xl object-contain"
                       />
                     ) : (
-                      <p className="font-medium leading-relaxed">
+                      <p className="w-max max-w-[calc(100vw-4rem)] break-words font-medium leading-relaxed">
                         {thoughtText}
                       </p>
                     )}
                     <span
                       aria-hidden="true"
-                      className="absolute -bottom-4 left-8 h-4 w-4 rounded-full border-2 border-slate-200 bg-white"
+                      className="absolute -bottom-4 left-10 h-4 w-4 rounded-full border-2 border-slate-200 bg-white"
                     />
                     <span
                       aria-hidden="true"
-                      className="absolute -bottom-7 left-6 h-2.5 w-2.5 rounded-full border-2 border-slate-200 bg-white"
+                      className="absolute -bottom-7 left-8 h-2.5 w-2.5 rounded-full border-2 border-slate-200 bg-white"
                     />
                   </div>
                 )}

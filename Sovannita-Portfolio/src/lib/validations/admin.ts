@@ -48,6 +48,7 @@ export const profileSchema = z.object({
     .max(160, "Thought text must be 160 characters or fewer")
     .default("Thinking..."),
   hero_thought_image_url: optionalHttpUrlSchema.nullable().optional(),
+  hero_thought_duration: z.coerce.number().int().min(1).max(60).default(5),
   hero_frame_style: z
     .enum(["none", "solid", "gradient", "circle", "rounded", "square", "polaroid"])
     .default("rounded"),
