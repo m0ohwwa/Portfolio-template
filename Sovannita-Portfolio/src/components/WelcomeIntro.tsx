@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { ArrowRight, Pause, Play, Volume2, VolumeX } from "lucide-react";
 import type {
   WelcomeButtonStyle,
@@ -33,11 +33,78 @@ export function WelcomeIntro({ settings, onEnter }: WelcomeIntroProps) {
   const [exiting, setExiting] = useState(false);
   const [isMuted, setIsMuted] = useState(true);
   const [isPlaying, setIsPlaying] = useState(true);
+  const [typedHeading, setTypedHeading] = useState("");
+  const [typedDescription, setTypedDescription] = useState("");
+  const [headingTypingStarted, setHeadingTypingStarted] = useState(false);
+  const [headingTypingDone, setHeadingTypingDone] = useState(false);
+  const [typingStarted, setTypingStarted] = useState(false);
+  const [typingDone, setTypingDone] = useState(false);
 
   const hasImage =
     settings.backgroundType === "image" && Boolean(settings.imageUrl);
   const hasVideo =
     settings.backgroundType === "video" && Boolean(settings.videoUrl);
+
+  useEffect(() => {
+    const heading = settings.heading;
+    const description = settings.description;
+    let headingInterval: number | undefined;
+    let descriptionStartTimer: number | undefined;
+    let typingInterval: number | undefined;
+
+    const resetTimer = window.setTimeout(() => {
+      setTypedHeading("");
+      setTypedDescription("");
+      setHeadingTypingStarted(false);
+      setHeadingTypingDone(false);
+      setTypingStarted(false);
+      setTypingDone(false);
+
+      let headingIndex = 0;
+      setHeadingTypingStarted(true);
+      headingInterval = window.setInterval(() => {
+        headingIndex += 1;
+        setTypedHeading(heading.slice(0, headingIndex));
+
+        if (headingIndex >= heading.length) {
+          window.clearInterval(headingInterval);
+          setHeadingTypingDone(true);
+
+          if (!description) {
+            setTypingDone(true);
+            return;
+          }
+
+          descriptionStartTimer = window.setTimeout(() => {
+            let descriptionIndex = 0;
+            setTypingStarted(true);
+            typingInterval = window.setInterval(() => {
+              descriptionIndex += 1;
+              setTypedDescription(description.slice(0, descriptionIndex));
+
+              if (descriptionIndex >= description.length) {
+                window.clearInterval(typingInterval);
+                setTypingDone(true);
+              }
+            }, 30);
+          }, 1000);
+        }
+      }, 100);
+    }, 0);
+
+    return () => {
+      window.clearTimeout(resetTimer);
+      if (headingInterval !== undefined) {
+        window.clearInterval(headingInterval);
+      }
+      if (descriptionStartTimer !== undefined) {
+        window.clearTimeout(descriptionStartTimer);
+      }
+      if (typingInterval !== undefined) {
+        window.clearInterval(typingInterval);
+      }
+    };
+  }, [settings.heading, settings.description]);
 
   const handleEnter = () => {
     if (exiting) return;
@@ -150,7 +217,13 @@ export function WelcomeIntro({ settings, onEnter }: WelcomeIntroProps) {
           className="font-serif text-[38px] font-bold leading-[1.1] tracking-tight sm:text-[54px] lg:text-[64px]"
           style={{ color: settings.textColor }}
         >
-          {settings.heading}
+          {typedHeading}
+          {headingTypingStarted && !headingTypingDone && (
+            <span
+              aria-hidden="true"
+              className="ml-1 inline-block h-[1em] w-px animate-pulse bg-current align-[-0.12em]"
+            />
+          )}
         </h1>
 
         {settings.description && (
@@ -159,7 +232,13 @@ export function WelcomeIntro({ settings, onEnter }: WelcomeIntroProps) {
             className="max-w-2xl text-[16px] leading-relaxed opacity-90 sm:text-[18px]"
             style={{ color: settings.textColor }}
           >
-            {settings.description}
+            {typedDescription}
+            {typingStarted && !typingDone && (
+              <span
+                aria-hidden="true"
+                className="ml-1 inline-block h-[1em] w-px animate-pulse bg-current align-[-0.12em]"
+              />
+            )}
           </p>
         )}
 
