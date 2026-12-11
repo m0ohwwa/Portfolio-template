@@ -3,6 +3,8 @@
 import React, { useState } from "react";
 import { Menu, X } from "lucide-react";
 import { NAV_ITEMS, PROFILE_DATA } from "@/data/portfolio";
+import { FrameStyle } from "@/components/ui/FrameStyle";
+import type { HeroFrameStyle, HeroShadowStyle } from "@/lib/hero-media";
 import { handleTabListKeyDown } from "@/lib/ui/keyboard-nav";
 import type { SectionId } from "@/types/portfolio";
 
@@ -12,6 +14,9 @@ interface NavbarProps {
   brandName?: string;
   brandSubtitle?: string;
   avatarUrl?: string | null;
+  avatarFrameStyle?: HeroFrameStyle;
+  avatarShadowStyle?: HeroShadowStyle;
+  avatarShadowColor?: string;
 }
 
 export function Navbar({
@@ -20,6 +25,9 @@ export function Navbar({
   brandName = PROFILE_DATA.brandName,
   brandSubtitle = PROFILE_DATA.brandSubtitle,
   avatarUrl,
+  avatarFrameStyle = "circle",
+  avatarShadowStyle = "soft",
+  avatarShadowColor = "#4F46E5",
 }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -37,21 +45,23 @@ export function Navbar({
           onClick={() => handleSelect("home")}
           className="flex items-center gap-3 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 rounded-lg"
         >
-          <span
-            className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#1E56D9] p-[3px] shadow-sm"
-            aria-hidden="true"
+          <FrameStyle
+            shape={avatarFrameStyle}
+            shadow={avatarShadowStyle}
+            shadowColor={avatarShadowColor}
+            className="h-10 w-10 shrink-0"
           >
             {avatarUrl ? (
               /* eslint-disable-next-line @next/next/no-img-element */
               <img
                 src={avatarUrl}
                 alt={brandName}
-                className="h-full w-full rounded-full object-cover"
+                className="h-full w-full object-cover"
               />
             ) : (
-              <span className="h-full w-full rounded-full bg-[#09122C]" />
+              <span className="h-full w-full bg-[#09122C]" />
             )}
-          </span>
+          </FrameStyle>
           <span className="flex flex-col leading-tight">
             <span className="font-serif text-[16px] font-semibold tracking-tight text-[#0F172A]">
               {brandName}

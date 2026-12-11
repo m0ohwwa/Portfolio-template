@@ -46,6 +46,19 @@ export interface ProfileData {
   locationSubtitle: string;
   heroBio: string;
   avatarUrl?: string | null;
+  heroMediaType?: "image" | "video";
+  heroMediaUrl?: string | null;
+  heroThoughtType?: "none" | "text" | "image";
+  heroThoughtText?: string;
+  heroThoughtImageUrl?: string | null;
+  heroFrameStyle?: "none" | "solid" | "gradient" | "circle" | "rounded" | "square" | "polaroid";
+  heroShadowStyle?: "none" | "soft" | "medium" | "large" | "glow";
+  heroShadowColor?: string;
+  heroBorderColor1?: string;
+  heroBorderColor2?: string;
+  navbarFrameStyle?: "none" | "solid" | "gradient" | "circle" | "rounded" | "square" | "polaroid";
+  navbarShadowStyle?: "none" | "soft" | "medium" | "large" | "glow";
+  navbarShadowColor?: string;
   resumeUrl: string;
   aboutParagraphs: string[];
   directEmail: string;
@@ -73,6 +86,7 @@ export interface EducationItem {
   focusPoints: string[];
   tagsTitle: string;
   tags: string[];
+  iconUrl?: string | null;
 }
 
 export interface CertificateItem {
@@ -82,6 +96,7 @@ export interface CertificateItem {
   completionLabel: string;
   description: string;
   tags: string[];
+  iconUrl?: string | null;
 }
 
 export type ProjectCategoryId = string;

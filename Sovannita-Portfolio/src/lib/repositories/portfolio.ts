@@ -172,6 +172,19 @@ export async function getPublicPortfolioData(): Promise<PublicPortfolioBundle> {
       locationSubtitle: p.location_subtitle,
       heroBio: p.hero_bio,
       avatarUrl: p.avatar_url ?? null,
+      heroMediaType: p.hero_media_type === "video" ? "video" : "image",
+      heroMediaUrl: p.hero_media_url ?? null,
+      heroThoughtType: p.hero_thought_type ?? "text",
+      heroThoughtText: p.hero_thought_text ?? "Thinking...",
+      heroThoughtImageUrl: p.hero_thought_image_url ?? null,
+      heroFrameStyle: p.hero_frame_style ?? "rounded",
+      heroShadowStyle: p.hero_shadow_style ?? "soft",
+      heroShadowColor: p.hero_shadow_color ?? "#4F46E5",
+      heroBorderColor1: p.hero_border_color_1 ?? "#22D3EE",
+      heroBorderColor2: p.hero_border_color_2 ?? "#A855F7",
+      navbarFrameStyle: p.navbar_frame_style ?? "circle",
+      navbarShadowStyle: p.navbar_shadow_style ?? "soft",
+      navbarShadowColor: p.navbar_shadow_color ?? "#4F46E5",
       resumeUrl: p.resume_url ?? "#resume-placeholder",
       aboutParagraphs: p.about_paragraphs ?? [],
       directEmail: p.direct_email,
@@ -207,6 +220,7 @@ export async function getPublicPortfolioData(): Promise<PublicPortfolioBundle> {
       focusPoints: row.focus_points ?? [],
       tagsTitle: row.tags_title,
       tags: row.tags ?? [],
+      iconUrl: row.icon_url ?? null,
     }));
 
     const certificates: CertificateItem[] = (certificatesRes.data ?? []).map(
@@ -217,6 +231,7 @@ export async function getPublicPortfolioData(): Promise<PublicPortfolioBundle> {
         completionLabel: row.completion_label,
         description: row.description,
         tags: row.tags ?? [],
+        iconUrl: row.icon_url ?? null,
       })
     );
 

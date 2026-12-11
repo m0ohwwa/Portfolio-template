@@ -9,6 +9,23 @@ export const recordIdSchema = z
   .min(1, "Invalid record ID.")
   .max(128, "Invalid record ID.");
 
+const optionalHttpUrlSchema = z
+  .string()
+  .trim()
+  .max(1000)
+  .refine(
+    (value) => {
+      if (!value) return true;
+      try {
+        const parsed = new URL(value);
+        return parsed.protocol === "http:" || parsed.protocol === "https:";
+      } catch {
+        return false;
+      }
+    },
+    "Enter a valid http:// or https:// URL."
+  );
+
 export const profileSchema = z.object({
   brand_name: z.string().trim().min(1, "Brand name is required").max(100),
   brand_subtitle: z.string().trim().min(1, "Subtitle is required").max(100),
@@ -22,6 +39,47 @@ export const profileSchema = z.object({
   hero_bio: z.string().trim().min(1, "Hero bio is required").max(1000),
   about_paragraphs: z.array(z.string().trim().min(1)).min(1, "At least one paragraph is required"),
   avatar_url: z.string().trim().nullable().optional(),
+  hero_media_type: z.enum(["image", "video"]).default("image"),
+  hero_media_url: optionalHttpUrlSchema.nullable().optional(),
+  hero_thought_type: z.enum(["none", "text", "image"]).default("text"),
+  hero_thought_text: z
+    .string()
+    .trim()
+    .max(160, "Thought text must be 160 characters or fewer")
+    .default("Thinking..."),
+  hero_thought_image_url: optionalHttpUrlSchema.nullable().optional(),
+  hero_frame_style: z
+    .enum(["none", "solid", "gradient", "circle", "rounded", "square", "polaroid"])
+    .default("rounded"),
+  hero_shadow_style: z
+    .enum(["none", "soft", "medium", "large", "glow"])
+    .default("soft"),
+  hero_shadow_color: z
+    .string()
+    .trim()
+    .regex(/^#[\da-f]{6}$/i, "Enter a valid hex color")
+    .default("#4F46E5"),
+  hero_border_color_1: z
+    .string()
+    .trim()
+    .regex(/^#[\da-f]{6}$/i, "Enter a valid hex color")
+    .default("#22D3EE"),
+  hero_border_color_2: z
+    .string()
+    .trim()
+    .regex(/^#[\da-f]{6}$/i, "Enter a valid hex color")
+    .default("#A855F7"),
+  navbar_frame_style: z
+    .enum(["none", "solid", "gradient", "circle", "rounded", "square", "polaroid"])
+    .default("circle"),
+  navbar_shadow_style: z
+    .enum(["none", "soft", "medium", "large", "glow"])
+    .default("soft"),
+  navbar_shadow_color: z
+    .string()
+    .trim()
+    .regex(/^#[\da-f]{6}$/i, "Enter a valid hex color")
+    .default("#4F46E5"),
   resume_url: z.string().trim().nullable().optional(),
   direct_email: z.string().trim().email("Valid email is required").max(254),
   telegram_handle: z.string().trim().min(1, "Telegram handle is required").max(80),
@@ -42,6 +100,16 @@ export const educationSchema = z.object({
   focus_points: z.array(z.string().trim().min(1)).default([]),
   tags_title: z.string().trim().min(1, "Tags title is required").max(120),
   tags: z.array(z.string().trim().min(1)).default([]),
+  icon_url: z
+    .string()
+    .trim()
+    .max(500)
+    .nullable()
+    .optional()
+    .refine(
+      (value) => !value || /^https?:\/\//i.test(value),
+      "Enter a valid image URL",
+    ),
   display_order: z.coerce.number().int().min(0).default(0),
   status: publishStatusSchema,
 });
@@ -53,6 +121,16 @@ export const certificateSchema = z.object({
   description: z.string().trim().min(1, "Description is required").max(1000),
   tags: z.array(z.string().trim().min(1)).default([]),
   credential_url: z.string().trim().nullable().optional(),
+  icon_url: z
+    .string()
+    .trim()
+    .max(500)
+    .nullable()
+    .optional()
+    .refine(
+      (value) => !value || /^https?:\/\//i.test(value),
+      "Enter a valid image URL",
+    ),
   display_order: z.coerce.number().int().min(0).default(0),
   status: publishStatusSchema,
 });
@@ -176,23 +254,6 @@ export const socialLinkSchema = z.object({
 export const messageUpdateSchema = z.object({
   is_read: z.boolean(),
 });
-
-const optionalHttpUrlSchema = z
-  .string()
-  .trim()
-  .max(1000)
-  .refine(
-    (value) => {
-      if (!value) return true;
-      try {
-        const parsed = new URL(value);
-        return parsed.protocol === "http:" || parsed.protocol === "https:";
-      } catch {
-        return false;
-      }
-    },
-    "Enter a valid http:// or https:// URL."
-  );
 
 const hexColorSchema = z
   .string()

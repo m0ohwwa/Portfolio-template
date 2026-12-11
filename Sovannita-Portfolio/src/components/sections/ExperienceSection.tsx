@@ -77,7 +77,7 @@ export function ExperienceSection({
       </div>
 
       {/* Main Experience Card */}
-      <article className="mt-7 rounded-3xl border border-slate-200/90 bg-white p-7 shadow-[0_1px_3px_rgba(15,23,42,0.02)] sm:p-10 min-h-[430px] flex flex-col justify-between">
+      <article className="w-full mt-7 rounded-3xl border border-slate-200/90 bg-white p-7 shadow-[0_1px_3px_rgba(15,23,42,0.02)] sm:p-10 min-h-[430px] flex flex-col justify-between">
         {activeExperience.isLoadingCard ? (
           <div className="my-auto flex flex-col items-center justify-center py-6 text-center">
             <h2 className="text-[42px] font-medium leading-tight text-[#0F172A] sm:text-[54px]">
@@ -149,7 +149,7 @@ export function ExperienceSection({
                 </span>
               ))}
             </div>
-          </>
+                    </>
         )}
       </article>
     </section>

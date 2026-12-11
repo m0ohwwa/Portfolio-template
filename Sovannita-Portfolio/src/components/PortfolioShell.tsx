@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { useEffect, useState } from "react";
@@ -11,16 +12,25 @@ import { ProjectsSection } from "@/components/sections/ProjectsSection";
 import { SkillsSection } from "@/components/sections/SkillsSection";
 import { NAV_ITEMS } from "@/data/portfolio";
 import type { PublicPortfolioBundle } from "@/lib/repositories/portfolio";
+import type { SectionFrameConfig } from "@/lib/repositories/section-frames";
 import type { SectionId } from "@/types/portfolio";
 import type { WelcomeSettings } from "@/lib/welcome-settings";
 import { WelcomeIntro } from "@/components/WelcomeIntro";
+import { FrameStyle } from "@/components/ui/FrameStyle";
 
 interface PortfolioShellProps {
   data: PublicPortfolioBundle;
   welcomeSettings?: WelcomeSettings;
+  sectionFrames?: Record<string, SectionFrameConfig>;
+  sectionIcons?: Record<string, string>;
 }
 
-export function PortfolioShell({ data, welcomeSettings }: PortfolioShellProps) {
+export function PortfolioShell({
+  data,
+  welcomeSettings,
+  sectionFrames,
+  sectionIcons,
+}: PortfolioShellProps) {
   const [entered, setEntered] = useState(!welcomeSettings?.enabled);
   const [activeSection, setActiveSection] = useState<SectionId>("home");
   const [subBarActive, setSubBarActive] = useState(false);
@@ -114,57 +124,91 @@ export function PortfolioShell({ data, welcomeSettings }: PortfolioShellProps) {
         brandName={data.profile.brandName}
         brandSubtitle={data.profile.brandSubtitle}
         avatarUrl={data.profile.avatarUrl}
+        avatarFrameStyle={data.profile.navbarFrameStyle}
+        avatarShadowStyle={data.profile.navbarShadowStyle}
+        avatarShadowColor={data.profile.navbarShadowColor}
       />
 
       <main className="pt-2">
-        {activeSection === "home" && (
-          <HeroSection
-            onNavigate={handleSelectSection}
-            profile={data.profile}
-            socialLinks={data.socialLinks}
-          />
-        )}
-        {activeSection === "about" && (
-          <AboutSection
-            aboutParagraphs={data.profile.aboutParagraphs}
-            languages={data.languages}
-          />
-        )}
-        {activeSection === "education" && (
-          <EducationSection
-            education={data.education}
-            certificates={data.certificates}
-          />
-        )}
-        {activeSection === "project" && (
-          <ProjectsSection
-            categories={data.projectCategories}
-            projects={data.projects}
-            showActivePill={subBarActive}
-            onActivateSubBar={() => setSubBarActive(true)}
-          />
-        )}
-        {activeSection === "experience" && (
-          <ExperienceSection
-            experiences={data.experiences}
-            showActivePill={subBarActive}
-            onActivateSubBar={() => setSubBarActive(true)}
-          />
-        )}
-        {activeSection === "skill" && (
-          <SkillsSection
-            categories={data.skillCategories}
-            skills={data.skills}
-            showActivePill={subBarActive}
-            onActivateSubBar={() => setSubBarActive(true)}
-          />
-        )}
-        {activeSection === "contact" && (
-          <ContactSection
-            profile={data.profile}
-            socialLinks={data.socialLinks}
-          />
-        )}
+        {(() => {
+          const activeFrame = sectionFrames?.[activeSection];
+            const hasCustomFrame = false;
+          const sectionContent = (
+            <>
+              {activeSection === "home" && (
+                <HeroSection
+                  onNavigate={handleSelectSection}
+                  profile={data.profile}
+                  socialLinks={data.socialLinks}
+                />
+              )}
+              {activeSection === "about" && (
+                <AboutSection
+                  aboutParagraphs={data.profile.aboutParagraphs}
+                  languages={data.languages}
+                  icons={sectionIcons}
+                />
+              )}
+              {activeSection === "education" && (
+                <EducationSection
+                  education={data.education}
+                  certificates={data.certificates}
+                  icons={sectionIcons}
+                />
+              )}
+              {activeSection === "project" && (
+                <ProjectsSection
+                  categories={data.projectCategories}
+                  projects={data.projects}
+                  showActivePill={subBarActive}
+                  onActivateSubBar={() => setSubBarActive(true)}
+                />
+              )}
+              {activeSection === "experience" && (
+                <ExperienceSection
+                  experiences={data.experiences}
+                  showActivePill={subBarActive}
+                  onActivateSubBar={() => setSubBarActive(true)}
+                />
+              )}
+              {activeSection === "skill" && (
+                <SkillsSection
+                  categories={data.skillCategories}
+                  skills={data.skills}
+                  showActivePill={subBarActive}
+                  onActivateSubBar={() => setSubBarActive(true)}
+                />
+              )}
+              {activeSection === "contact" && (
+                <ContactSection
+                  profile={data.profile}
+                  socialLinks={data.socialLinks}
+                  icons={sectionIcons}
+                />
+              )}
+            </>
+          );
+
+          if (!hasCustomFrame || !activeFrame) {
+            return sectionContent;
+          }
+
+          return (
+            <div className="mx-auto max-w-[1160px] px-4 sm:px-8">
+              <FrameStyle
+                shape={activeFrame.frameStyle}
+                shadow={activeFrame.shadowStyle}
+                shadowColor={activeFrame.shadowColor}
+                borderColor1={activeFrame.borderColor1}
+                borderColor2={activeFrame.borderColor2}
+                className="w-full"
+                innerClassName="block"
+              >
+                {sectionContent}
+              </FrameStyle>
+            </div>
+          );
+        })()}
       </main>
     </div>
   );

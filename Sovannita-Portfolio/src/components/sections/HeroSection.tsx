@@ -3,6 +3,8 @@ import { ArrowRight, Download, Mail } from "lucide-react";
 import { PROFILE_DATA, SOCIAL_LINKS } from "@/data/portfolio";
 import type { ProfileData, SectionId, SocialLink } from "@/types/portfolio";
 import { SocialPlatformIcon } from "@/components/icons/BrandIcons";
+import { FrameStyle } from "@/components/ui/FrameStyle";
+import { getVideoEmbedUrl } from "@/lib/hero-media";
 
 interface HeroSectionProps {
   onNavigate: (section: SectionId) => void;
@@ -36,31 +38,94 @@ export function HeroSection({
       <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
         {/* Left Column: Avatar Frame + Social Links */}
         <div className="flex flex-col items-center lg:col-span-5">
-          <div
-            className="w-full max-w-[430px] aspect-square rounded-[28px] p-[3.5px] shadow-[0_10px_30px_rgba(79,70,229,0.08)]"
-            style={{
-              background:
-                "linear-gradient(135deg, #22D3EE 0%, #60A5FA 45%, #A855F7 100%)",
-            }}
-          >
-            <div
-              className="flex h-full w-full items-center justify-center overflow-hidden rounded-[24.5px]"
-              style={{
-                background:
-                  "linear-gradient(180deg, #4BA3E3 0%, #83BDE7 55%, #C1DDF1 100%)",
-              }}
-              aria-label="Profile portrait"
-            >
-              {profile.avatarUrl && (
-                /* eslint-disable-next-line @next/next/no-img-element */
-                <img
-                  src={profile.avatarUrl}
-                  alt={profile.brandName}
-                  className="h-full w-full object-cover"
-                />
-              )}
-            </div>
-          </div>
+          {(() => {
+            const mediaUrl = profile.heroMediaUrl || profile.avatarUrl;
+            const thoughtType = profile.heroThoughtType ?? "none";
+            const thoughtText = profile.heroThoughtText?.trim();
+            const thoughtImageUrl = profile.heroThoughtImageUrl?.trim();
+            const showThought =
+              (thoughtType === "text" && Boolean(thoughtText)) ||
+              (thoughtType === "image" && Boolean(thoughtImageUrl));
+
+            return (
+              <div className="relative w-full max-w-[430px]">
+                {showThought && (
+                  <div
+                    aria-label="Thought bubble"
+                    className="absolute z-20 -left-2 -top-20 w-[170px] rounded-2xl border-2 border-slate-200 bg-white px-4 py-3 text-[13px] text-slate-700 shadow-lg sm:-left-14 sm:-top-24 sm:w-[210px]"
+                  >
+                    {thoughtType === "image" && thoughtImageUrl ? (
+                      /* eslint-disable-next-line @next/next/no-img-element */
+                      <img
+                        src={thoughtImageUrl}
+                        alt=""
+                        className="h-24 w-full rounded-xl object-cover"
+                      />
+                    ) : (
+                      <p className="font-medium leading-relaxed">
+                        {thoughtText}
+                      </p>
+                    )}
+                    <span
+                      aria-hidden="true"
+                      className="absolute -bottom-4 left-8 h-4 w-4 rounded-full border-2 border-slate-200 bg-white"
+                    />
+                    <span
+                      aria-hidden="true"
+                      className="absolute -bottom-7 left-6 h-2.5 w-2.5 rounded-full border-2 border-slate-200 bg-white"
+                    />
+                  </div>
+                )}
+
+                <FrameStyle
+                  shape={profile.heroFrameStyle}
+                  shadow={profile.heroShadowStyle}
+                  shadowColor={profile.heroShadowColor}
+                  borderColor1={profile.heroBorderColor1}
+                  borderColor2={profile.heroBorderColor2}
+                  className="w-full aspect-square"
+                  ariaLabel="Profile portrait"
+                >
+                  {mediaUrl &&
+                    (profile.heroMediaUrl &&
+                    profile.heroMediaType === "video" ? (
+                      (() => {
+                        const embedUrl = getVideoEmbedUrl(mediaUrl);
+                        if (embedUrl) {
+                          return (
+                            <iframe
+                              src={embedUrl}
+                              title={profile.brandName}
+                              className="h-full w-full border-0"
+                              allow="autoplay; encrypted-media; picture-in-picture"
+                              allowFullScreen
+                            />
+                          );
+                        }
+                        return (
+                          <video
+                            key={mediaUrl}
+                            src={mediaUrl}
+                            autoPlay
+                            muted
+                            loop
+                            playsInline
+                            className="h-full w-full object-cover"
+                          />
+                        );
+                      })()
+                    ) : (
+                      /* eslint-disable-next-line @next/next/no-img-element */
+                      <img
+                        src={mediaUrl}
+                        alt={profile.brandName}
+                        className="h-full w-full object-cover"
+                      />
+                    ))}
+                </FrameStyle>
+              </div>
+            );
+          })()}
 
           {/* 4 Social Links Row */}
           <div className="mt-6 flex flex-wrap items-center justify-center gap-6 sm:gap-8">

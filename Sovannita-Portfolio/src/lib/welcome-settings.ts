@@ -25,7 +25,7 @@ export const DEFAULT_WELCOME_SETTINGS: WelcomeSettings = {
   imageUrl: "",
   videoUrl: "",
   heading: "Welcome to My Portfolio",
-  description: "Explore my work, skills, and creative journey.",
+  description: "Code is like humor. When you have to explain it, it's bad.",
   buttonText: "Enter Portfolio",
   textColor: "#ffffff",
   buttonStyle: "solid",
