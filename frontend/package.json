@@ -1,0 +1,14 @@
+{
+  "name": "sovannita-portfolio",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "test:db": "node scripts/verify-supabase.mjs",
+    "test:auth": "node scripts/test-auth.mjs",
+    "test:crud": "node scripts/test-admin-crud.mjs"
+  }
+}
