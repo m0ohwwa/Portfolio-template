@@ -163,7 +163,7 @@ export function HeroSection({
                     ? undefined
                     : "noopener noreferrer"
                 }
-                className="inline-flex items-center gap-2 text-[14px] font-medium text-slate-600 transition hover:text-slate-900"
+                className="inline-flex items-center gap-2 rounded-sm text-[14px] font-medium text-slate-600 transition hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2"
               >
                 {renderSocialIcon(social.platform)}
                 <span>{social.label}</span>
@@ -206,7 +206,7 @@ export function HeroSection({
             <button
               type="button"
               onClick={() => onNavigate("project")}
-              className="inline-flex items-center gap-2.5 rounded-lg bg-gradient-to-r from-[#4F46E5] to-[#0EA5E9] px-6 py-3 text-[14px] font-medium text-white shadow-sm transition hover:opacity-95 cursor-pointer"
+              className="inline-flex items-center gap-2.5 rounded-lg bg-gradient-to-r from-[#4F46E5] to-[#0EA5E9] px-6 py-3 text-[14px] font-medium text-white shadow-sm transition hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 cursor-pointer"
             >
               <span>View Projects</span>
               <ArrowRight className="h-4 w-4" />
@@ -214,7 +214,7 @@ export function HeroSection({
 
             <a
               href={profile.resumeUrl}
-              className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-[#F4F6FB] px-5 py-3 text-[14px] font-medium text-slate-700 transition hover:bg-slate-100"
+              className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-[#F4F6FB] px-5 py-3 text-[14px] font-medium text-slate-700 transition hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2"
             >
               <Download className="h-4 w-4 text-indigo-600" />
               <span>Resume</span>
@@ -223,7 +223,7 @@ export function HeroSection({
             <button
               type="button"
               onClick={() => onNavigate("contact")}
-              className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-5 py-3 text-[14px] font-medium text-slate-700 transition hover:bg-slate-50 cursor-pointer"
+              className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-5 py-3 text-[14px] font-medium text-slate-700 transition hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 cursor-pointer"
             >
               <Mail className="h-4 w-4 text-slate-700" />
               <span>Contact</span>

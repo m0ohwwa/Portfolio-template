@@ -48,7 +48,9 @@ export function ContactSection({
   socialLinks = SOCIAL_LINKS,
   icons = {},
 }: ContactSectionProps) {
-  const [copied, setCopied] = useState(false);
+  const [copyFeedback, setCopyFeedback] = useState<"copied" | "failed" | null>(
+    null
+  );
   const [formState, setFormState] = useState({
     name: "",
     email: "",
@@ -69,10 +71,9 @@ export function ContactSection({
   const handleCopyEmail = async () => {
     try {
       await navigator.clipboard.writeText(profile.directEmail);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
+      setCopyFeedback("copied");
     } catch {
-      setCopied(false);
+      setCopyFeedback("failed");
     }
   };
 
@@ -151,12 +152,18 @@ export function ContactSection({
             <button
               type="button"
               onClick={handleCopyEmail}
-              className="mt-4 flex w-full items-center justify-center gap-2 rounded-lg border border-slate-200 bg-slate-50/80 py-2.5 text-[13px] font-medium text-slate-700 transition hover:bg-slate-100 cursor-pointer"
+              aria-live="polite"
+              className="mt-4 flex w-full items-center justify-center gap-2 rounded-lg border border-slate-200 bg-slate-50/80 py-2.5 text-[13px] font-medium text-slate-700 transition hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 cursor-pointer"
             >
-              {copied ? (
+              {copyFeedback === "copied" ? (
                 <>
                   <Check className="h-4 w-4 text-emerald-600" />
                   <span>Copied Email Address</span>
+                </>
+              ) : copyFeedback === "failed" ? (
+                <>
+                  <Copy className="h-4 w-4 text-slate-600" />
+                  <span>Copy failed - select the email to copy it</span>
                 </>
               ) : (
                 <>
@@ -193,7 +200,7 @@ export function ContactSection({
               href={profile.telegramUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-4 flex w-full items-center justify-center gap-2 rounded-lg border border-sky-200 bg-[#E0F2FE]/70 py-2.5 text-[13px] font-medium text-[#0284C7] transition hover:bg-[#E0F2FE]"
+              className="mt-4 flex w-full items-center justify-center gap-2 rounded-lg border border-sky-200 bg-[#E0F2FE]/70 py-2.5 text-[13px] font-medium text-[#0284C7] transition hover:bg-[#E0F2FE] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2"
             >
               <TelegramIcon className="h-4 w-4" />
               <span>Message on Telegram</span>
@@ -248,7 +255,7 @@ export function ContactSection({
                       ? undefined
                       : "noopener noreferrer"
                   }
-                  className={`flex flex-col items-center justify-center gap-1.5 rounded-xl border py-3 text-[12px] font-medium transition ${contactSocialStyles[social.platform]}`}
+                  className={`flex flex-col items-center justify-center gap-1.5 rounded-xl border py-3 text-[12px] font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 ${contactSocialStyles[social.platform]}`}
                 >
                   <SocialPlatformIcon platform={social.platform} className="h-5 w-5" />
                   <span>{social.label}</span>
@@ -287,7 +294,11 @@ export function ContactSection({
               </div>
             )}
 
-            <form onSubmit={handleSubmit} className="mt-6 space-y-5">
+            <form
+              onSubmit={handleSubmit}
+              aria-busy={submitting}
+              className="mt-6 space-y-5"
+            >
               {/* Hidden honeypot field for spam protection */}
               <div className="hidden" aria-hidden="true">
                 <label htmlFor="contact-website">Website</label>
@@ -313,6 +324,7 @@ export function ContactSection({
                   <input
                     id="contact-name"
                     type="text"
+                    autoComplete="name"
                     required
                     value={formState.name}
                     onChange={(e) =>
@@ -333,6 +345,7 @@ export function ContactSection({
                   <input
                     id="contact-email"
                     type="email"
+                    autoComplete="email"
                     required
                     value={formState.email}
                     onChange={(e) =>
@@ -379,14 +392,14 @@ export function ContactSection({
                     setFormState((s) => ({ ...s, message: e.target.value }))
                   }
                   placeholder="Hello Sovannita, we would love to invite you for an interview..."
-                  className="mt-1.5 w-full resize-none rounded-lg border border-slate-200 bg-slate-50/70 px-4 py-3 text-[14px] text-slate-900 placeholder:text-slate-400 focus:border-indigo-400 focus:bg-white focus:outline-none"
+                  className="mt-1.5 w-full resize-y rounded-lg border border-slate-200 bg-slate-50/70 px-4 py-3 text-[14px] text-slate-900 placeholder:text-slate-400 focus:border-indigo-400 focus:bg-white focus:outline-none"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={submitting}
-                className="flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#4F46E5] to-[#0EA5E9] py-3 text-[14px] font-medium text-white shadow-sm transition-all duration-150 disabled:opacity-60 cursor-pointer"
+                className="flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#4F46E5] to-[#0EA5E9] py-3 text-[14px] font-medium text-white shadow-sm transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2 disabled:opacity-60 cursor-pointer"
               >
                 <Send className="h-4 w-4" />
                 <span>{submitting ? "Sending..." : "Send Message"}</span>

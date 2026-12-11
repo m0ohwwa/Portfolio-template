@@ -27,6 +27,8 @@ const optionalHttpUrlSchema = z
   );
 
 export const profileSchema = z.object({
+  site_title: z.string().trim().min(1, "Browser tab title is required").max(120),
+  favicon_url: optionalHttpUrlSchema.nullable().optional(),
   brand_name: z.string().trim().min(1, "Brand name is required").max(100),
   brand_subtitle: z.string().trim().min(1, "Subtitle is required").max(100),
   hero_title_top: z.string().trim().min(1, "Hero title top is required").max(120),

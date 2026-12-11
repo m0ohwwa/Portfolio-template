@@ -54,6 +54,40 @@ const LOCAL_FALLBACK_BUNDLE: PublicPortfolioBundle = {
   skills: SKILLS_DATA,
 };
 
+export interface PublicSiteIdentity {
+  title: string;
+  faviconUrl: string | null;
+}
+
+const DEFAULT_SITE_IDENTITY: PublicSiteIdentity = {
+  title: "Portfolio",
+  faviconUrl: null,
+};
+
+export async function getPublicSiteIdentity(): Promise<PublicSiteIdentity> {
+  const supabase = await createClient();
+  if (!supabase) {
+    return DEFAULT_SITE_IDENTITY;
+  }
+
+  const { data, error } = await supabase
+    .from("profiles")
+    .select("site_title, favicon_url")
+    .eq("status", "published")
+    .limit(1)
+    .maybeSingle();
+
+  if (error) {
+    console.error("Failed to load public site identity:", error.message);
+    return DEFAULT_SITE_IDENTITY;
+  }
+
+  return {
+    title: data?.site_title?.trim() || DEFAULT_SITE_IDENTITY.title,
+    faviconUrl: data?.favicon_url?.trim() || null,
+  };
+}
+
 export async function getPublicPortfolioData(): Promise<PublicPortfolioBundle> {
   const supabase = await createClient();
   if (!supabase) {

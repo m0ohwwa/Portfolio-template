@@ -5,6 +5,7 @@ import { AppearanceRuntime } from "@/components/appearance/AppearanceRuntime";
 import { GlobalArrowKeyNavigation } from "@/components/GlobalArrowKeyNavigation";
 import { APPEARANCE_INIT_SCRIPT } from "@/lib/appearance-settings";
 import { getPublicAppearanceSettings } from "@/lib/repositories/appearance";
+import { getPublicSiteIdentity } from "@/lib/repositories/portfolio";
 import "./globals.css";
 
 const inter = Inter({
@@ -20,11 +21,18 @@ const playfair = Playfair_Display({
   display: "swap",
 });
 
-export const metadata: Metadata = {
-  title: "Portfolio",
-  description:
-    "Personal developer portfolio of Sovannita Touch — Turning Ideas Into Software (Web & Mobile Apps).",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const siteIdentity = await getPublicSiteIdentity();
+
+  return {
+    title: siteIdentity.title,
+    description:
+      "Personal developer portfolio of Sovannita Touch — Turning Ideas Into Software (Web & Mobile Apps).",
+    icons: siteIdentity.faviconUrl
+      ? { icon: siteIdentity.faviconUrl }
+      : undefined,
+  };
+}
 
 export default async function RootLayout({
   children,

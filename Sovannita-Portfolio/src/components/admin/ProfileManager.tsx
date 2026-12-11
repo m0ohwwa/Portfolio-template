@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import { Image as ImageIcon, Loader2, Save, Trash2, Upload, Video } from "lucide-react";
 import { AlertBanner, StorageUploader } from "@/components/admin/AdminUi";
 import { AvatarCropModal } from "@/components/admin/AvatarCropModal";
@@ -16,6 +16,8 @@ import {
 } from "@/lib/hero-media";
 
 interface ProfileFormValues {
+  site_title: string;
+  favicon_url: string;
   brand_name: string;
   brand_subtitle: string;
   hero_title_top: string;
@@ -82,9 +84,11 @@ export function ProfileManager({ mode = "profile" }: ProfileManagerProps) {
   const [resumeUrl, setResumeUrl] = useState("");
   const [cropFile, setCropFile] = useState<File | null>(null);
 
-  const { register, handleSubmit, reset, setValue } =
+  const { control, register, handleSubmit, reset, setValue } =
     useForm<ProfileFormValues>({
       defaultValues: {
+        site_title: "Portfolio",
+        favicon_url: "",
         brand_name: "Sovannita Touch",
         brand_subtitle: "FULL-STACK WEB DEV",
         hero_title_top: "Turning Ideas",
@@ -118,6 +122,7 @@ export function ProfileManager({ mode = "profile" }: ProfileManagerProps) {
         status: "published",
       },
     });
+  const faviconUrl = useWatch({ control, name: "favicon_url" });
 
   useEffect(() => {
     async function load() {
@@ -134,6 +139,8 @@ export function ProfileManager({ mode = "profile" }: ProfileManagerProps) {
         if (json.data) {
           const d = json.data;
           reset({
+            site_title: String(d.site_title ?? "Portfolio"),
+            favicon_url: String(d.favicon_url ?? ""),
             brand_name: String(d.brand_name ?? ""),
             brand_subtitle: String(d.brand_subtitle ?? ""),
             hero_title_top: String(d.hero_title_top ?? ""),
@@ -244,6 +251,8 @@ export function ProfileManager({ mode = "profile" }: ProfileManagerProps) {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
+          site_title: values.site_title.trim(),
+          favicon_url: values.favicon_url.trim() || null,
           brand_name: values.brand_name,
           brand_subtitle: values.brand_subtitle,
           hero_title_top: values.hero_title_top,
@@ -368,6 +377,88 @@ export function ProfileManager({ mode = "profile" }: ProfileManagerProps) {
         onSubmit={handleSubmit(onSubmit)}
         className="space-y-5 rounded-2xl border border-slate-200 bg-white p-6"
       >
+        <section
+          hidden={isContactMode}
+          aria-labelledby="website-identity-title"
+          className="space-y-4 rounded-xl border border-slate-100 bg-slate-50 p-5"
+        >
+          <div>
+            <h2
+              id="website-identity-title"
+              className="text-[14px] font-semibold text-slate-800"
+            >
+              Website Identity
+            </h2>
+            <p className="mt-1 text-[12px] text-slate-500">
+              Customize the browser tab title and favicon shown beside it.
+            </p>
+          </div>
+
+          <div className="grid gap-4 sm:grid-cols-2">
+            <div>
+              <label
+                htmlFor="site-title"
+                className="block text-[12.5px] font-medium text-slate-700"
+              >
+                Browser Tab Title
+              </label>
+              <input
+                id="site-title"
+                maxLength={120}
+                {...register("site_title", { required: true })}
+                className="mt-1 w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-[14px]"
+              />
+            </div>
+
+            <div>
+              <label
+                htmlFor="favicon-url"
+                className="block text-[12.5px] font-medium text-slate-700"
+              >
+                Favicon Image URL
+              </label>
+              <input
+                id="favicon-url"
+                type="url"
+                placeholder="https://example.com/favicon.png"
+                {...register("favicon_url")}
+                className="mt-1 w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-[14px]"
+              />
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-4">
+            <StorageUploader
+              folder="icons"
+              accept="image/png"
+              label="Upload PNG favicon"
+              currentUrl={faviconUrl}
+              onUploaded={(url) =>
+                setValue("favicon_url", url, {
+                  shouldDirty: true,
+                  shouldValidate: true,
+                })
+              }
+            />
+            {faviconUrl ? (
+              <div className="flex items-center gap-2 text-[12px] text-slate-600">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={faviconUrl}
+                  alt="Favicon preview"
+                  className="h-8 w-8 rounded border border-slate-200 bg-white object-contain p-1"
+                />
+                <span>Preview</span>
+              </div>
+            ) : (
+              <p className="text-[12px] text-slate-500">
+                No custom favicon selected. Use a square PNG, ideally 32 × 32 px
+                or larger.
+              </p>
+            )}
+          </div>
+        </section>
+
         <div
           hidden={isContactMode}
           className="flex flex-col items-center justify-center gap-3 rounded-xl border border-slate-100 bg-slate-50 p-5 text-center"

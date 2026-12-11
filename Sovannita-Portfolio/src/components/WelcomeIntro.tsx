@@ -30,9 +30,15 @@ const BUTTON_CLASSES: Record<WelcomeButtonStyle, string> = {
 
 export function WelcomeIntro({ settings, onEnter }: WelcomeIntroProps) {
   const videoRef = useRef<HTMLVideoElement | null>(null);
+  const introRef = useRef<HTMLDivElement>(null);
+  const enterButtonRef = useRef<HTMLButtonElement>(null);
   const [exiting, setExiting] = useState(false);
   const [isMuted, setIsMuted] = useState(true);
   const [isPlaying, setIsPlaying] = useState(true);
+
+  React.useEffect(() => {
+    enterButtonRef.current?.focus();
+  }, []);
 
   const hasImage =
     settings.backgroundType === "image" && Boolean(settings.imageUrl);
@@ -42,9 +48,39 @@ export function WelcomeIntro({ settings, onEnter }: WelcomeIntroProps) {
   const handleEnter = () => {
     if (exiting) return;
     setExiting(true);
-    window.setTimeout(() => {
-      onEnter();
-    }, 550);
+    const transitionDuration = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches
+      ? 0
+      : 550;
+    window.setTimeout(onEnter, transitionDuration);
+  };
+
+  const handleIntroKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
+    if (event.key === "Escape") {
+      event.preventDefault();
+      handleEnter();
+      return;
+    }
+
+    if (event.key !== "Tab") return;
+    const buttons = Array.from(
+      introRef.current?.querySelectorAll<HTMLButtonElement>(
+        "button:not(:disabled)"
+      ) ?? []
+    );
+    const firstButton = buttons[0];
+    const lastButton = buttons[buttons.length - 1];
+
+    if (!firstButton || !lastButton) {
+      event.preventDefault();
+    } else if (event.shiftKey && document.activeElement === firstButton) {
+      event.preventDefault();
+      lastButton.focus();
+    } else if (!event.shiftKey && document.activeElement === lastButton) {
+      event.preventDefault();
+      firstButton.focus();
+    }
   };
 
   const togglePlayPause = () => {
@@ -69,8 +105,11 @@ export function WelcomeIntro({ settings, onEnter }: WelcomeIntroProps) {
 
   return (
     <div
-      role="region"
-      aria-label="Welcome Intro"
+      ref={introRef}
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="welcome-intro-title"
+      onKeyDown={handleIntroKeyDown}
       className={`fixed inset-0 z-50 flex min-h-screen w-full flex-col justify-center overflow-hidden bg-slate-950 px-6 py-12 transition-all duration-500 ease-out sm:px-12 ${
         exiting ? "pointer-events-none scale-105 opacity-0" : "scale-100 opacity-100"
       }`}
@@ -146,6 +185,7 @@ export function WelcomeIntro({ settings, onEnter }: WelcomeIntroProps) {
         style={{ color: settings.textColor }}
       >
         <h1
+          id="welcome-intro-title"
           data-welcome-text="true"
           className="font-serif text-[38px] font-bold leading-[1.1] tracking-tight sm:text-[54px] lg:text-[64px]"
           style={{ color: settings.textColor }}
@@ -165,6 +205,7 @@ export function WelcomeIntro({ settings, onEnter }: WelcomeIntroProps) {
 
         <div className="mt-3">
           <button
+            ref={enterButtonRef}
             type="button"
             data-welcome-text="true"
             onClick={handleEnter}

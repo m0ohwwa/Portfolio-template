@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 @theme inline {
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-sans: "Khmer OS Battambang", var(--font-inter), ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-serif: var(--font-playfair), Georgia, "Times New Roman", serif;
 }
 
@@ -266,4 +266,30 @@ html[data-text-contrast="light"] .theme-tag[class*="text-"]:not([class~="text-wh
 html[data-theme="dark"] .theme-tag [class*="text-"]:not([class~="text-white"]),
 html[data-text-contrast="light"] .theme-tag [class*="text-"]:not([class~="text-white"]) {
   color: #ffffff !important;
+}
+
+html:root body .loading-card {
+  background: #ffffff !important;
+  background-image: none !important;
+  border-color: #e5e7eb !important;
+  color: #000000 !important;
+}
+
+html:root body .loading-card * {
+  color: #000000 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
 }

@@ -37,6 +37,9 @@ A production-quality personal developer portfolio and private Admin CMS built wi
    schema and seed scripts to add the Contact social links and update legacy defaults.
    Then run `004_social_platforms.sql` to enable the additional platform types.
 
+   To enable editable browser tab titles and favicons, apply
+   `supabase/migrations/018_site_identity.sql` after the existing migrations.
+
 4. Create your single authorized Admin user in Supabase:
    - In **Authentication → Providers → Email**, disable public sign-ups (**Allow new users to sign up** = OFF).
    - In **Authentication → Users**, create your admin user and copy its `User UID`.

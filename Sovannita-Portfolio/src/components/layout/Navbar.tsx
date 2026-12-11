@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { NAV_ITEMS, PROFILE_DATA } from "@/data/portfolio";
 import { FrameStyle } from "@/components/ui/FrameStyle";
@@ -30,11 +30,26 @@ export function Navbar({
   avatarShadowColor = "#4F46E5",
 }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
 
   const handleSelect = (id: SectionId) => {
     onSelectSection(id);
     setMobileOpen(false);
   };
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMobileOpen(false);
+        menuButtonRef.current?.focus();
+      }
+    };
+
+    document.addEventListener("keydown", handleKeyDown);
+    return () => document.removeEventListener("keydown", handleKeyDown);
+  }, [mobileOpen]);
 
   return (
     <header className="sticky top-0 z-40 w-full border-b border-slate-200/70 bg-slate-50/90 backdrop-blur-md">
@@ -123,22 +138,25 @@ export function Navbar({
 
         {/* Mobile Menu Button */}
         <button
+          ref={menuButtonRef}
           type="button"
           onClick={() => setMobileOpen((prev) => !prev)}
           aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
           aria-expanded={mobileOpen}
-          className="md:hidden inline-flex items-center justify-center rounded-full border border-slate-200 p-2.5 text-slate-700 hover:bg-slate-50"
+          aria-controls="mobile-primary-navigation"
+          className="md:hidden inline-flex items-center justify-center rounded-full border border-slate-200 p-2.5 text-slate-700 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2"
         >
           {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
       </div>
 
       {/* Mobile Dropdown Navigation */}
-      {mobileOpen && (
-        <nav
-          aria-label="Mobile Navigation"
-          className="md:hidden border-t border-slate-100 bg-white px-4 pb-4 pt-2 shadow-md"
-        >
+      <nav
+        id="mobile-primary-navigation"
+        aria-label="Mobile Navigation"
+        hidden={!mobileOpen}
+        className="md:hidden border-t border-slate-100 bg-white px-4 pb-4 pt-2 shadow-md"
+      >
           <ul className="grid grid-cols-2 gap-2">
             {NAV_ITEMS.map((item) => {
               const isActive = activeSection === item.id;
@@ -147,11 +165,12 @@ export function Navbar({
                   <button
                     type="button"
                     onClick={() => handleSelect(item.id)}
+                    aria-current={isActive ? "page" : undefined}
                     className={`w-full rounded-full px-4 py-2.5 text-sm font-semibold text-center transition ${
                       isActive
                         ? "bg-gradient-to-r from-[#4F46E5] to-[#0EA5E9] text-white"
                         : "border border-slate-200 text-slate-700 hover:bg-slate-50"
-                    }`}
+                    } focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2`}
                   >
                     {item.label}
                   </button>
@@ -159,8 +178,7 @@ export function Navbar({
               );
             })}
           </ul>
-        </nav>
-      )}
+      </nav>
     </header>
   );
 }

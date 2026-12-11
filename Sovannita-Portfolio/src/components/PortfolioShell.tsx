@@ -1,7 +1,7 @@
 
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Navbar } from "@/components/layout/Navbar";
 import { AboutSection } from "@/components/sections/AboutSection";
 import { ContactSection } from "@/components/sections/ContactSection";
@@ -34,11 +34,19 @@ export function PortfolioShell({
   const [entered, setEntered] = useState(!welcomeSettings?.enabled);
   const [activeSection, setActiveSection] = useState<SectionId>("home");
   const [subBarActive, setSubBarActive] = useState(false);
+  const mainRef = useRef<HTMLElement>(null);
 
   const handleSelectSection = (section: SectionId) => {
     setActiveSection(section);
     setSubBarActive(false);
+    window.requestAnimationFrame(() => mainRef.current?.focus());
   };
+
+  useEffect(() => {
+    if (entered && welcomeSettings?.enabled) {
+      mainRef.current?.focus();
+    }
+  }, [entered, welcomeSettings?.enabled]);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -118,18 +126,32 @@ export function PortfolioShell({
           onEnter={() => setEntered(true)}
         />
       )}
-      <Navbar
-        activeSection={activeSection}
-        onSelectSection={handleSelectSection}
-        brandName={data.profile.brandName}
-        brandSubtitle={data.profile.brandSubtitle}
-        avatarUrl={data.profile.avatarUrl}
-        avatarFrameStyle={data.profile.navbarFrameStyle}
-        avatarShadowStyle={data.profile.navbarShadowStyle}
-        avatarShadowColor={data.profile.navbarShadowColor}
-      />
+      <div inert={!entered}>
+        {entered && (
+          <a
+            href="#main-content"
+            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-lg focus:bg-white focus:px-4 focus:py-3 focus:font-medium focus:text-indigo-700 focus:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-2"
+          >
+            Skip to main content
+          </a>
+        )}
+        <Navbar
+          activeSection={activeSection}
+          onSelectSection={handleSelectSection}
+          brandName={data.profile.brandName}
+          brandSubtitle={data.profile.brandSubtitle}
+          avatarUrl={data.profile.avatarUrl}
+          avatarFrameStyle={data.profile.navbarFrameStyle}
+          avatarShadowStyle={data.profile.navbarShadowStyle}
+          avatarShadowColor={data.profile.navbarShadowColor}
+        />
 
-      <main className="pt-2">
+        <main
+          ref={mainRef}
+          id="main-content"
+          tabIndex={-1}
+          className="pt-2"
+        >
         {(() => {
           const activeFrame = sectionFrames?.[activeSection];
             const hasCustomFrame = false;
@@ -160,14 +182,12 @@ export function PortfolioShell({
                 <ProjectsSection
                   categories={data.projectCategories}
                   projects={data.projects}
-                  showActivePill={subBarActive}
                   onActivateSubBar={() => setSubBarActive(true)}
                 />
               )}
               {activeSection === "experience" && (
                 <ExperienceSection
                   experiences={data.experiences}
-                  showActivePill={subBarActive}
                   onActivateSubBar={() => setSubBarActive(true)}
                 />
               )}
@@ -175,7 +195,6 @@ export function PortfolioShell({
                 <SkillsSection
                   categories={data.skillCategories}
                   skills={data.skills}
-                  showActivePill={subBarActive}
                   onActivateSubBar={() => setSubBarActive(true)}
                 />
               )}
@@ -209,7 +228,8 @@ export function PortfolioShell({
             </div>
           );
         })()}
-      </main>
+        </main>
+      </div>
     </div>
   );
 }
