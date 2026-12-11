@@ -41,6 +41,13 @@ export const profileSchema = z.object({
   avatar_url: z.string().trim().nullable().optional(),
   hero_media_type: z.enum(["image", "video"]).default("image"),
   hero_media_url: optionalHttpUrlSchema.nullable().optional(),
+  hero_thought_type: z.enum(["none", "text", "image"]).default("text"),
+  hero_thought_text: z
+    .string()
+    .trim()
+    .max(160, "Thought text must be 160 characters or fewer")
+    .default("Thinking..."),
+  hero_thought_image_url: optionalHttpUrlSchema.nullable().optional(),
   hero_frame_style: z
     .enum(["none", "solid", "gradient", "circle", "rounded", "square", "polaroid"])
     .default("rounded"),

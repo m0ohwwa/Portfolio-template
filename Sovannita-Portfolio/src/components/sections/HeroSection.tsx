@@ -40,53 +40,90 @@ export function HeroSection({
         <div className="flex flex-col items-center lg:col-span-5">
           {(() => {
             const mediaUrl = profile.heroMediaUrl || profile.avatarUrl;
+            const thoughtType = profile.heroThoughtType ?? "none";
+            const thoughtText = profile.heroThoughtText?.trim();
+            const thoughtImageUrl = profile.heroThoughtImageUrl?.trim();
+            const showThought =
+              (thoughtType === "text" && Boolean(thoughtText)) ||
+              (thoughtType === "image" && Boolean(thoughtImageUrl));
 
             return (
-              <FrameStyle
-                shape={profile.heroFrameStyle}
-                shadow={profile.heroShadowStyle}
-                shadowColor={profile.heroShadowColor}
-                borderColor1={profile.heroBorderColor1}
-                borderColor2={profile.heroBorderColor2}
-                className="w-full max-w-[430px] aspect-square"
-                ariaLabel="Profile portrait"
-              >
-                {mediaUrl &&
-                  (profile.heroMediaUrl && profile.heroMediaType === "video" ? (
-                    (() => {
-                      const embedUrl = getVideoEmbedUrl(mediaUrl);
-                      if (embedUrl) {
+              <div className="relative w-full max-w-[430px]">
+                {showThought && (
+                  <div
+                    aria-label="Thought bubble"
+                    className="absolute z-20 -left-2 -top-20 w-[170px] rounded-2xl border-2 border-slate-200 bg-white px-4 py-3 text-[13px] text-slate-700 shadow-lg sm:-left-14 sm:-top-24 sm:w-[210px]"
+                  >
+                    {thoughtType === "image" && thoughtImageUrl ? (
+                      /* eslint-disable-next-line @next/next/no-img-element */
+                      <img
+                        src={thoughtImageUrl}
+                        alt=""
+                        className="h-24 w-full rounded-xl object-cover"
+                      />
+                    ) : (
+                      <p className="font-medium leading-relaxed">
+                        {thoughtText}
+                      </p>
+                    )}
+                    <span
+                      aria-hidden="true"
+                      className="absolute -bottom-4 left-8 h-4 w-4 rounded-full border-2 border-slate-200 bg-white"
+                    />
+                    <span
+                      aria-hidden="true"
+                      className="absolute -bottom-7 left-6 h-2.5 w-2.5 rounded-full border-2 border-slate-200 bg-white"
+                    />
+                  </div>
+                )}
+
+                <FrameStyle
+                  shape={profile.heroFrameStyle}
+                  shadow={profile.heroShadowStyle}
+                  shadowColor={profile.heroShadowColor}
+                  borderColor1={profile.heroBorderColor1}
+                  borderColor2={profile.heroBorderColor2}
+                  className="w-full aspect-square"
+                  ariaLabel="Profile portrait"
+                >
+                  {mediaUrl &&
+                    (profile.heroMediaUrl &&
+                    profile.heroMediaType === "video" ? (
+                      (() => {
+                        const embedUrl = getVideoEmbedUrl(mediaUrl);
+                        if (embedUrl) {
+                          return (
+                            <iframe
+                              src={embedUrl}
+                              title={profile.brandName}
+                              className="h-full w-full border-0"
+                              allow="autoplay; encrypted-media; picture-in-picture"
+                              allowFullScreen
+                            />
+                          );
+                        }
                         return (
-                          <iframe
-                            src={embedUrl}
-                            title={profile.brandName}
-                            className="h-full w-full border-0"
-                            allow="autoplay; encrypted-media; picture-in-picture"
-                            allowFullScreen
+                          <video
+                            key={mediaUrl}
+                            src={mediaUrl}
+                            autoPlay
+                            muted
+                            loop
+                            playsInline
+                            className="h-full w-full object-cover"
                           />
                         );
-                      }
-                      return (
-                        <video
-                          key={mediaUrl}
-                          src={mediaUrl}
-                          autoPlay
-                          muted
-                          loop
-                          playsInline
-                          className="h-full w-full object-cover"
-                        />
-                      );
-                    })()
-                  ) : (
-                    /* eslint-disable-next-line @next/next/no-img-element */
-                    <img
-                      src={mediaUrl}
-                      alt={profile.brandName}
-                      className="h-full w-full object-cover"
-                    />
-                  ))}
-              </FrameStyle>
+                      })()
+                    ) : (
+                      /* eslint-disable-next-line @next/next/no-img-element */
+                      <img
+                        src={mediaUrl}
+                        alt={profile.brandName}
+                        className="h-full w-full object-cover"
+                      />
+                    ))}
+                </FrameStyle>
+              </div>
             );
           })()}
 

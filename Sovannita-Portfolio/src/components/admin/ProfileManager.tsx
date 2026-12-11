@@ -30,6 +30,9 @@ interface ProfileFormValues {
   avatar_url: string;
   hero_media_type: "image" | "video";
   hero_media_url: string;
+  hero_thought_type: "none" | "text" | "image";
+  hero_thought_text: string;
+  hero_thought_image_url: string;
   hero_frame_style: HeroFrameStyle;
   hero_shadow_style: HeroShadowStyle;
   hero_shadow_color: string;
@@ -62,6 +65,10 @@ export function ProfileManager({ mode = "profile" }: ProfileManagerProps) {
   const [avatarUrl, setAvatarUrl] = useState("");
   const [heroMediaType, setHeroMediaType] = useState<"image" | "video">("image");
   const [heroMediaUrl, setHeroMediaUrl] = useState("");
+  const [heroThoughtType, setHeroThoughtType] = useState<
+    "none" | "text" | "image"
+  >("text");
+  const [heroThoughtImageUrl, setHeroThoughtImageUrl] = useState("");
   const [heroFrameStyle, setHeroFrameStyle] = useState<HeroFrameStyle>("rounded");
   const [heroShadowStyle, setHeroShadowStyle] = useState<HeroShadowStyle>("soft");
   const [heroShadowColor, setHeroShadowColor] = useState("#4F46E5");
@@ -91,6 +98,9 @@ export function ProfileManager({ mode = "profile" }: ProfileManagerProps) {
         avatar_url: "",
         hero_media_type: "image",
         hero_media_url: "",
+        hero_thought_type: "text",
+        hero_thought_text: "Thinking...",
+        hero_thought_image_url: "",
         hero_frame_style: "rounded",
         hero_shadow_style: "soft",
         hero_shadow_color: "#4F46E5",
@@ -138,6 +148,15 @@ export function ProfileManager({ mode = "profile" }: ProfileManagerProps) {
             avatar_url: String(d.avatar_url ?? ""),
             hero_media_type: d.hero_media_type === "video" ? "video" : "image",
             hero_media_url: String(d.hero_media_url ?? ""),
+            hero_thought_type:
+              d.hero_thought_type === "none" ||
+              d.hero_thought_type === "image"
+                ? d.hero_thought_type
+                : "text",
+            hero_thought_text: String(d.hero_thought_text ?? "Thinking..."),
+            hero_thought_image_url: String(
+              d.hero_thought_image_url ?? "",
+            ),
             hero_frame_style: (d.hero_frame_style as HeroFrameStyle) ?? "rounded",
             hero_shadow_style: (d.hero_shadow_style as HeroShadowStyle) ?? "soft",
             hero_shadow_color: String(d.hero_shadow_color ?? "#4F46E5"),
@@ -155,6 +174,13 @@ export function ProfileManager({ mode = "profile" }: ProfileManagerProps) {
           setAvatarUrl(String(d.avatar_url ?? ""));
           setHeroMediaType(d.hero_media_type === "video" ? "video" : "image");
           setHeroMediaUrl(String(d.hero_media_url ?? ""));
+          setHeroThoughtType(
+            d.hero_thought_type === "none" ||
+              d.hero_thought_type === "image"
+              ? d.hero_thought_type
+              : "text",
+          );
+          setHeroThoughtImageUrl(String(d.hero_thought_image_url ?? ""));
           setHeroFrameStyle((d.hero_frame_style as HeroFrameStyle) ?? "rounded");
           setHeroShadowStyle((d.hero_shadow_style as HeroShadowStyle) ?? "soft");
           setHeroShadowColor(String(d.hero_shadow_color ?? "#4F46E5"));
@@ -183,6 +209,27 @@ export function ProfileManager({ mode = "profile" }: ProfileManagerProps) {
       return;
     }
 
+    if (!isValidHeroMediaUrl(values.hero_thought_image_url)) {
+      setError("Thought image URL must be a valid http:// or https:// URL.");
+      return;
+    }
+
+    if (
+      values.hero_thought_type === "text" &&
+      !values.hero_thought_text.trim()
+    ) {
+      setError("Thought text is required when text mode is selected.");
+      return;
+    }
+
+    if (
+      values.hero_thought_type === "image" &&
+      !values.hero_thought_image_url.trim()
+    ) {
+      setError("Thought image URL is required when image mode is selected.");
+      return;
+    }
+
     setSaving(true);
     try {
       const about_paragraphs = values.about_text
@@ -208,6 +255,10 @@ export function ProfileManager({ mode = "profile" }: ProfileManagerProps) {
           avatar_url: values.avatar_url || null,
           hero_media_type: values.hero_media_type,
           hero_media_url: values.hero_media_url.trim() || null,
+          hero_thought_type: values.hero_thought_type,
+          hero_thought_text: values.hero_thought_text.trim(),
+          hero_thought_image_url:
+            values.hero_thought_image_url.trim() || null,
           hero_frame_style: values.hero_frame_style,
           hero_shadow_style: values.hero_shadow_style,
           hero_shadow_color: values.hero_shadow_color,
@@ -502,6 +553,84 @@ export function ProfileManager({ mode = "profile" }: ProfileManagerProps) {
             <span className="text-[12px] text-slate-500">
               Image: JPG/PNG/WebP (5MB) • Video: MP4/WebM (50MB)
             </span>
+          </div>
+
+          <div
+            hidden={isContactMode}
+            className="space-y-4 rounded-xl border border-slate-100 bg-white p-4"
+          >
+            <div>
+              <p className="text-[13px] font-semibold text-slate-800">
+                Thought Bubble
+              </p>
+              <p className="mt-1 text-[12px] text-slate-500">
+                Add a text or image bubble near the hero portrait.
+              </p>
+            </div>
+
+            <div>
+              <label className="block text-[12.5px] font-medium text-slate-700">
+                Bubble Type
+              </label>
+              <select
+                value={heroThoughtType}
+                onChange={(e) => {
+                  const next = e.target.value as "none" | "text" | "image";
+                  setHeroThoughtType(next);
+                  setValue("hero_thought_type", next);
+                }}
+                className="mt-1 w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-[14px]"
+              >
+                <option value="none">None</option>
+                <option value="text">Text</option>
+                <option value="image">Image</option>
+              </select>
+            </div>
+
+            {heroThoughtType === "text" && (
+              <div>
+                <label className="block text-[12.5px] font-medium text-slate-700">
+                  Thought Text
+                </label>
+                <textarea
+                  rows={2}
+                  maxLength={160}
+                  {...register("hero_thought_text", { maxLength: 160 })}
+                  placeholder="Thinking..."
+                  className="mt-1 w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-[14px]"
+                />
+              </div>
+            )}
+
+            {heroThoughtType === "image" && (
+              <div>
+                <label className="block text-[12.5px] font-medium text-slate-700">
+                  Thought Image URL
+                </label>
+                <input
+                  type="url"
+                  value={heroThoughtImageUrl}
+                  onChange={(e) => {
+                    setHeroThoughtImageUrl(e.target.value);
+                    setValue("hero_thought_image_url", e.target.value);
+                  }}
+                  placeholder="https://example.com/thought-image.jpg"
+                  className="mt-1 w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2 text-[14px]"
+                />
+                <div className="mt-2">
+                  <StorageUploader
+                    folder="hero"
+                    accept="image/jpeg,image/png,image/webp"
+                    label="Upload Thought Image"
+                    currentUrl={heroThoughtImageUrl}
+                    onUploaded={(url) => {
+                      setHeroThoughtImageUrl(url);
+                      setValue("hero_thought_image_url", url);
+                    }}
+                  />
+                </div>
+              </div>
+            )}
           </div>
 
           <FrameStyleControls

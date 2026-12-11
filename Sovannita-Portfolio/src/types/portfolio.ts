@@ -48,6 +48,9 @@ export interface ProfileData {
   avatarUrl?: string | null;
   heroMediaType?: "image" | "video";
   heroMediaUrl?: string | null;
+  heroThoughtType?: "none" | "text" | "image";
+  heroThoughtText?: string;
+  heroThoughtImageUrl?: string | null;
   heroFrameStyle?: "none" | "solid" | "gradient" | "circle" | "rounded" | "square" | "polaroid";
   heroShadowStyle?: "none" | "soft" | "medium" | "large" | "glow";
   heroShadowColor?: string;
