@@ -10,5 +10,10 @@
     "test:db": "node scripts/verify-supabase.mjs",
     "test:auth": "node scripts/test-auth.mjs",
     "test:crud": "node scripts/test-admin-crud.mjs"
+  },
+  "dependencies": {
+    "next": "^16.5.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   }
 }
