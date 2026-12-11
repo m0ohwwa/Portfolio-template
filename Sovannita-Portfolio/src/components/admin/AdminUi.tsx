@@ -111,7 +111,7 @@ export function StorageUploader({
   currentUrl,
   onUploaded,
 }: {
-  folder: "avatars" | "resumes" | "projects";
+  folder: "avatars" | "resumes" | "projects" | "icons";
   accept: string;
   label: string;
   currentUrl?: string | null;

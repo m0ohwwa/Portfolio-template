@@ -24,12 +24,12 @@ export function EducationSection({
         {/* Left Column: Education */}
         <div className="lg:col-span-7">
           <div className="mb-5 flex items-center gap-3.5">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#0EA5E9] to-[#2563EB] text-white shadow-sm">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-gradient-to-br from-[#0EA5E9] to-[#2563EB] text-white shadow-sm">
               {icons["education-header"] ? (
                 <img
                   src={icons["education-header"]}
                   alt=""
-                  className="h-6 w-6 object-contain"
+                  className="h-full w-full object-cover"
                 />
               ) : (
                 <GraduationCap className="h-5 w-5" />
@@ -57,13 +57,26 @@ export function EducationSection({
               >
                 <article className="w-full rounded-2xl border border-slate-200/90 bg-white p-6 shadow-[0_1px_3px_rgba(15,23,42,0.02)]">
                   <div className="flex flex-wrap items-start justify-between gap-3">
-                    <div>
-                      <h3 className="text-[23px] font-medium leading-snug text-slate-900">
-                        {edu.institution}
-                      </h3>
-                      <p className="mt-0.5 text-[15px] font-medium text-[#0284C7]">
-                        {edu.degree}
-                      </p>
+                    <div className="flex items-start gap-3">
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-cyan-50 text-cyan-600">
+                        {edu.iconUrl ? (
+                          <img
+                            src={edu.iconUrl}
+                            alt=""
+                            className="h-full w-full object-cover"
+                          />
+                        ) : (
+                          <GraduationCap className="h-5 w-5" />
+                        )}
+                      </span>
+                      <div>
+                        <h3 className="text-[23px] font-medium leading-snug text-slate-900">
+                          {edu.institution}
+                        </h3>
+                        <p className="mt-0.5 text-[15px] font-medium text-[#0284C7]">
+                          {edu.degree}
+                        </p>
+                      </div>
                     </div>
 
                     <span className="rounded-full border border-cyan-200 bg-cyan-50/70 px-4 py-1.5 text-[12px] font-medium text-cyan-700">
@@ -126,12 +139,12 @@ export function EducationSection({
         {/* Right Column: Certificates & Credentials */}
         <div className="lg:col-span-5">
           <div className="mb-5 flex items-center gap-3.5">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#F59E0B] to-[#EA580C] text-white shadow-sm">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-gradient-to-br from-[#F59E0B] to-[#EA580C] text-white shadow-sm">
               {icons["certificate-header"] ? (
                 <img
                   src={icons["certificate-header"]}
                   alt=""
-                  className="h-6 w-6 object-contain"
+                  className="h-full w-full object-cover"
                 />
               ) : (
                 <Award className="h-5 w-5" />
@@ -159,12 +172,12 @@ export function EducationSection({
               >
                 <article className="w-full rounded-2xl border border-slate-200/90 bg-white p-6 shadow-[0_1px_3px_rgba(15,23,42,0.02)]">
                   <div className="flex items-start gap-3.5">
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-amber-100 bg-amber-50/80 text-amber-500">
-                      {icons["certificate-item"] ? (
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-amber-50/80 text-amber-500">
+                      {cert.iconUrl ? (
                         <img
-                          src={icons["certificate-item"]}
+                          src={cert.iconUrl}
                           alt=""
-                          className="h-5 w-5 object-contain"
+                          className="h-full w-full object-cover"
                         />
                       ) : (
                         <ShieldCheck className="h-5 w-5" />

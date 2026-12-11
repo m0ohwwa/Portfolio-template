@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Loader2, Save } from "lucide-react";
-import { AlertBanner } from "@/components/admin/AdminUi";
+import { AlertBanner, StorageUploader } from "@/components/admin/AdminUi";
 
 interface SectionIconEditorProps {
   sectionKey: string;
@@ -75,6 +75,15 @@ export function SectionIconEditor({
             placeholder="https://... (leave empty to use the default icon)"
             className="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-[13px]"
           />
+          <div className="mt-2">
+            <StorageUploader
+              folder="icons"
+              accept="image/jpeg,image/png,image/webp"
+              label="Upload Icon"
+              currentUrl={iconUrl}
+              onUploaded={(url) => setIconUrl(url)}
+            />
+          </div>
         </div>
       </div>
 
