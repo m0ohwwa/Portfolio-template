@@ -83,6 +83,7 @@ export interface EducationItem {
   focusPoints: string[];
   tagsTitle: string;
   tags: string[];
+  iconUrl?: string | null;
 }
 
 export interface CertificateItem {
@@ -92,6 +93,7 @@ export interface CertificateItem {
   completionLabel: string;
   description: string;
   tags: string[];
+  iconUrl?: string | null;
 }
 
 export type ProjectCategoryId = string;

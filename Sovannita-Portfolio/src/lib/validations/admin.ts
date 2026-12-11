@@ -93,6 +93,16 @@ export const educationSchema = z.object({
   focus_points: z.array(z.string().trim().min(1)).default([]),
   tags_title: z.string().trim().min(1, "Tags title is required").max(120),
   tags: z.array(z.string().trim().min(1)).default([]),
+  icon_url: z
+    .string()
+    .trim()
+    .max(500)
+    .nullable()
+    .optional()
+    .refine(
+      (value) => !value || /^https?:\/\//i.test(value),
+      "Enter a valid image URL",
+    ),
   display_order: z.coerce.number().int().min(0).default(0),
   status: publishStatusSchema,
 });
@@ -104,6 +114,16 @@ export const certificateSchema = z.object({
   description: z.string().trim().min(1, "Description is required").max(1000),
   tags: z.array(z.string().trim().min(1)).default([]),
   credential_url: z.string().trim().nullable().optional(),
+  icon_url: z
+    .string()
+    .trim()
+    .max(500)
+    .nullable()
+    .optional()
+    .refine(
+      (value) => !value || /^https?:\/\//i.test(value),
+      "Enter a valid image URL",
+    ),
   display_order: z.coerce.number().int().min(0).default(0),
   status: publishStatusSchema,
 });

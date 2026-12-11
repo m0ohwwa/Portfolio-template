@@ -19,7 +19,7 @@ export default async function AdminEducationPage() {
         title="Education Frame Style"
       />
       <div className="space-y-3">
-        <h2 className="text-[16px] font-semibold text-slate-900">Section Icons</h2>
+        <h2 className="text-[16px] font-semibold text-slate-900">Header Icon</h2>
         <SectionIconEditor
           sectionKey="education-header"
           label="Education header icon"
@@ -29,11 +29,6 @@ export default async function AdminEducationPage() {
           sectionKey="certificate-header"
           label="Certificates header icon"
           initialUrl={icons["certificate-header"] ?? ""}
-        />
-        <SectionIconEditor
-          sectionKey="certificate-item"
-          label="Certificate card icon (all cards)"
-          initialUrl={icons["certificate-item"] ?? ""}
         />
       </div>
     </div>

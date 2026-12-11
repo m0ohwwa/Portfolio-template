@@ -6,6 +6,7 @@ import {
   AlertBanner,
   ConfirmDeleteButton,
   StatusBadge,
+  StorageUploader,
 } from "@/components/admin/AdminUi";
 import {
   splitComma,
@@ -23,6 +24,7 @@ interface EducationRow {
   focus_points: string[];
   tags_title: string;
   tags: string[];
+  icon_url: string | null;
   display_order: number;
   status: "draft" | "published";
 }
@@ -36,6 +38,7 @@ const EMPTY_FORM = {
   focus_text: "",
   tags_title: "Key Coursework:",
   tags_text: "",
+  icon_url: "",
   display_order: 0,
   status: "draft" as "draft" | "published",
 };
@@ -73,6 +76,7 @@ export function EducationManager() {
       focus_text: (row.focus_points ?? []).join("\n"),
       tags_title: row.tags_title,
       tags_text: (row.tags ?? []).join(", "),
+      icon_url: row.icon_url ?? "",
       display_order: row.display_order,
       status: row.status,
     });
@@ -90,6 +94,7 @@ export function EducationManager() {
       focus_points: splitLines(form.focus_text),
       tags_title: form.tags_title,
       tags: splitComma(form.tags_text),
+      icon_url: form.icon_url.trim() || null,
       display_order: Number(form.display_order) || 0,
       status: form.status,
     };
@@ -230,6 +235,33 @@ export function EducationManager() {
               }
               className="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-[13.5px]"
             />
+          </div>
+
+          <div>
+            <label className="block text-[12px] font-medium text-slate-700">
+              School Icon URL
+            </label>
+            <input
+              type="url"
+              maxLength={500}
+              value={form.icon_url}
+              onChange={(e) =>
+                setForm((f) => ({ ...f, icon_url: e.target.value }))
+              }
+              placeholder="https://..."
+              className="mt-1 w-full rounded-lg border border-slate-200 px-3 py-2 text-[13.5px]"
+            />
+            <div className="mt-2">
+              <StorageUploader
+                folder="icons"
+                accept="image/jpeg,image/png,image/webp"
+                label="Upload School Icon"
+                currentUrl={form.icon_url}
+                onUploaded={(url) =>
+                  setForm((f) => ({ ...f, icon_url: url }))
+                }
+              />
+            </div>
           </div>
 
           <button

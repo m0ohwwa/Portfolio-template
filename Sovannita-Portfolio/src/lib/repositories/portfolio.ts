@@ -217,6 +217,7 @@ export async function getPublicPortfolioData(): Promise<PublicPortfolioBundle> {
       focusPoints: row.focus_points ?? [],
       tagsTitle: row.tags_title,
       tags: row.tags ?? [],
+      iconUrl: row.icon_url ?? null,
     }));
 
     const certificates: CertificateItem[] = (certificatesRes.data ?? []).map(
@@ -227,6 +228,7 @@ export async function getPublicPortfolioData(): Promise<PublicPortfolioBundle> {
         completionLabel: row.completion_label,
         description: row.description,
         tags: row.tags ?? [],
+        iconUrl: row.icon_url ?? null,
       })
     );
 
