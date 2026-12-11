@@ -19,6 +19,7 @@ import { FrameStyle } from "@/components/ui/FrameStyle";
 interface ContactSectionProps {
   profile?: ProfileData;
   socialLinks?: SocialLink[];
+  icons?: Record<string, string>;
 }
 
 const contactSocialStyles: Record<SocialLink["platform"], string> = {
@@ -45,6 +46,7 @@ const contactSocialStyles: Record<SocialLink["platform"], string> = {
 export function ContactSection({
   profile = PROFILE_DATA,
   socialLinks = SOCIAL_LINKS,
+  icons = {},
 }: ContactSectionProps) {
   const [copied, setCopied] = useState(false);
   const [formState, setFormState] = useState({
@@ -130,7 +132,11 @@ export function ContactSection({
           <div className="w-full rounded-2xl border border-slate-200/90 bg-white p-5 shadow-[0_1px_3px_rgba(15,23,42,0.02)]">
             <div className="flex items-center gap-3.5">
               <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#7C3AED] text-white">
-                <GmailBrandIcon className="h-5 w-5" />
+                {icons["contact-email"] ? (
+                  <img src={icons["contact-email"]} alt="" className="h-6 w-6 object-contain" />
+                ) : (
+                  <GmailBrandIcon className="h-5 w-5" />
+                )}
               </span>
               <div className="min-w-0">
                 <p className="text-[10px] font-semibold tracking-wider text-slate-400 uppercase">
@@ -167,7 +173,11 @@ export function ContactSection({
           <div className="w-full rounded-2xl border border-slate-200/90 bg-white p-5 shadow-[0_1px_3px_rgba(15,23,42,0.02)]">
             <div className="flex items-center gap-3.5">
               <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#0EA5E9] text-white">
-                <TelegramIcon className="h-5 w-5" />
+                {icons["contact-telegram"] ? (
+                  <img src={icons["contact-telegram"]} alt="" className="h-6 w-6 object-contain" />
+                ) : (
+                  <TelegramIcon className="h-5 w-5" />
+                )}
               </span>
               <div>
                 <p className="text-[10px] font-semibold tracking-wider text-slate-400 uppercase">
@@ -198,7 +208,7 @@ export function ContactSection({
               <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#6b7280] text-white">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
-                  src="/location-pin.png"
+                  src={icons["contact-location"] || "/location-pin.png"}
                   alt=""
                   className="h-5 w-5 object-contain"
                 />
